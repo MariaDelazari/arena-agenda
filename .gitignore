@@ -1,0 +1,28 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# testing
+/coverage
+
+# build output
+/.next/
+/.vinext/
+/out/
+/dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# local database and tool state
+/.wrangler/
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+.pnpm-debug.log*
+
+# env files
+.env*
+!.env.example
