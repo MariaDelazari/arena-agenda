@@ -8,7 +8,7 @@ import { Gym } from "../../../modules/gyms/entities/Gym";
 import { WeeklyHour } from "../../../modules/gyms/entities/WeeklyHour";
 import { OccupiedSlot } from "../../../modules/reservations/entities/OccupiedSlot";
 import { Reservation } from "../../../modules/reservations/entities/Reservation";
-import { Session } from "../../../modules/users/entities/Session";
+import { Session } from "../../../modules/auth/entities/Session";
 import { User } from "../../../modules/users/entities/User";
 
 // Colunas "date" chegam como "YYYY-MM-DD", sem conversão de fuso.

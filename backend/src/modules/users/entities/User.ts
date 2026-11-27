@@ -25,4 +25,10 @@ export class User extends TimestampedEntity {
 
   @Column({ type: "boolean", default: true })
   active: boolean;
+
+  /** Garante que o hash da senha nunca seja enviado nas respostas da API. */
+  toJSON() {
+    const { passwordHash: _passwordHash, ...data } = this;
+    return data;
+  }
 }
