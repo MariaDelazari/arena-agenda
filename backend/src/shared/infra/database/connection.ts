@@ -22,7 +22,7 @@ export const postgresConnection = new DataSource({
   password: env.POSTGRES_PASSWORD,
   database: env.POSTGRES_DB,
   entities: [User, Session, Gym, WeeklyHour, DateException, Reservation, OccupiedSlot, AuditEvent],
-  migrations: [__dirname + "/../typeorm/migrations/*.js"],
+  migrations: [__dirname + "/../typeorm/migrations/*.ts"],
   migrationsRun: true,
   extra: { options: `-c timezone=${env.TZ}` },
 });

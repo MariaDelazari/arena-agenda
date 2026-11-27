@@ -15,6 +15,7 @@
     "jsonwebtoken": "^9.0.3",
     "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
+    "tsx": "^4.23.15",
     "typeorm": "^1.1.3",
     "zod": "^4.6.7"
   },
@@ -29,15 +30,13 @@
     "typescript": "~5.9.3"
   },
   "scripts": {
-    "build": "tsc",
-    "start": "node dist/server.js",
-    "dev": "tsc --watch --preserveWatchOutput",
-    "dev:server": "node --watch dist/server.js",
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
     "typecheck": "tsc --noEmit",
-    "seed": "node dist/shared/infra/typeorm/seeds/index.js",
-    "typeorm": "typeorm -d dist/shared/infra/database/connection.js",
-    "migration:generate": "tsc && npm run typeorm -- migration:generate",
-    "migration:run": "tsc && npm run typeorm -- migration:run",
-    "migration:revert": "tsc && npm run typeorm -- migration:revert"
+    "seed": "tsx src/shared/infra/typeorm/seeds/index.ts",
+    "typeorm": "tsx ./node_modules/typeorm/cli.js -d src/shared/infra/database/connection.ts",
+    "migration:generate": "npm run typeorm -- migration:generate",
+    "migration:run": "npm run typeorm -- migration:run",
+    "migration:revert": "npm run typeorm -- migration:revert"
   }
 }

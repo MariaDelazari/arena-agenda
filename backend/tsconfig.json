@@ -3,15 +3,18 @@
     "target": "ES2022",
     "module": "commonjs",
     "moduleResolution": "node10",
-    "rootDir": "src",
-    "outDir": "dist",
     "strict": true,
     "strictPropertyInitialization": false,
     "esModuleInterop": true,
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
     "skipLibCheck": true,
-    "types": ["node"]
+    "types": [
+      "node"
+    ],
+    "noEmit": true
   },
-  "include": ["src"]
+  "include": [
+    "src"
+  ]
 }
