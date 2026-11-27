@@ -1,28 +1,21 @@
-# dependencies
-/node_modules
-/.pnp
-.pnp.*
+# dependências e builds
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
 
-# testing
-/coverage
+# variáveis de ambiente
+.env
+.env.*
+!.env.example
 
-# build output
+# legado da stack anterior (Next/Vinext/Cloudflare)
 /.next/
 /.vinext/
-/out/
-/dist/
-*.tsbuildinfo
+/.wrangler/
 next-env.d.ts
 
-# local database and tool state
-/.wrangler/
-
-# misc
+# diversos
 .DS_Store
 *.pem
 npm-debug.log*
-.pnpm-debug.log*
-
-# env files
-.env*
-!.env.example
