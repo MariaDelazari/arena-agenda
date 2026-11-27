@@ -1,0 +1,16 @@
+import type { EntityManager } from "typeorm";
+import { AppError } from "../../../../shared/errors/AppError";
+import type { Gym } from "../../domain/models/Gym";
+import type { IGymRepository } from "../../domain/repositories/IGymRepository";
+
+export class FindGymByIdService {
+  constructor(private readonly gymRepository: IGymRepository) {}
+
+  async execute({ id }: { id: string }, manager?: EntityManager): Promise<{ gym: Gym }> {
+    const gym = await this.gymRepository.findById(id, manager);
+
+    if (!gym) throw new AppError("Ginásio não encontrado.", 404);
+
+    return { gym };
+  }
+}

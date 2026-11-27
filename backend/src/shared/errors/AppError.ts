@@ -1,19 +1,12 @@
-/** Erro esperado de regra de negócio, convertido em resposta HTTP pelo errorHandler. */
-export class AppError extends Error {
-  constructor(
-    public readonly code: string,
-    message: string,
-    public readonly statusCode = 400,
-  ) {
-    super(message);
-  }
-}
+export class AppError {
+  public readonly message: string;
+  public readonly statusCode: number;
+  /** Identifica o motivo quando o código precisa distingui-lo (ex.: disponibilidade). */
+  public readonly code?: string;
 
-export function ensure(
-  condition: unknown,
-  code: string,
-  message: string,
-  statusCode = 400,
-): asserts condition {
-  if (!condition) throw new AppError(code, message, statusCode);
+  constructor(message: string, statusCode = 400, code?: string) {
+    this.message = message;
+    this.statusCode = statusCode;
+    this.code = code;
+  }
 }

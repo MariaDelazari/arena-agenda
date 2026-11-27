@@ -1,0 +1,20 @@
+import type { Request, Response } from "express";
+import { idParamsSchema } from "../../../../../shared/infra/http/schemas/idParamsSchema";
+import { makeFindUsersService, makeUpdateUserAccessService } from "../../factories/makeUserServices";
+import { alterarAcessoBodySchema, listarUsuariosQuerySchema } from "../../schemas/userSchemas";
+import { UserViewModel } from "../viewModels/UserViewModel";
+
+export class UserController {
+  async findAll(request: Request, response: Response): Promise<Response> {
+    const { search } = listarUsuariosQuerySchema.parse(request.query);
+    const { users } = await makeFindUsersService().execute({ search });
+    return response.json(users.map(UserViewModel.toHTTP));
+  }
+
+  async updateAccess(request: Request, response: Response): Promise<Response> {
+    const { id } = idParamsSchema.parse(request.params);
+    const { role, active } = alterarAcessoBodySchema.parse(request.body);
+    const { user } = await makeUpdateUserAccessService().execute({ adminId: request.user.id, userId: id, role, active });
+    return response.json(UserViewModel.toHTTP(user));
+  }
+}

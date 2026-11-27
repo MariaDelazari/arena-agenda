@@ -1,0 +1,29 @@
+import type { AuditEvent } from "../../../../audit/domain/models/AuditEvent";
+import { ReservationStatus } from "../../../domain/enums/ReservationStatus";
+import type { Reservation } from "../../../domain/models/Reservation";
+
+export class ReservationViewModel {
+  static toHTTP(reservation: Reservation) {
+    const completed = reservation.status === ReservationStatus.CONFIRMED && reservation.endsAt <= new Date();
+    return {
+      id: reservation.id,
+      kind: reservation.kind,
+      gymId: reservation.gymId,
+      gymName: reservation.gym?.name ?? "",
+      userId: reservation.userId,
+      userName: reservation.user?.name ?? "",
+      date: reservation.date,
+      starts: reservation.starts,
+      ends: reservation.ends,
+      startsAt: reservation.startsAt,
+      endsAt: reservation.endsAt,
+      status: completed ? ReservationStatus.COMPLETED : reservation.status,
+      title: reservation.title,
+      notes: reservation.notes,
+    };
+  }
+
+  static toHTTPHistory(events: AuditEvent[]) {
+    return events.map(({ action, actor, createdAt }) => ({ action, actorName: actor?.name ?? "", createdAt }));
+  }
+}

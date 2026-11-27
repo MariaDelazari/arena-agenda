@@ -1,0 +1,79 @@
+import type { Request, Response } from "express";
+import { idParamsSchema } from "../../../../../shared/infra/http/schemas/idParamsSchema";
+import type { ReservationKind } from "../../../domain/enums/ReservationKind";
+import { ReservationKind as Kind } from "../../../domain/enums/ReservationKind";
+import {
+  makeCancelReservationService,
+  makeCreateReservationService,
+  makeFindAvailabilityService,
+  makeFindReservationByIdService,
+  makeFindReservationHistoryService,
+  makeFindReservationsService,
+  makeUpdateReservationService,
+} from "../../factories/makeReservationServices";
+import {
+  bloqueioBodySchema,
+  disponibilidadeQuerySchema,
+  listarReservasQuerySchema,
+  reservaBodySchema,
+} from "../../schemas/reservationSchemas";
+import { ReservationViewModel } from "../viewModels/ReservationViewModel";
+
+/** O tipo (reserva ou bloqueio) vem da rota: /bookings ou /blocks. */
+function kindOf(response: Response): ReservationKind {
+  return response.locals.kind;
+}
+
+function parseBody(kind: ReservationKind, body: unknown) {
+  return kind === Kind.BOOKING ? reservaBodySchema.parse(body) : bloqueioBodySchema.parse(body);
+}
+
+export class ReservationController {
+  async findAll(request: Request, response: Response): Promise<Response> {
+    const { mine, ...filter } = listarReservasQuerySchema.parse(request.query);
+    const { reservations } = await makeFindReservationsService().execute({
+      user: request.user,
+      onlyMine: mine,
+      filter: { ...filter, kind: kindOf(response) },
+    });
+    return response.json(reservations.map(ReservationViewModel.toHTTP));
+  }
+
+  async findById(request: Request, response: Response): Promise<Response> {
+    const { id } = idParamsSchema.parse(request.params);
+    const { reservation } = await makeFindReservationByIdService().execute({ user: request.user, id, kind: kindOf(response) });
+    return response.json(ReservationViewModel.toHTTP(reservation));
+  }
+
+  async create(request: Request, response: Response): Promise<Response> {
+    const kind = kindOf(response);
+    const data = parseBody(kind, request.body);
+    const { reservation } = await makeCreateReservationService().execute({ userId: request.user.id, kind, data });
+    return response.status(201).json(ReservationViewModel.toHTTP(reservation));
+  }
+
+  async update(request: Request, response: Response): Promise<Response> {
+    const kind = kindOf(response);
+    const { id } = idParamsSchema.parse(request.params);
+    const data = parseBody(kind, request.body);
+    const { reservation } = await makeUpdateReservationService().execute({ user: request.user, id, kind, data });
+    return response.json(ReservationViewModel.toHTTP(reservation));
+  }
+
+  async cancel(request: Request, response: Response): Promise<Response> {
+    const { id } = idParamsSchema.parse(request.params);
+    const { reservation } = await makeCancelReservationService().execute({ user: request.user, id, kind: kindOf(response) });
+    return response.json(ReservationViewModel.toHTTP(reservation));
+  }
+
+  async history(request: Request, response: Response): Promise<Response> {
+    const { id } = idParamsSchema.parse(request.params);
+    const { events } = await makeFindReservationHistoryService().execute({ user: request.user, id, kind: kindOf(response) });
+    return response.json(ReservationViewModel.toHTTPHistory(events));
+  }
+
+  async availability(request: Request, response: Response): Promise<Response> {
+    const query = disponibilidadeQuerySchema.parse(request.query);
+    return response.json(await makeFindAvailabilityService().execute({ user: request.user, ...query }));
+  }
+}

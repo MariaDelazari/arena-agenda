@@ -3,16 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "description": "API HTTP do Arena Fácil (Express, TypeORM e PostgreSQL)",
-  "scripts": {
-    "dev": "tsx watch src/server.ts",
-    "build": "tsc",
-    "start": "node dist/server.js",
-    "typecheck": "tsc --noEmit",
-    "typeorm": "tsx ./node_modules/typeorm/cli.js -d src/shared/infra/database/dataSource.ts",
-    "migration:generate": "npm run typeorm -- migration:generate",
-    "migration:run": "npm run typeorm -- migration:run",
-    "migration:revert": "npm run typeorm -- migration:revert"
-  },
   "engines": {
     "node": ">=22"
   },
@@ -36,7 +26,18 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^22.20.7",
     "@types/pg": "^8.23.1",
-    "tsx": "^4.23.15",
     "typescript": "~5.9.3"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "tsc --watch --preserveWatchOutput",
+    "dev:server": "node --watch dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "seed": "node dist/shared/infra/typeorm/seeds/index.js",
+    "typeorm": "typeorm -d dist/shared/infra/database/connection.js",
+    "migration:generate": "tsc && npm run typeorm -- migration:generate",
+    "migration:run": "tsc && npm run typeorm -- migration:run",
+    "migration:revert": "tsc && npm run typeorm -- migration:revert"
   }
 }
