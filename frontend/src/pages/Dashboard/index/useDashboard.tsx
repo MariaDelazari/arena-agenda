@@ -4,7 +4,7 @@ import { findDashboard } from "../../../services/dashboardService";
 import type { Dashboard } from "../../../types";
 import { getApiErrorMessage } from "../../../utils/apiError";
 
-export function useVisaoGeral() {
+export function useDashboard() {
   const message = useAppMessage();
   const [dashboard, setDashboard] = useState<Dashboard>();
   const [loading, setLoading] = useState(true);

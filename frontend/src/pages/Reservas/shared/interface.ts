@@ -46,3 +46,10 @@ export const slotLegend: { state: SlotState; label: string }[] = [
   { state: "blocked", label: "Bloqueado" },
   { state: "unavailable", label: "Indisponível" },
 ];
+
+export const slotPeriods = [
+  { label: "Madrugada", from: 0, to: 360 },
+  { label: "Manhã", from: 360, to: 720 },
+  { label: "Tarde", from: 720, to: 1080 },
+  { label: "Noite", from: 1080, to: 1440 },
+];

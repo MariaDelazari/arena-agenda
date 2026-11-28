@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import { Link } from "react-router-dom";
 import { buttonClass, SecondaryButton } from "../../../components/buttons";
 import { Empty } from "../../../components/Empty";
@@ -17,7 +17,7 @@ export function Agenda() {
 
   return (
     <>
-      <PageHeader
+      <PageHeader icon={CalendarDays}
         title="Agenda"
         subtitle="Horários livres e ocupados da semana. Clique em um horário livre para reservar."
         actions={

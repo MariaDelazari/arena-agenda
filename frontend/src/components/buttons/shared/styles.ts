@@ -9,7 +9,7 @@ const variants: Record<ButtonVariant, string> = {
 export function buttonClass(variant: ButtonVariant, { small = false, full = false, className = "" } = {}) {
   const size = small ? "h-8 px-3 text-xs" : "h-9 px-4 text-sm";
   return [
-    "inline-flex items-center justify-center gap-2 rounded border font-medium whitespace-nowrap",
+    "inline-flex items-center justify-center gap-2 rounded-lg border font-medium whitespace-nowrap",
     variants[variant],
     size,
     full && "w-full",

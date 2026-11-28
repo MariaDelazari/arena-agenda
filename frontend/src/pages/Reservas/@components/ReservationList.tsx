@@ -1,4 +1,4 @@
-import { Eye, Pencil, Plus, X } from "lucide-react";
+import { Ban, ClipboardList, Eye, Pencil, Plus, X } from "lucide-react";
 import { Badge } from "../../../components/Badge";
 import { IconButton, PrimaryButton, TextButton } from "../../../components/buttons";
 import { Empty } from "../../../components/Empty";
@@ -23,7 +23,7 @@ export function ReservationList(props: UseReservas) {
 
   return (
     <>
-      <PageHeader
+      <PageHeader icon={blocks ? Ban : ClipboardList}
         title={blocks ? "Bloqueios" : isAdmin ? "Reservas" : "Minhas reservas"}
         subtitle={blocks ? "Períodos em que o ginásio fica indisponível para reservas." : "Consulte, remarque ou cancele reservas."}
         actions={

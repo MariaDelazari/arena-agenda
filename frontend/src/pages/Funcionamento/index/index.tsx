@@ -1,3 +1,4 @@
+import { Clock3 } from "lucide-react";
 import { Empty } from "../../../components/Empty";
 import { FilterField } from "../../../components/inputs";
 import { Loading } from "../../../components/Loading";
@@ -13,7 +14,7 @@ export function Funcionamento() {
 
   return (
     <>
-      <PageHeader
+      <PageHeader icon={Clock3}
         title="Funcionamento"
         subtitle="Horários semanais e exceções (feriados e datas especiais) de cada ginásio."
       />

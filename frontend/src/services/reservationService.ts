@@ -50,7 +50,7 @@ export async function findReservationHistory(kind: ReservationKind, id: string):
   return data;
 }
 
-export async function findAvailability(params: { gymId: string; date: string; duration: number; excludeId?: string }): Promise<Availability> {
+export async function findAvailability(params: { gymId: string; date: string; duration: number; excludeId?: string; outsideHours?: boolean }): Promise<Availability> {
   const { data } = await api.get<Availability>("/bookings/availability", { params });
   return data;
 }

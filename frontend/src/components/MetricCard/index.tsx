@@ -8,7 +8,7 @@ interface MetricCardProps {
 
 export function MetricCard({ label, value, icon: Icon }: MetricCardProps) {
   return (
-    <div className="flex items-center gap-4 rounded-md border border-line bg-white p-4">
+    <div className="flex items-center gap-4 rounded-card bg-white p-5 shadow-card">
       <span className="hidden size-11 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary sm:flex">
         <Icon size={20} />
       </span>

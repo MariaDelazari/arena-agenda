@@ -1,7 +1,8 @@
+import { Warehouse } from "lucide-react";
 import type { UseFormReturn } from "react-hook-form";
 import { PrimaryButton, SecondaryButton } from "../../../../components/buttons";
 import { FormActions } from "../../../../components/FormActions";
-import { CheckboxInput, SelectInput, TextAreaInput, TextInput } from "../../../../components/inputs";
+import { CheckboxInput, ChoiceChip, SelectInput, TextAreaInput, TextInput } from "../../../../components/inputs";
 import { Loading } from "../../../../components/Loading";
 import { PageHeader } from "../../../../components/PageHeader";
 import { Panel, PanelBody, PanelHeading } from "../../../../components/Panel";
@@ -37,7 +38,7 @@ export function GinasioFormPage({ title, subtitle, submitLabel, form, loadingPag
   if (loadingPage) {
     return (
       <>
-        <PageHeader title={title} subtitle={subtitle} />
+        <PageHeader icon={Warehouse} title={title} subtitle={subtitle} />
         <Panel>
           <Loading />
         </Panel>
@@ -47,7 +48,7 @@ export function GinasioFormPage({ title, subtitle, submitLabel, form, loadingPag
 
   return (
     <>
-      <PageHeader title={title} subtitle={subtitle} />
+      <PageHeader icon={Warehouse} title={title} subtitle={subtitle} />
       <form id="ginasio-form" onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
         <Panel>
           <PanelHeading title="Dados do ginásio" />
@@ -80,13 +81,9 @@ export function GinasioFormPage({ title, subtitle, submitLabel, form, loadingPag
               <legend className="mb-2 font-medium">Durações permitidas</legend>
               <div className="flex flex-wrap gap-2">
                 {durations.map((minutes) => (
-                  <label
-                    key={minutes}
-                    className="cursor-pointer flex-row rounded-full border border-line px-4 py-1.5 font-medium text-ink select-none hover:border-primary has-checked:border-primary has-checked:bg-primary has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary"
-                  >
-                    <input type="checkbox" value={minutes} className="sr-only" {...register("durations", { validate: validarDuracoes })} />
+                  <ChoiceChip key={minutes} value={minutes} {...register("durations", { validate: validarDuracoes })}>
                     {durationLabel(minutes)}
-                  </label>
+                  </ChoiceChip>
                 ))}
               </div>
               {errors.durations && <span className="text-xs text-danger">{errors.durations.message}</span>}

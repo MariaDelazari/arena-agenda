@@ -70,6 +70,7 @@ export interface Reservation {
   status: ReservationStatus;
   title: string;
   notes: string;
+  outsideHours: boolean;
 }
 
 export interface ReservationPayload {
@@ -80,6 +81,7 @@ export interface ReservationPayload {
   end?: string;
   title: string;
   notes: string;
+  outsideHours?: boolean;
 }
 
 export interface ReservationFilters {

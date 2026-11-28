@@ -1,3 +1,4 @@
+import { LayoutDashboard } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Empty } from "../../../components/Empty";
 import { Loading } from "../../../components/Loading";
@@ -5,21 +6,21 @@ import { MetricCard } from "../../../components/MetricCard";
 import { PageHeader } from "../../../components/PageHeader";
 import { Panel, PanelHeading } from "../../../components/Panel";
 import { Table } from "../../../components/Table";
-import type { Dashboard, Reservation } from "../../../types";
+import type { Dashboard as DashboardData, Reservation } from "../../../types";
 import { formatDate, formatDateTime, timeRange } from "../../../utils/format";
 import { actionLabel, entityLabel, metricCardsConfig } from "./metricCards.config";
-import { useVisaoGeral } from "./useVisaoGeral";
+import { useDashboard } from "./useDashboard";
 
-type Atividade = Dashboard["recent"][number];
+type Atividade = DashboardData["recent"][number];
 
-export function VisaoGeral() {
-  const { dashboard, loading } = useVisaoGeral();
+export function Dashboard() {
+  const { dashboard, loading } = useDashboard();
 
   if (loading || !dashboard) return <Loading />;
 
   return (
     <>
-      <PageHeader title="Visão geral" subtitle="Situação atual dos ginásios e das reservas." />
+      <PageHeader icon={LayoutDashboard} title="Dashboard" subtitle="Situação atual dos ginásios e das reservas." />
       <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {metricCardsConfig.map((config) => (
           <MetricCard key={config.key} label={config.label} icon={config.icon} value={dashboard.counts[config.key]} />

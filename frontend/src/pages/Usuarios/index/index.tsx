@@ -1,4 +1,4 @@
-import { Pencil, Plus } from "lucide-react";
+import { Pencil, Plus, Users } from "lucide-react";
 import { Badge } from "../../../components/Badge";
 import { IconButton, PrimaryButton } from "../../../components/buttons";
 import { Empty } from "../../../components/Empty";
@@ -17,7 +17,7 @@ export function Usuarios() {
 
   return (
     <>
-      <PageHeader
+      <PageHeader icon={Users}
         title="Usuários"
         subtitle="Contas cadastradas e permissões de acesso."
         actions={

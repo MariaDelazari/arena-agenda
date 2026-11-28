@@ -18,14 +18,14 @@ import { Reservas } from "../pages/Reservas/index";
 import { CreateUsuario } from "../pages/Usuarios/create";
 import { EditUsuario } from "../pages/Usuarios/edit";
 import { Usuarios } from "../pages/Usuarios/index";
-import { VisaoGeral } from "../pages/VisaoGeral/index";
+import { Dashboard } from "../pages/Dashboard/index";
 import { AdminRoute } from "./AdminRoute";
 import { PrivateRoute } from "./PrivateRoute";
 import { PublicRoute } from "./PublicRoute";
 
 function Home() {
   const { isAdmin } = useAuth();
-  return <Navigate to={isAdmin ? "/visao-geral" : "/agenda"} replace />;
+  return <Navigate to={isAdmin ? "/dashboard" : "/agenda"} replace />;
 }
 
 export function Rotas() {
@@ -48,7 +48,7 @@ export function Rotas() {
             <Route path="/perfil" element={<Perfil />} />
 
             <Route element={<AdminRoute />}>
-              <Route path="/visao-geral" element={<VisaoGeral />} />
+              <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/ginasios/novo" element={<CreateGinasio />} />
               <Route path="/ginasios/:id/editar" element={<EditGinasio />} />
               <Route path="/funcionamento" element={<Funcionamento />} />

@@ -1,4 +1,4 @@
-import { CalendarDays, Clock3, Pencil, Plus, Trash2 } from "lucide-react";
+import { CalendarDays, Clock3, Pencil, Plus, Trash2, Warehouse } from "lucide-react";
 import { Badge } from "../../../components/Badge";
 import { DangerButton, IconButton, PrimaryButton, SecondaryButton } from "../../../components/buttons";
 import { Empty } from "../../../components/Empty";
@@ -20,7 +20,7 @@ export function Ginasios() {
 
   return (
     <>
-      <PageHeader
+      <PageHeader icon={Warehouse}
         title="Ginásios"
         subtitle="Espaços disponíveis para reserva, com modalidades, equipamentos e regras."
         actions={

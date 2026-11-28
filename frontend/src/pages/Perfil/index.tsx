@@ -1,3 +1,4 @@
+import { UserRound } from "lucide-react";
 import { PrimaryButton, SecondaryButton } from "../../components/buttons";
 import { PasswordInput, TextInput } from "../../components/inputs";
 import { PageHeader } from "../../components/PageHeader";
@@ -12,7 +13,7 @@ export function Perfil() {
 
   return (
     <>
-      <PageHeader title="Meu perfil" subtitle="Dados de contato e senha da sua conta." />
+      <PageHeader icon={UserRound} title="Meu perfil" subtitle="Dados de contato e senha da sua conta." />
       <div className="grid items-start gap-4 lg:grid-cols-2">
         <Panel>
           <PanelHeading title="Dados pessoais" />

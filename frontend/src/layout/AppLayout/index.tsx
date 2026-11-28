@@ -22,6 +22,8 @@ interface ItemMenu {
   icon: LucideIcon;
 }
 
+const DASHBOARD: ItemMenu = { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard };
+
 const MENU_PRINCIPAL: ItemMenu[] = [
   { to: "/agenda", label: "Agenda", icon: CalendarDays },
   { to: "/reservas", label: "Reservas", icon: ClipboardList },
@@ -29,7 +31,6 @@ const MENU_PRINCIPAL: ItemMenu[] = [
 ];
 
 const MENU_ADMINISTRACAO: ItemMenu[] = [
-  { to: "/visao-geral", label: "Visão geral", icon: LayoutDashboard },
   { to: "/funcionamento", label: "Funcionamento", icon: Clock3 },
   { to: "/bloqueios", label: "Bloqueios", icon: Ban },
   { to: "/usuarios", label: "Usuários", icon: Users },
@@ -83,6 +84,7 @@ export function AppLayout() {
           </span>
         </Link>
         <nav aria-label="Menu" className="flex flex-1 flex-col gap-1 overflow-y-auto p-3">
+          {isAdmin && renderItem(DASHBOARD)}
           {MENU_PRINCIPAL.map(renderItem)}
           {isAdmin && (
             <>
@@ -117,11 +119,11 @@ export function AppLayout() {
           <img src="/favicon.svg" alt="" className="size-7" />
           <span className="font-semibold">Arena Fácil</span>
         </header>
-        <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 lg:px-8 lg:py-8">
+        <main id="main-content" className="w-full flex-1 px-4 py-6 lg:px-7">
           <Outlet />
         </main>
         <footer className="border-t border-line bg-white">
-          <div className="mx-auto flex max-w-7xl justify-between px-4 py-3 text-xs text-muted lg:px-8">
+          <div className="flex justify-between px-4 py-3 text-xs text-muted lg:px-7">
             <span>Arena Fácil — agendamento de ginásios</span>
             <span>Horários de Brasília</span>
           </div>

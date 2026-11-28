@@ -1,3 +1,4 @@
+import { Users } from "lucide-react";
 import type { UseFormReturn } from "react-hook-form";
 import { PrimaryButton, SecondaryButton } from "../../../../components/buttons";
 import { FormActions } from "../../../../components/FormActions";
@@ -33,7 +34,7 @@ export function UsuarioFormPage({ title, subtitle, form, editing = false, loadin
 
   return (
     <>
-      <PageHeader title={title} subtitle={subtitle} />
+      <PageHeader icon={Users} title={title} subtitle={subtitle} />
       <Panel className="max-w-2xl">
         {loadingPage ? (
           <Loading />

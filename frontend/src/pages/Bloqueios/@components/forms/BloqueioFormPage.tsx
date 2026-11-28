@@ -1,3 +1,4 @@
+import { Ban } from "lucide-react";
 import type { UseFormReturn } from "react-hook-form";
 import { PrimaryButton, SecondaryButton } from "../../../../components/buttons";
 import { FormActions } from "../../../../components/FormActions";
@@ -34,7 +35,7 @@ export function BloqueioFormPage({ title, submitLabel, form, gyms, loadingPage, 
 
   return (
     <>
-      <PageHeader
+      <PageHeader icon={Ban}
         title={title}
         subtitle="O bloqueio não pode coincidir com reservas existentes."
       />
