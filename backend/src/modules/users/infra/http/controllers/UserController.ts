@@ -1,10 +1,16 @@
 import type { Request, Response } from "express";
 import { idParamsSchema } from "@/shared/infra/http/schemas/idParamsSchema";
-import { makeFindUserByIdService, makeFindUsersService, makeUpdateUserAccessService } from "@/modules/users/infra/factories/makeUserServices";
-import { alterarAcessoBodySchema, listarUsuariosQuerySchema } from "@/modules/users/infra/schemas/userSchemas";
+import { makeCreateUserService, makeFindUserByIdService, makeFindUsersService, makeUpdateUserAccessService } from "@/modules/users/infra/factories/makeUserServices";
+import { alterarAcessoBodySchema, criarUsuarioBodySchema, listarUsuariosQuerySchema } from "@/modules/users/infra/schemas/userSchemas";
 import { UserViewModel } from "../viewModels/UserViewModel";
 
 export class UserController {
+  async create(request: Request, response: Response): Promise<Response> {
+    const data = criarUsuarioBodySchema.parse(request.body);
+    const { user } = await makeCreateUserService().execute({ ...data, createdBy: request.user.id });
+    return response.status(201).json(UserViewModel.toHTTP(user));
+  }
+
   async findAll(request: Request, response: Response): Promise<Response> {
     const { search } = listarUsuariosQuerySchema.parse(request.query);
     const { users } = await makeFindUsersService().execute({ search });
