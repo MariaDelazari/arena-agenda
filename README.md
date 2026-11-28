@@ -18,7 +18,7 @@ A organização do código segue o projeto de referência [LookOS](https://githu
 Requisitos: Docker com Docker Compose.
 
 ```sh
-cp .env.example .env    # opcional: ajuste portas, senhas e JWT_SECRET
+cp .env.example .env    # ajuste senhas e defina JWT_SECRET (ex.: openssl rand -hex 32)
 docker compose up -d --build
 ```
 
@@ -46,7 +46,7 @@ O seed de demonstração (`SEED_DEMO=true`) cria três ginásios em Perobal/PR c
 | ------------------------------------------------- | ----------------------- | ---------------------------------------------------------- |
 | `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | `arena`                 | Credenciais do banco                                       |
 | `POSTGRES_PORT_HOST`, `BACKEND_PORT`, `FRONTEND_PORT` | `5435`, `3333`, `8081` | Portas publicadas na máquina                               |
-| `JWT_SECRET`                                      | valor de exemplo        | Assinatura dos tokens; use um valor longo e aleatório      |
+| `JWT_SECRET`                                      | vazio                   | Assinatura dos tokens (mínimo de 32 caracteres). Vazio: a API gera um segredo temporário e as sessões caem a cada reinício |
 | `CORS`                                            | `http://localhost:8081` | Origens autorizadas a chamar a API diretamente             |
 | `COOKIE_SECURE`                                   | `true`                  | Cookies só por HTTPS (ou `localhost`)                      |
 | `SEED_DEMO`                                       | `true`                  | Cria os dados de demonstração                              |

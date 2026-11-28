@@ -15,7 +15,7 @@ const zodSchema = z.object({
   POSTGRES_USER: z.string(),
   POSTGRES_PASSWORD: z.string(),
   POSTGRES_DB: z.string(),
-  JWT_SECRET: z.string().min(32, "Use um JWT_SECRET com pelo menos 32 caracteres."),
+  JWT_SECRET: z.union([z.literal(""), z.string().min(32, "Use um JWT_SECRET com pelo menos 32 caracteres.")]).default(""),
   CORS: z.string().default("http://localhost:5173"),
   COOKIE_SECURE: flag,
 });

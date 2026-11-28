@@ -34,7 +34,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-arena}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-arena}
       POSTGRES_DB: ${POSTGRES_DB:-arena}
-      JWT_SECRET: ${JWT_SECRET:-troque-este-segredo-por-um-valor-longo-e-aleatorio}
+      JWT_SECRET: ${JWT_SECRET:-}
       CORS: ${CORS:-http://localhost:8081}
       COOKIE_SECURE: ${COOKIE_SECURE:-true}
       SEED_DEMO: ${SEED_DEMO:-true}
