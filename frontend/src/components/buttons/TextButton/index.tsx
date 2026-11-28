@@ -6,7 +6,7 @@ export function TextButton({ className = "", danger = false, type = "button", ..
   return (
     <button
       type={type}
-      className={`inline-flex items-center gap-1.5 py-[5px] text-xs font-semibold ${danger ? "text-[#a1443d]" : "text-forest"} ${className}`}
+      className={`inline-flex items-center gap-1 text-sm font-medium hover:underline ${danger ? "text-danger" : "text-primary"} ${className}`}
       {...props}
     />
   );

@@ -1,4 +1,4 @@
-import { Clock3, Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 import { useEffect } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import { IconButton, PrimaryButton, TextButton } from "../../../components/buttons";
@@ -24,42 +24,44 @@ export function WeeklyHoursForm({ hours, busy, onSave }: WeeklyHoursFormProps) {
   return (
     <Panel>
       <form onSubmit={handleSubmit((values) => onSave(values.hours))}>
-        <PanelHeading title="Horários da semana" icon={<Clock3 size={20} />} />
-        <div className="px-5 py-2.5 md:px-6">
-          {SEMANA.map((day) => {
-            const periods = fields.map((field, index) => ({ field, index })).filter(({ field }) => field.weekday === day);
-            return (
-              <div key={day} className="flex justify-between gap-3 border-b border-[#edf1e5] py-[17px] last:border-0 max-sm:flex-col">
-                <strong className="min-w-[88px] pt-2.5 text-[11px] font-medium max-sm:pt-0">{weekdays[day]}</strong>
-                <div className="flex flex-1 flex-col items-end gap-2 max-sm:items-start">
-                  {periods.map(({ field, index }) => (
-                    <div key={field.id} className="flex items-center gap-[9px]">
-                      <TimeSelect aria-label={`Abertura ${weekdays[day]}`} {...register(`hours.${index}.opens`, minute)} />
-                      <span className="text-[10px] text-[#8a987c]">até</span>
-                      <TimeSelect end aria-label={`Fechamento ${weekdays[day]}`} {...register(`hours.${index}.closes`, minute)} />
-                      <IconButton aria-label={`Remover período ${weekdays[day]}`} onClick={() => remove(index)}>
-                        <Trash2 size={16} />
-                      </IconButton>
+        <PanelHeading title="Horários da semana" />
+        <table className="w-full border-collapse">
+          <tbody>
+            {SEMANA.map((day) => {
+              const periods = fields.map((field, index) => ({ field, index })).filter(({ field }) => field.weekday === day);
+              return (
+                <tr key={day} className="border-b border-line-soft align-top last:border-0">
+                  <th className="w-36 px-4 py-3 text-left font-medium">{weekdays[day]}</th>
+                  <td className="px-4 py-2">
+                    <div className="flex flex-col gap-2">
+                      {periods.map(({ field, index }) => (
+                        <div key={field.id} className="flex items-center gap-2">
+                          <TimeSelect aria-label={`Abertura ${weekdays[day]}`} {...register(`hours.${index}.opens`, minute)} />
+                          <span className="text-muted">às</span>
+                          <TimeSelect end aria-label={`Fechamento ${weekdays[day]}`} {...register(`hours.${index}.closes`, minute)} />
+                          <IconButton aria-label={`Remover período de ${weekdays[day]}`} onClick={() => remove(index)}>
+                            <Trash2 size={16} />
+                          </IconButton>
+                        </div>
+                      ))}
+                      {!periods.length && <span className="py-1.5 text-muted">Fechado</span>}
                     </div>
-                  ))}
-                  {!periods.length && <span className="pt-2.5 text-[11px] text-[#667759]">Fechado</span>}
-                  <TextButton
-                    className="text-[10px]"
-                    disabled={periods.length >= 5}
-                    onClick={() => append({ weekday: day, opens: 480, closes: 1080 })}
-                  >
-                    <Plus size={14} />
-                    Período
-                  </TextButton>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+                  </td>
+                  <td className="w-px px-4 py-3 text-right whitespace-nowrap">
+                    <TextButton disabled={periods.length >= 5} onClick={() => append({ weekday: day, opens: 480, closes: 1080 })}>
+                      <Plus size={14} />
+                      Período
+                    </TextButton>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
         <PanelFooter>
-          <p className="max-w-[300px] text-xs text-sage">Use vários períodos para incluir pausas. Reservas futuras são preservadas.</p>
+          <span className="text-muted">Use mais de um período no dia para incluir intervalos.</span>
           <PrimaryButton type="submit" disabled={busy}>
-            {busy ? "Salvando…" : "Salvar semana"}
+            {busy ? "Salvando…" : "Salvar horários"}
           </PrimaryButton>
         </PanelFooter>
       </form>

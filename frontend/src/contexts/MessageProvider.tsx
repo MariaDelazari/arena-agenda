@@ -37,12 +37,12 @@ export function MessageProvider({ children }: { children: ReactNode }) {
       {message && (
         <div
           role={message.type === "error" ? "alert" : "status"}
-          className={`fixed bottom-[26px] left-1/2 z-[100] flex max-w-[calc(100vw-32px)] -translate-x-1/2 items-center gap-3 rounded-xl px-4 py-3.5 text-[13px] text-white shadow-[0_6px_30px_#12271c33] ${message.type === "error" ? "bg-danger" : "bg-forest"}`}
+          className={`fixed right-4 bottom-4 z-[100] flex max-w-[calc(100vw-32px)] items-center gap-3 rounded-md border bg-white px-4 py-3 shadow-lg ${message.type === "error" ? "border-danger text-danger" : "border-primary text-primary"}`}
         >
-          <Icon size={20} className="shrink-0 text-lime" />
-          <span>{message.text}</span>
-          <IconButton light aria-label="Fechar mensagem" onClick={() => setMessage(undefined)}>
-            <X size={17} />
+          <Icon size={18} className="shrink-0" />
+          <span className="text-ink">{message.text}</span>
+          <IconButton aria-label="Fechar mensagem" onClick={() => setMessage(undefined)}>
+            <X size={16} />
           </IconButton>
         </div>
       )}

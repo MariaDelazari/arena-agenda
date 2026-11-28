@@ -1,5 +1,5 @@
-import { ArrowRight } from "lucide-react";
 import { useForm } from "react-hook-form";
+import { Link } from "react-router-dom";
 import { PrimaryButton } from "../../components/buttons";
 import { AuthLayout } from "../../components/AuthLayout";
 import { TextInput } from "../../components/inputs";
@@ -27,8 +27,18 @@ export function Login() {
   });
 
   return (
-    <AuthLayout title="Entrar" description="Use o email e a senha da sua conta.">
-      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-[18px]">
+    <AuthLayout
+      title="Entrar"
+      footer={
+        <>
+          Ainda não tem conta?{" "}
+          <Link to="/cadastro" className="font-medium text-primary hover:underline">
+            Criar conta
+          </Link>
+        </>
+      }
+    >
+      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
         <TextInput
           label="Email"
           type="email"
@@ -45,7 +55,6 @@ export function Login() {
         />
         <PrimaryButton type="submit" full disabled={isSubmitting}>
           {isSubmitting ? "Entrando…" : "Entrar"}
-          <ArrowRight size={18} />
         </PrimaryButton>
       </form>
     </AuthLayout>

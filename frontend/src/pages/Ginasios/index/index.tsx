@@ -1,114 +1,122 @@
-import { Plus } from "lucide-react";
-import { DangerButton, PrimaryButton, SecondaryButton } from "../../../components/buttons";
+import { CalendarDays, Clock3, Pencil, Plus, Trash2 } from "lucide-react";
+import { Badge } from "../../../components/Badge";
+import { DangerButton, IconButton, PrimaryButton, SecondaryButton } from "../../../components/buttons";
 import { Empty } from "../../../components/Empty";
 import { FormActions } from "../../../components/FormActions";
 import { FilterField, SearchInput } from "../../../components/inputs";
 import { Loading } from "../../../components/Loading";
 import { Modal } from "../../../components/Modal";
 import { PageHeader } from "../../../components/PageHeader";
-import { plural } from "../../../utils/format";
-import { GymCard } from "../@components/GymCard";
+import { Panel } from "../../../components/Panel";
+import { Table } from "../../../components/Table";
+import type { Gym } from "../../../types";
+import { durationLabel, plural } from "../../../utils/format";
 import { type GinasioStatusFilter, ginasioStatusOptions } from "../shared/interface";
 import { useGinasios } from "./useGinasios";
 
 export function Ginasios() {
-  const {
-    isAdmin,
-    search,
-    status,
-    gyms,
-    loading,
-    deleting,
-    busy,
-    setSearch,
-    setStatus,
-    setDeleting,
-    handleDelete,
-    handleCreate,
-    handleEdit,
-    handleBook,
-    handleSchedule,
-  } = useGinasios();
+  const ginasios = useGinasios();
+  const { isAdmin, search, status, gyms, loading, deleting, busy, setSearch, setStatus, setDeleting } = ginasios;
 
   return (
     <>
       <PageHeader
         title="Ginásios"
-        subtitle="Modalidades, equipamentos e regras de reserva de cada ginásio."
+        subtitle="Espaços disponíveis para reserva, com modalidades, equipamentos e regras."
         actions={
           isAdmin && (
-            <PrimaryButton onClick={handleCreate}>
-              <Plus size={18} />
+            <PrimaryButton onClick={ginasios.handleCreate}>
+              <Plus size={16} />
               Cadastrar ginásio
             </PrimaryButton>
           )
         }
       />
-      <div className="mb-6 flex flex-wrap items-center gap-2.5 md:gap-[15px]">
-        <SearchInput value={search} onChange={setSearch} placeholder="Buscar por nome ou localização" />
-        {isAdmin && (
-          <FilterField label="Situação">
-            <select value={status} onChange={(event) => setStatus(event.target.value as GinasioStatusFilter)}>
-              {ginasioStatusOptions.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-          </FilterField>
-        )}
-        <span className="ml-auto text-xs whitespace-nowrap text-sage">{plural(gyms.length, "ginásio", "ginásios")}</span>
-      </div>
-      {loading ? (
-        <Loading />
-      ) : gyms.length ? (
-        <div className="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-3 xl:gap-[21px]">
-          {gyms.map((gym) => (
-            <GymCard
-              key={gym.id}
-              gym={gym}
-              isAdmin={isAdmin}
-              onBook={() => handleBook(gym)}
-              onEdit={() => handleEdit(gym)}
-              onSchedule={() => handleSchedule(gym)}
-              onDelete={() => setDeleting(gym)}
-            />
-          ))}
+      <Panel>
+        <div className="flex flex-wrap items-end gap-3 border-b border-line p-3">
+          <SearchInput value={search} onChange={setSearch} placeholder="Buscar por nome ou endereço" />
+          {isAdmin && (
+            <FilterField label="Situação">
+              <select value={status} onChange={(event) => setStatus(event.target.value as GinasioStatusFilter)}>
+                {ginasioStatusOptions.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </FilterField>
+          )}
+          <span className="ml-auto self-center text-muted">{plural(gyms.length, "ginásio", "ginásios")}</span>
         </div>
-      ) : (
-        <Empty
-          title="Nenhum ginásio encontrado"
-          description={
-            search
-              ? "Ajuste a pesquisa ou os filtros."
-              : isAdmin
-                ? "Cadastre um ginásio e configure o funcionamento para liberar as reservas."
-                : "Ainda não há ginásios disponíveis."
-          }
-          action={
-            isAdmin &&
-            !search && (
-              <PrimaryButton onClick={handleCreate}>
-                <Plus size={17} />
-                Cadastrar ginásio
-              </PrimaryButton>
-            )
-          }
-        />
-      )}
+        {loading ? (
+          <Loading />
+        ) : gyms.length ? (
+          <Table<Gym>
+            rows={gyms}
+            rowKey={(gym) => gym.id}
+            columns={[
+              {
+                title: "Nome",
+                render: (gym) => (
+                  <>
+                    <strong className="font-medium">{gym.name}</strong>
+                    {gym.description && <span className="block text-xs text-muted">{gym.description}</span>}
+                  </>
+                ),
+              },
+              { title: "Endereço", render: (gym) => gym.address },
+              { title: "Modalidades", render: (gym) => gym.sports.join(", ") || "—" },
+              { title: "Durações", render: (gym) => gym.durations.map(durationLabel).join(", "), className: "whitespace-nowrap" },
+              ...(isAdmin
+                ? [{ title: "Situação", render: (gym: Gym) => <Badge tone={gym.active ? "success" : "muted"}>{gym.active ? "Ativo" : "Inativo"}</Badge> }]
+                : []),
+              {
+                title: <span className="sr-only">Ações</span>,
+                className: "w-px",
+                render: (gym) => (
+                  <div className="flex justify-end">
+                    {gym.active && (
+                      <IconButton aria-label="Ver agenda" onClick={() => ginasios.handleAgenda(gym)}>
+                        <CalendarDays size={16} />
+                      </IconButton>
+                    )}
+                    {isAdmin && (
+                      <>
+                        <IconButton aria-label="Editar" onClick={() => ginasios.handleEdit(gym)}>
+                          <Pencil size={16} />
+                        </IconButton>
+                        <IconButton aria-label="Funcionamento" onClick={() => ginasios.handleSchedule(gym)}>
+                          <Clock3 size={16} />
+                        </IconButton>
+                        <IconButton aria-label="Excluir" onClick={() => setDeleting(gym)}>
+                          <Trash2 size={16} />
+                        </IconButton>
+                      </>
+                    )}
+                  </div>
+                ),
+              },
+            ]}
+          />
+        ) : (
+          <Empty title="Nenhum ginásio encontrado." description={search ? "Ajuste a pesquisa." : undefined} />
+        )}
+      </Panel>
       {deleting && (
         <Modal
-          title="Excluir este ginásio?"
-          description="A exclusão só é permitida se não houver histórico de reservas ou bloqueios; caso contrário, inative-o."
+          title="Excluir ginásio"
+          description="Só é possível excluir ginásios sem reservas ou bloqueios. Nos demais casos, inative o ginásio."
           onClose={() => setDeleting(undefined)}
         >
-          <strong>{deleting.name}</strong>
+          <p>
+            Confirma a exclusão de <strong>{deleting.name}</strong>?
+          </p>
           <FormActions>
             <SecondaryButton onClick={() => setDeleting(undefined)} disabled={busy}>
               Voltar
             </SecondaryButton>
-            <DangerButton onClick={handleDelete} disabled={busy}>
-              {busy ? "Excluindo…" : "Excluir ginásio"}
+            <DangerButton onClick={ginasios.handleDelete} disabled={busy}>
+              {busy ? "Excluindo…" : "Excluir"}
             </DangerButton>
           </FormActions>
         </Modal>

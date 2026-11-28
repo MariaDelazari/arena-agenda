@@ -4,17 +4,20 @@ import { useAuth } from "../../../contexts/AuthProvider";
 import { useAppMessage } from "../../../contexts/MessageProvider";
 import { findGyms } from "../../../services/gymService";
 import { cancelReservation, findReservations } from "../../../services/reservationService";
-import type { Gym, Reservation, ReservationKind } from "../../../types";
+import type { Gym, Paginated, Reservation, ReservationKind } from "../../../types";
 import { getApiErrorMessage } from "../../../utils/apiError";
 import { initialFilters, type ReservationListFilters } from "../shared/interface";
 
-export function useAgendamentos(kind: ReservationKind) {
+const vazio: Paginated<Reservation> = { data: [], meta: { page: 1, limit: 10, total: 0 } };
+
+export function useReservas(kind: ReservationKind) {
   const { isAdmin } = useAuth();
   const message = useAppMessage();
   const navigate = useNavigate();
   const blocks = kind === "BLOCK";
   const [filters, setFilters] = useState<ReservationListFilters>(initialFilters);
-  const [reservations, setReservations] = useState<Reservation[]>([]);
+  const [page, setPage] = useState(1);
+  const [result, setResult] = useState(vazio);
   const [gyms, setGyms] = useState<Gym[]>([]);
   const [loading, setLoading] = useState(true);
   const [detail, setDetail] = useState<Reservation>();
@@ -24,11 +27,11 @@ export function useAgendamentos(kind: ReservationKind) {
 
   const loadReservations = useCallback(() => {
     setLoading(true);
-    return findReservations(kind, filters)
-      .then(setReservations)
-      .catch((error) => message.error(getApiErrorMessage(error, "Não foi possível carregar os agendamentos.")))
+    return findReservations(kind, { ...filters, page })
+      .then(setResult)
+      .catch((error) => message.error(getApiErrorMessage(error, "Não foi possível carregar as reservas.")))
       .finally(() => setLoading(false));
-  }, [filters, kind, message]);
+  }, [filters, kind, message, page]);
 
   useEffect(() => {
     void loadReservations();
@@ -42,7 +45,7 @@ export function useAgendamentos(kind: ReservationKind) {
     setBusy(true);
     try {
       await cancelReservation(kind, canceling!.id);
-      message.success(blocks ? "Bloqueio liberado." : "Reserva cancelada. O horário foi liberado.");
+      message.success(blocks ? "Bloqueio liberado." : "Reserva cancelada.");
       setCanceling(undefined);
       await loadReservations();
     } catch (error) {
@@ -52,15 +55,17 @@ export function useAgendamentos(kind: ReservationKind) {
     }
   };
 
-  const updateFilter = <K extends keyof ReservationListFilters>(key: K, value: ReservationListFilters[K]) =>
+  const updateFilter = <K extends keyof ReservationListFilters>(key: K, value: ReservationListFilters[K]) => {
+    setPage(1);
     setFilters((current) => ({ ...current, [key]: value }));
+  };
 
   return {
     kind,
     blocks,
     isAdmin,
     filters,
-    reservations,
+    result,
     gyms,
     loading,
     detail,
@@ -69,14 +74,18 @@ export function useAgendamentos(kind: ReservationKind) {
     canClearFilters: JSON.stringify(filters) !== JSON.stringify(initialFilters),
     isEditable: (reservation: Reservation) => reservation.status === "CONFIRMED" && reservation.startsAt > now,
     updateFilter,
+    setPage,
     setDetail,
     setCanceling,
     handleCancel,
-    handleClearFilters: () => setFilters(initialFilters),
-    handleCreate: () => navigate(blocks ? "/bloqueios/novo" : "/agenda"),
+    handleClearFilters: () => {
+      setPage(1);
+      setFilters(initialFilters);
+    },
+    handleCreate: () => navigate(blocks ? "/bloqueios/novo" : "/reservas/nova"),
     handleEdit: (reservation: Reservation) =>
-      navigate(blocks ? `/bloqueios/${reservation.id}/editar` : `/agendamentos/${reservation.id}/remarcar`),
+      navigate(blocks ? `/bloqueios/${reservation.id}/editar` : `/reservas/${reservation.id}/remarcar`),
   };
 }
 
-export type UseAgendamentos = ReturnType<typeof useAgendamentos>;
+export type UseReservas = ReturnType<typeof useReservas>;

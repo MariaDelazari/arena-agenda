@@ -1,4 +1,3 @@
-import { LockKeyhole, UserRound } from "lucide-react";
 import { PrimaryButton, SecondaryButton } from "../../components/buttons";
 import { TextInput } from "../../components/inputs";
 import { PageHeader } from "../../components/PageHeader";
@@ -14,9 +13,9 @@ export function Perfil() {
   return (
     <>
       <PageHeader title="Meu perfil" subtitle="Dados de contato e senha da sua conta." />
-      <div className="grid items-start gap-[23px] xl:grid-cols-[1.3fr_1fr]">
+      <div className="grid items-start gap-4 lg:grid-cols-2">
         <Panel>
-          <PanelHeading title="Dados pessoais" icon={<UserRound size={20} />} />
+          <PanelHeading title="Dados pessoais" />
           <form onSubmit={onSubmitPerfil} noValidate>
             <PanelBody>
               <TextInput
@@ -27,14 +26,14 @@ export function Perfil() {
               />
               <TextInput label="Email" type="email" value={user.email} disabled />
               <TextInput label="Telefone" optional type="tel" autoComplete="tel" maxLength={30} {...perfilForm.register("phone")} />
-              <PrimaryButton type="submit" className="self-start" disabled={perfilForm.formState.isSubmitting}>
+              <PrimaryButton type="submit" className="self-end" disabled={perfilForm.formState.isSubmitting}>
                 {perfilForm.formState.isSubmitting ? "Salvando…" : "Salvar perfil"}
               </PrimaryButton>
             </PanelBody>
           </form>
         </Panel>
         <Panel>
-          <PanelHeading title="Alterar senha" icon={<LockKeyhole size={20} />} />
+          <PanelHeading title="Alterar senha" />
           <form onSubmit={onSubmitSenha} noValidate>
             <PanelBody>
               <TextInput
@@ -52,7 +51,7 @@ export function Perfil() {
                 help={`${PASSWORD_HINT} Após a alteração, todas as sessões serão encerradas.`}
                 {...senhaForm.register("password", { validate: passwordRules })}
               />
-              <SecondaryButton type="submit" className="self-start" disabled={senhaForm.formState.isSubmitting}>
+              <SecondaryButton type="submit" className="self-end" disabled={senhaForm.formState.isSubmitting}>
                 {senhaForm.formState.isSubmitting ? "Alterando…" : "Alterar senha"}
               </SecondaryButton>
             </PanelBody>

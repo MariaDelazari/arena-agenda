@@ -1,10 +1,10 @@
 import type { ComponentProps, ReactNode } from "react";
 
-type CheckboxInputProps = ComponentProps<"input"> & { label: ReactNode; compact?: boolean };
+type CheckboxInputProps = ComponentProps<"input"> & { label: ReactNode };
 
-export function CheckboxInput({ label, compact = false, className = "", ...props }: CheckboxInputProps) {
+export function CheckboxInput({ label, className = "", ...props }: CheckboxInputProps) {
   return (
-    <label className={`flex-row items-center ${compact ? "gap-1.5" : "min-h-10 gap-[9px]"} text-xs text-[#637c51] ${className}`}>
+    <label className={`flex-row items-center gap-2 font-normal ${className}`}>
       <input type="checkbox" {...props} />
       {label}
     </label>

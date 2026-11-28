@@ -1,4 +1,3 @@
-import { Save } from "lucide-react";
 import type { UseFormReturn } from "react-hook-form";
 import { PrimaryButton, SecondaryButton } from "../../../../components/buttons";
 import { FormActions } from "../../../../components/FormActions";
@@ -27,7 +26,6 @@ export function UsuarioFormPage({ title, subtitle, form, editing = false, loadin
     <>
       <SecondaryButton onClick={onCancel}>Cancelar</SecondaryButton>
       <PrimaryButton type="submit" form="usuario-form" disabled={isSubmitting || loadingPage}>
-        <Save size={16} />
         {isSubmitting ? "Salvando…" : "Salvar"}
       </PrimaryButton>
     </>
@@ -35,14 +33,14 @@ export function UsuarioFormPage({ title, subtitle, form, editing = false, loadin
 
   return (
     <>
-      <PageHeader title={title} subtitle={subtitle} actions={actions} />
+      <PageHeader title={title} subtitle={subtitle} />
       <Panel className="max-w-2xl">
         {loadingPage ? (
           <Loading />
         ) : (
           <PanelBody>
-            <form id="usuario-form" onSubmit={onSubmit} noValidate className="flex flex-col gap-[18px]">
-              <div className="grid gap-[17px] sm:grid-cols-2">
+            <form id="usuario-form" onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
+              <div className="grid gap-4 sm:grid-cols-2">
                 <TextInput
                   label="Nome"
                   disabled={editing}
@@ -74,7 +72,7 @@ export function UsuarioFormPage({ title, subtitle, form, editing = false, loadin
               {editing && (
                 <>
                   <CheckboxInput label="Conta ativa" {...register("active")} />
-                  <p className="text-xs text-sage">
+                  <p className="text-xs text-muted">
                     Para inativar, cancele antes as reservas futuras da conta. É necessário manter um administrador ativo.
                   </p>
                 </>

@@ -1,29 +1,79 @@
-import { SecondaryButton } from "../../../components/buttons";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { buttonClass, SecondaryButton } from "../../../components/buttons";
 import { Empty } from "../../../components/Empty";
+import { FilterField } from "../../../components/inputs";
 import { Loading } from "../../../components/Loading";
 import { PageHeader } from "../../../components/PageHeader";
-import { BookingFlow } from "../@components/BookingFlow";
+import { Panel } from "../../../components/Panel";
+import { formatDate } from "../../../utils/format";
+import { WeekGrid } from "../@components/WeekGrid";
+import { type CellState, cellLabels, cellStyles } from "../shared/interface";
 import { useAgenda } from "./useAgenda";
 
+const LEGENDA: CellState[] = ["available", "mine", "occupied", "blocked", "unavailable", "closed"];
+
 export function Agenda() {
-  const { id, gyms, editing, loading, initialGymId, handleDone, handleBack, handleGyms } = useAgenda();
+  const { gyms, gym, days, rows, loading, weekStart, weekEnd, cellState, handleGymChange, handleWeekChange, handleBook } = useAgenda();
 
   return (
     <>
       <PageHeader
-        title={id ? "Remarcar reserva" : "Nova reserva"}
-        subtitle="Escolha o ginásio, a data e o horário de início."
+        title="Agenda"
+        subtitle="Horários livres e ocupados da semana. Clique em um horário livre para reservar."
+        actions={
+          <Link className={buttonClass("primary")} to="/reservas/nova">
+            Nova reserva
+          </Link>
+        }
       />
-      {loading ? (
-        <Loading />
-      ) : gyms.length && (!id || editing) ? (
-        <BookingFlow key={id ?? "new"} gyms={gyms} initialGymId={initialGymId} editing={editing} onDone={handleDone} onBack={handleBack} />
+      {!gym && !loading ? (
+        <Panel>
+          <Empty title="Nenhum ginásio disponível para reserva." />
+        </Panel>
       ) : (
-        <Empty
-          title="Nenhum ginásio disponível"
-          description="Os ginásios aparecem aqui depois de cadastrados e com o funcionamento configurado."
-          action={<SecondaryButton onClick={handleGyms}>Consultar ginásios</SecondaryButton>}
-        />
+        <Panel>
+          <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line p-3">
+            <FilterField label="Ginásio">
+              <select value={gym?.id ?? ""} onChange={(event) => handleGymChange(event.target.value)}>
+                {gyms.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.name}
+                  </option>
+                ))}
+              </select>
+            </FilterField>
+            <div className="flex items-center gap-2">
+              <SecondaryButton small aria-label="Semana anterior" onClick={() => handleWeekChange(-7)}>
+                <ChevronLeft size={16} />
+              </SecondaryButton>
+              <SecondaryButton small onClick={() => handleWeekChange(0)}>
+                Semana atual
+              </SecondaryButton>
+              <SecondaryButton small aria-label="Próxima semana" onClick={() => handleWeekChange(7)}>
+                <ChevronRight size={16} />
+              </SecondaryButton>
+              <span className="ml-1 font-medium">
+                {formatDate(weekStart)} a {formatDate(weekEnd)}
+              </span>
+            </div>
+          </div>
+          <ul className="flex flex-wrap gap-4 border-b border-line px-3 py-2 text-xs text-muted">
+            {LEGENDA.map((state) => (
+              <li key={state} className="flex items-center gap-1.5">
+                <span className={`size-3 rounded-sm border border-line ${cellStyles[state]}`} />
+                {cellLabels[state]}
+              </li>
+            ))}
+          </ul>
+          {loading ? (
+            <Loading />
+          ) : rows.length ? (
+            <WeekGrid days={days} rows={rows} cellState={cellState} onBook={handleBook} />
+          ) : (
+            <Empty title="O ginásio não funciona nesta semana." />
+          )}
+        </Panel>
       )}
     </>
   );

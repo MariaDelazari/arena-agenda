@@ -1,8 +1,8 @@
-import type { Role, User } from "../types";
+import type { Paginated, Role, User } from "../types";
 import { api } from "./api";
 
-export async function findUsers(search = ""): Promise<User[]> {
-  const { data } = await api.get<User[]>("/users", { params: { search: search.trim() || undefined } });
+export async function findUsers(search: string, page: number): Promise<Paginated<User>> {
+  const { data } = await api.get<Paginated<User>>("/users", { params: { search: search.trim() || undefined, page } });
   return data;
 }
 

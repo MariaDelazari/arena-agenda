@@ -1,4 +1,3 @@
-import { Save } from "lucide-react";
 import type { UseFormReturn } from "react-hook-form";
 import { PrimaryButton, SecondaryButton } from "../../../../components/buttons";
 import { FormActions } from "../../../../components/FormActions";
@@ -28,7 +27,6 @@ export function GinasioFormPage({ title, subtitle, submitLabel, form, loadingPag
     <>
       <SecondaryButton onClick={onCancel}>Cancelar</SecondaryButton>
       <PrimaryButton type="submit" form="ginasio-form" disabled={isSubmitting || loadingPage}>
-        <Save size={16} />
         {isSubmitting ? "Salvando…" : submitLabel}
       </PrimaryButton>
     </>
@@ -36,14 +34,14 @@ export function GinasioFormPage({ title, subtitle, submitLabel, form, loadingPag
 
   return (
     <>
-      <PageHeader title={title} subtitle={subtitle} actions={actions} />
+      <PageHeader title={title} subtitle={subtitle} />
       <Panel>
         {loadingPage ? (
           <Loading />
         ) : (
           <PanelBody>
             <form id="ginasio-form" onSubmit={onSubmit} noValidate>
-              <div className="grid gap-[17px] sm:grid-cols-2">
+              <div className="grid gap-4 sm:grid-cols-2">
                 <TextInput
                   label="Nome do ginásio"
                   error={errors.name?.message}
@@ -60,8 +58,8 @@ export function GinasioFormPage({ title, subtitle, submitLabel, form, loadingPag
                 <TextInput label="Modalidades" optional="separadas por vírgulas" placeholder="Basquete, vôlei, futsal" {...register("sports")} />
                 <TextInput label="Equipamentos" optional placeholder="Vestiários, arquibancada" {...register("resources")} />
               </div>
-              <h3 className="mt-6 mb-[17px] text-sm">Política de agendamento</h3>
-              <div className="grid gap-[17px] sm:grid-cols-2">
+              <h3 className="mt-6 mb-3 font-semibold">Política de agendamento</h3>
+              <div className="grid gap-4 sm:grid-cols-2">
                 <TextInput
                   label="Durações permitidas, em minutos"
                   error={errors.durations?.message}
@@ -72,7 +70,7 @@ export function GinasioFormPage({ title, subtitle, submitLabel, form, loadingPag
                 <TextInput label="Antecedência para cancelar, em minutos" type="number" min={0} {...register("cancelLeadMinutes", number)} />
                 <CheckboxInput label="Ginásio ativo" {...register("active")} />
               </div>
-              <p className="mt-2 text-xs text-sage">Inativação e políticas incompatíveis serão impedidas se houver reservas futuras.</p>
+              <p className="mt-2 text-xs text-muted">Inativação e políticas incompatíveis serão impedidas se houver reservas futuras.</p>
               <FormActions>{actions}</FormActions>
             </form>
           </PanelBody>

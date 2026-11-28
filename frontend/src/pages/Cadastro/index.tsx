@@ -1,12 +1,12 @@
-import { ArrowRight } from "lucide-react";
 import { useForm } from "react-hook-form";
+import { Link } from "react-router-dom";
 import { PrimaryButton } from "../../components/buttons";
 import { AuthLayout } from "../../components/AuthLayout";
 import { TextInput } from "../../components/inputs";
 import { useAuth } from "../../contexts/AuthProvider";
 import { useAppMessage } from "../../contexts/MessageProvider";
 import { getApiErrorMessage } from "../../utils/apiError";
-import { passwordRules, PASSWORD_HINT } from "../../utils/password";
+import { PASSWORD_HINT, passwordRules } from "../../utils/password";
 
 interface CadastroFormValues {
   name: string;
@@ -29,8 +29,18 @@ export function Cadastro() {
   });
 
   return (
-    <AuthLayout title="Criar conta" description="Cadastre-se para reservar horários nos ginásios.">
-      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-[18px]">
+    <AuthLayout
+      title="Criar conta"
+      footer={
+        <>
+          Já tem conta?{" "}
+          <Link to="/login" className="font-medium text-primary hover:underline">
+            Entrar
+          </Link>
+        </>
+      }
+    >
+      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
         <TextInput
           label="Nome"
           autoComplete="name"
@@ -58,7 +68,6 @@ export function Cadastro() {
         />
         <PrimaryButton type="submit" full disabled={isSubmitting}>
           {isSubmitting ? "Criando…" : "Criar conta"}
-          <ArrowRight size={18} />
         </PrimaryButton>
       </form>
     </AuthLayout>

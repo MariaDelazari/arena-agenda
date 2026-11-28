@@ -2,6 +2,7 @@ import { Empty } from "../../../components/Empty";
 import { FilterField } from "../../../components/inputs";
 import { Loading } from "../../../components/Loading";
 import { PageHeader } from "../../../components/PageHeader";
+import { Panel } from "../../../components/Panel";
 import { DateExceptionsForm } from "../@components/DateExceptionsForm";
 import { WeeklyHoursForm } from "../@components/WeeklyHoursForm";
 import { useFuncionamento } from "./useFuncionamento";
@@ -16,7 +17,7 @@ export function Funcionamento() {
         title="Funcionamento"
         subtitle="Horários semanais e exceções (feriados e datas especiais) de cada ginásio."
       />
-      <div className="mb-6 flex items-center">
+      <div className="mb-4">
         <FilterField label="Ginásio">
           <select value={gymId ?? ""} onChange={(event) => handleSelectGym(event.target.value)}>
             {gyms.map((gym) => (
@@ -30,9 +31,11 @@ export function Funcionamento() {
       {loading ? (
         <Loading />
       ) : !gyms.length ? (
-        <Empty title="Nenhum ginásio cadastrado" description="Cadastre um ginásio para configurar o funcionamento." />
+        <Panel>
+          <Empty title="Nenhum ginásio cadastrado." description="Cadastre um ginásio para configurar o funcionamento." />
+        </Panel>
       ) : schedule ? (
-        <div className="grid items-start gap-[23px] xl:grid-cols-[1.3fr_1fr]">
+        <div className="grid items-start gap-4 lg:grid-cols-[3fr_2fr]">
           <WeeklyHoursForm hours={schedule.hours} busy={busy} onSave={handleSaveHours} />
           <DateExceptionsForm exceptions={schedule.exceptions} busy={busy} onSave={handleSaveException} onDelete={handleDeleteException} />
         </div>

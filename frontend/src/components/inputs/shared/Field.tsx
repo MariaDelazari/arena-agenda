@@ -12,12 +12,11 @@ export function Field({ label, optional, error, help, className = "", children }
   return (
     <label className={className}>
       <span>
-        {label}{" "}
-        {optional && <span className="text-[11px] font-normal text-sage">{optional === true ? "opcional" : optional}</span>}
+        {label} {optional && <span className="font-normal text-muted">({optional === true ? "opcional" : optional})</span>}
       </span>
       {children}
-      {error && <span className="text-xs font-medium text-[#b42318]">{error}</span>}
-      {help && <span className="text-xs font-normal text-sage">{help}</span>}
+      {error && <span className="text-xs font-normal text-danger">{error}</span>}
+      {help && !error && <span className="text-xs font-normal text-muted">{help}</span>}
     </label>
   );
 }

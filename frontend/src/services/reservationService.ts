@@ -1,17 +1,27 @@
-import type { Availability, HistoryEvent, Reservation, ReservationFilters, ReservationKind, ReservationPayload } from "../types";
+import type {
+  Availability,
+  HistoryEvent,
+  Paginated,
+  Reservation,
+  ReservationFilters,
+  ReservationKind,
+  ReservationPayload,
+  WeekDay,
+} from "../types";
 import { api } from "./api";
 
 const basePath = (kind: ReservationKind) => (kind === "BOOKING" ? "/bookings" : "/blocks");
 
-export async function findReservations(kind: ReservationKind, filters: ReservationFilters = {}): Promise<Reservation[]> {
+export async function findReservations(kind: ReservationKind, filters: ReservationFilters = {}): Promise<Paginated<Reservation>> {
   const params = {
     search: filters.search?.trim() || undefined,
     date: filters.date || undefined,
     gymId: filters.gymId || undefined,
     status: filters.status || undefined,
     mine: filters.mine || undefined,
+    page: filters.page,
   };
-  const { data } = await api.get<Reservation[]>(basePath(kind), { params });
+  const { data } = await api.get<Paginated<Reservation>>(basePath(kind), { params });
   return data;
 }
 
@@ -43,4 +53,9 @@ export async function findReservationHistory(kind: ReservationKind, id: string):
 export async function findAvailability(params: { gymId: string; date: string; duration: number; excludeId?: string }): Promise<Availability> {
   const { data } = await api.get<Availability>("/bookings/availability", { params });
   return data;
+}
+
+export async function findWeekSchedule(gymId: string, start: string): Promise<WeekDay[]> {
+  const { data } = await api.get<{ days: WeekDay[] }>("/bookings/week", { params: { gymId, start } });
+  return data.days;
 }

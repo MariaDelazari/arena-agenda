@@ -1,6 +1,6 @@
-import { ReservationList } from "../../Agendamentos/@components/ReservationList";
-import { useAgendamentos } from "../../Agendamentos/index/useAgendamentos";
+import { ReservationList } from "../../Reservas/@components/ReservationList";
+import { useReservas } from "../../Reservas/index/useReservas";
 
 export function Bloqueios() {
-  return <ReservationList {...useAgendamentos("BLOCK")} />;
+  return <ReservationList {...useReservas("BLOCK")} />;
 }

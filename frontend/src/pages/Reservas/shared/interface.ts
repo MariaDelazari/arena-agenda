@@ -1,5 +1,5 @@
 import type { BadgeTone } from "../../../components/Badge";
-import type { ReservationKind, ReservationStatus } from "../../../types";
+import type { ReservationKind, ReservationStatus, SlotState } from "../../../types";
 
 export interface ReservationListFilters {
   search: string;
@@ -14,7 +14,7 @@ export const initialFilters: ReservationListFilters = { search: "", date: "", gy
 export const statusTone: Record<ReservationStatus, BadgeTone> = {
   CONFIRMED: "success",
   CANCELLED: "muted",
-  COMPLETED: "blue",
+  COMPLETED: "info",
 };
 
 export const statusLabels: Record<ReservationKind, Record<ReservationStatus, string>> = {
@@ -24,6 +24,25 @@ export const statusLabels: Record<ReservationKind, Record<ReservationStatus, str
 
 export const historyActionLabel: Record<string, string> = {
   CREATED: "Criado",
-  UPDATED: "Remarcado / editado",
+  UPDATED: "Remarcado",
   CANCELLED: "Cancelado",
 };
+
+export interface ReservaFormValues {
+  title: string;
+  notes: string;
+}
+
+export const slotStyles: Record<SlotState, string> = {
+  available: "border-line bg-white text-ink hover:border-primary hover:bg-primary-soft",
+  occupied: "border-transparent bg-info-soft text-info",
+  blocked: "border-transparent bg-warning-soft text-warning",
+  unavailable: "border-transparent bg-page text-muted/70",
+};
+
+export const slotLegend: { state: SlotState; label: string }[] = [
+  { state: "available", label: "Livre" },
+  { state: "occupied", label: "Reservado" },
+  { state: "blocked", label: "Bloqueado" },
+  { state: "unavailable", label: "Indisponível" },
+];

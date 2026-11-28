@@ -2,7 +2,7 @@ import { DangerButton, SecondaryButton } from "../../../components/buttons";
 import { FormActions } from "../../../components/FormActions";
 import { Modal } from "../../../components/Modal";
 import type { Reservation } from "../../../types";
-import { dateLabel, timeRange } from "../../../utils/format";
+import { formatDate, timeRange } from "../../../utils/format";
 
 interface CancelReservationModalProps {
   reservation: Reservation;
@@ -16,23 +16,26 @@ export function CancelReservationModal({ reservation, busy, onConfirm, onClose }
 
   return (
     <Modal
-      title={block ? "Liberar este bloqueio?" : "Cancelar esta reserva?"}
-      description="O registro e seu histórico serão preservados, e o horário será liberado."
+      title={block ? "Liberar bloqueio" : "Cancelar reserva"}
+      description="O registro e o histórico são mantidos e o horário fica livre."
       onClose={onClose}
     >
-      <div className="flex flex-col gap-2 rounded-[10px] bg-soft p-5 text-xs text-[#839271]">
-        <strong className="text-sm text-ink">{reservation.title}</strong>
-        <span>{reservation.gymName}</span>
-        <span>
-          {dateLabel(reservation.date)} · {timeRange(reservation.starts, reservation.ends)}
-        </span>
-      </div>
+      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+        <dt className="text-muted">{block ? "Motivo" : "Atividade"}</dt>
+        <dd>{reservation.title}</dd>
+        <dt className="text-muted">Ginásio</dt>
+        <dd>{reservation.gymName}</dd>
+        <dt className="text-muted">Data</dt>
+        <dd>
+          {formatDate(reservation.date)}, {timeRange(reservation.starts, reservation.ends)}
+        </dd>
+      </dl>
       <FormActions>
         <SecondaryButton disabled={busy} onClick={onClose}>
           Voltar
         </SecondaryButton>
         <DangerButton disabled={busy} onClick={onConfirm}>
-          {busy ? "Aguarde…" : block ? "Liberar bloqueio" : "Confirmar cancelamento"}
+          {busy ? "Aguarde…" : block ? "Liberar bloqueio" : "Cancelar reserva"}
         </DangerButton>
       </FormActions>
     </Modal>

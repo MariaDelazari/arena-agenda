@@ -88,6 +88,7 @@ export interface ReservationFilters {
   gymId?: string;
   status?: ReservationStatus | "";
   mine?: boolean;
+  page?: number;
 }
 
 export type SlotState = "available" | "occupied" | "blocked" | "unavailable";
@@ -107,5 +108,17 @@ export interface HistoryEvent {
 
 export interface Dashboard {
   counts: { gyms: number; users: number; bookings: number; blocks: number };
+  upcoming: Reservation[];
   recent: { action: string; entityType: string; createdAt: string; actorName: string }[];
+}
+
+export interface Paginated<T> {
+  data: T[];
+  meta: { page: number; limit: number; total: number };
+}
+
+export interface WeekDay {
+  date: string;
+  hours: Window[];
+  occupied: { starts: number; ends: number; kind: ReservationKind; mine: boolean }[];
 }

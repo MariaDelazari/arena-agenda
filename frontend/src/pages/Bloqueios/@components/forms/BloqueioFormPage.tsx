@@ -1,4 +1,3 @@
-import { Save } from "lucide-react";
 import type { UseFormReturn } from "react-hook-form";
 import { PrimaryButton, SecondaryButton } from "../../../../components/buttons";
 import { FormActions } from "../../../../components/FormActions";
@@ -28,7 +27,6 @@ export function BloqueioFormPage({ title, submitLabel, form, gyms, loadingPage, 
     <>
       <SecondaryButton onClick={onCancel}>Cancelar</SecondaryButton>
       <PrimaryButton type="submit" form="bloqueio-form" disabled={isSubmitting || loadingPage}>
-        <Save size={16} />
         {isSubmitting ? "Salvando…" : submitLabel}
       </PrimaryButton>
     </>
@@ -39,14 +37,13 @@ export function BloqueioFormPage({ title, submitLabel, form, gyms, loadingPage, 
       <PageHeader
         title={title}
         subtitle="O bloqueio não pode coincidir com reservas existentes."
-        actions={actions}
       />
       <Panel className="max-w-2xl">
         {loadingPage ? (
           <Loading />
         ) : (
           <PanelBody>
-            <form id="bloqueio-form" onSubmit={onSubmit} noValidate className="flex flex-col gap-[18px]">
+            <form id="bloqueio-form" onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
               <SelectInput
                 label="Ginásio"
                 error={errors.gymId?.message}
@@ -54,7 +51,7 @@ export function BloqueioFormPage({ title, submitLabel, form, gyms, loadingPage, 
                 {...register("gymId", { required: "Selecione um ginásio." })}
               />
               <TextInput label="Data" type="date" error={errors.date?.message} {...register("date", { required: "Informe a data." })} />
-              <div className="grid gap-[17px] sm:grid-cols-2">
+              <div className="grid gap-4 sm:grid-cols-2">
                 <label>
                   Início
                   <TimeSelect className="!w-full" aria-label="Início do bloqueio" {...register("starts", minute)} />
@@ -70,7 +67,7 @@ export function BloqueioFormPage({ title, submitLabel, form, gyms, loadingPage, 
                       validate: (ends, values) => ends > values.starts || "O término deve ser depois do início.",
                     })}
                   />
-                  {errors.ends && <span className="text-xs font-medium text-[#b42318]">{errors.ends.message}</span>}
+                  {errors.ends && <span className="text-xs text-danger">{errors.ends.message}</span>}
                 </label>
               </div>
               <TextInput

@@ -7,20 +7,26 @@ import { getApiErrorMessage } from "../../../utils/apiError";
 import { addDays, formatTime, isValidDate, today } from "../../../utils/time";
 import type { ReservaFormValues } from "../shared/interface";
 
+export interface BookingInitialValues {
+  gymId?: string;
+  date?: string;
+  start?: number;
+}
+
 interface UseBookingFlowParams {
   gyms: Gym[];
-  initialGymId?: string;
+  initial: BookingInitialValues;
   editing?: Reservation;
   onDone: (reservation: Reservation) => void;
 }
 
-export function useBookingFlow({ gyms, initialGymId, editing, onDone }: UseBookingFlowParams) {
+export function useBookingFlow({ gyms, initial, editing, onDone }: UseBookingFlowParams) {
   const message = useAppMessage();
-  const [gymId, setGymId] = useState(editing?.gymId ?? initialGymId ?? gyms[0].id);
+  const [gymId, setGymId] = useState(editing?.gymId ?? initial.gymId ?? gyms[0].id);
   const gym = gyms.find((item) => item.id === gymId) ?? gyms[0];
-  const [date, setDate] = useState(editing?.date ?? addDays(today(), 1));
+  const [date, setDate] = useState(editing?.date ?? initial.date ?? addDays(today(), 1));
   const [duration, setDuration] = useState(editing ? editing.ends - editing.starts : gym.durations[0]);
-  const [selected, setSelected] = useState<number | null>(editing?.starts ?? null);
+  const [selected, setSelected] = useState<number | null>(editing?.starts ?? initial.start ?? null);
   const [summary, setSummary] = useState(false);
   const [availability, setAvailability] = useState<Availability>();
   const [loading, setLoading] = useState(false);
@@ -34,7 +40,7 @@ export function useBookingFlow({ gyms, initialGymId, editing, onDone }: UseBooki
     setLoading(true);
     findAvailability({ gymId: gym.id, date, duration, excludeId: editing?.id })
       .then(setAvailability)
-      .catch((error) => message.error(getApiErrorMessage(error, "Não foi possível consultar a disponibilidade.")))
+      .catch((error) => message.error(getApiErrorMessage(error, "Não foi possível consultar os horários.")))
       .finally(() => setLoading(false));
   }, [date, duration, editing?.id, gym.id, message]);
 
@@ -78,7 +84,6 @@ export function useBookingFlow({ gyms, initialGymId, editing, onDone }: UseBooki
     onSubmit,
     setSelected,
     setSummary,
-    loadAvailability,
     handleGymChange: (id: string) => {
       const next = gyms.find((item) => item.id === id)!;
       setGymId(next.id);
@@ -91,7 +96,7 @@ export function useBookingFlow({ gyms, initialGymId, editing, onDone }: UseBooki
     },
     handleDurationChange: (value: number) => {
       setDuration(value);
-      resetChoice();
+      setSummary(false);
     },
   };
 }

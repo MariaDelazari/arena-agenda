@@ -1,12 +1,12 @@
-import { CalendarOff, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { IconButton, SecondaryButton, TextButton } from "../../../components/buttons";
 import { CheckboxInput, TextInput, TimeSelect } from "../../../components/inputs";
 import { Panel, PanelBody, PanelHeading } from "../../../components/Panel";
 import type { DateException } from "../../../types";
-import { dateLabel } from "../../../utils/format";
-import { formatTime, today } from "../../../utils/time";
+import { formatDate, timeRange } from "../../../utils/format";
+import { today } from "../../../utils/time";
 import type { ExcecaoFormValues } from "../shared/interface";
 
 interface DateExceptionsFormProps {
@@ -25,16 +25,16 @@ export function DateExceptionsForm({ exceptions, busy, onSave, onDelete }: DateE
 
   return (
     <Panel>
-      <PanelHeading title="Exceções por data" icon={<CalendarOff size={20} />} />
+      <PanelHeading title="Exceções por data" />
       <form onSubmit={handleSubmit(onSave)}>
         <PanelBody>
           <TextInput label="Data" type="date" {...register("date", { required: true })} />
-          <CheckboxInput label="Fechado neste dia" {...register("closed")} />
+          <CheckboxInput label="Fechado nesta data" {...register("closed")} />
           {!watch("closed") && (
-            <div className="flex items-center gap-[9px]">
-              <TimeSelect aria-label="Abertura da exceção" {...register("opens", minute)} />
-              <span className="text-[10px] text-[#8a987c]">até</span>
-              <TimeSelect end aria-label="Fechamento da exceção" {...register("closes", minute)} />
+            <div className="flex items-center gap-2">
+              <TimeSelect aria-label="Abertura" {...register("opens", minute)} />
+              <span className="text-muted">às</span>
+              <TimeSelect end aria-label="Fechamento" {...register("closes", minute)} />
             </div>
           )}
           <TextInput
@@ -42,49 +42,53 @@ export function DateExceptionsForm({ exceptions, busy, onSave, onDelete }: DateE
             optional
             maxLength={300}
             placeholder="Ex.: feriado municipal"
-            help="A exceção substitui a semana padrão nesta data. Se já existir, será atualizada."
+            help="Substitui o horário da semana nesta data. Se já houver exceção, ela é atualizada."
             {...register("reason")}
           />
-          <SecondaryButton type="submit" full disabled={busy}>
+          <SecondaryButton type="submit" disabled={busy}>
             Salvar exceção
           </SecondaryButton>
-          <div className="mt-1.5 border-t border-[#eef1e5] pt-3">
-            {exceptions.map((exception) => (
-              <div key={exception.id} className="flex items-center justify-between gap-2.5 border-b border-[#eef1e5] py-[13px] last:border-0">
-                <button
-                  type="button"
-                  className="flex flex-col gap-1 text-left"
-                  onClick={() =>
-                    reset({
-                      date: exception.date,
-                      closed: exception.closed,
-                      opens: exception.opens ?? 480,
-                      closes: exception.closes ?? 1080,
-                      reason: exception.reason,
-                    })
-                  }
-                >
-                  <strong className="text-[11px] font-[550]">{dateLabel(exception.date)}</strong>
-                  <span className="text-[11px] text-[#667759]">
-                    {exception.closed ? "Fechado" : `${formatTime(exception.opens!)}–${formatTime(exception.closes!)}`}
-                  </span>
-                  <small className="text-[11px] text-[#667759]">{exception.reason}</small>
-                </button>
-                {pendingDelete === exception.id ? (
-                  <TextButton danger disabled={busy} onClick={() => onDelete(exception.id)}>
-                    Confirmar exclusão
-                  </TextButton>
-                ) : (
-                  <IconButton aria-label={`Excluir exceção ${exception.date}`} onClick={() => setPendingDelete(exception.id)}>
-                    <Trash2 size={16} />
-                  </IconButton>
-                )}
-              </div>
-            ))}
-            {!exceptions.length && <p className="text-xs text-sage">Nenhuma exceção cadastrada.</p>}
-          </div>
         </PanelBody>
       </form>
+      {exceptions.length ? (
+        <ul className="border-t border-line">
+          {exceptions.map((exception) => (
+            <li key={exception.id} className="flex items-center justify-between gap-2 border-b border-line-soft px-4 py-2 last:border-0">
+              <button
+                type="button"
+                className="text-left hover:underline"
+                title="Carregar no formulário"
+                onClick={() =>
+                  reset({
+                    date: exception.date,
+                    closed: exception.closed,
+                    opens: exception.opens ?? 480,
+                    closes: exception.closes ?? 1080,
+                    reason: exception.reason,
+                  })
+                }
+              >
+                <strong className="font-medium">{formatDate(exception.date)}</strong>{" "}
+                <span className="text-muted">
+                  {exception.closed ? "fechado" : timeRange(exception.opens!, exception.closes!)}
+                  {exception.reason && ` — ${exception.reason}`}
+                </span>
+              </button>
+              {pendingDelete === exception.id ? (
+                <TextButton danger disabled={busy} onClick={() => onDelete(exception.id)}>
+                  Confirmar exclusão
+                </TextButton>
+              ) : (
+                <IconButton aria-label={`Excluir exceção de ${formatDate(exception.date)}`} onClick={() => setPendingDelete(exception.id)}>
+                  <Trash2 size={16} />
+                </IconButton>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="border-t border-line px-4 py-3 text-muted">Nenhuma exceção cadastrada.</p>
+      )}
     </Panel>
   );
 }

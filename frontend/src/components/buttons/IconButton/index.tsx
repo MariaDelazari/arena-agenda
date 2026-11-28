@@ -1,13 +1,13 @@
 import type { ComponentProps } from "react";
 
-type IconButtonProps = ComponentProps<"button"> & { "aria-label": string; light?: boolean };
+type IconButtonProps = ComponentProps<"button"> & { "aria-label": string };
 
-export function IconButton({ className = "", light = false, type = "button", ...props }: IconButtonProps) {
-  const colors = light ? "text-white hover:bg-white/10" : "text-muted hover:bg-[#edf2e9] hover:text-forest";
+export function IconButton({ className = "", type = "button", ...props }: IconButtonProps) {
   return (
     <button
       type={type}
-      className={`inline-flex size-[34px] shrink-0 items-center justify-center rounded-lg ${colors} ${className}`}
+      title={props["aria-label"]}
+      className={`inline-flex size-8 shrink-0 items-center justify-center rounded text-muted hover:bg-page hover:text-ink ${className}`}
       {...props}
     />
   );
