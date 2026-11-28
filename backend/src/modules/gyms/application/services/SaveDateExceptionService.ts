@@ -23,7 +23,7 @@ export class SaveDateExceptionService {
     if (!data.closed) validateInterval(data.opens!, data.closes!);
 
     await gymRepository.runInTransaction(async (manager) => {
-      const { gym } = await findGymById.execute({ id: data.gymId }, manager);
+      const { gym } = await findGymById.execute({ id: data.gymId, forUpdate: true }, manager);
       await dateExceptionRepository.upsert(data, manager);
       await ensureFutureBookingsFit.execute({ gym }, manager);
       await auditEventRepository.create(

@@ -20,7 +20,7 @@ export class DeleteDateExceptionService {
     const { gymRepository, dateExceptionRepository, auditEventRepository, findGymById, ensureFutureBookingsFit } = this.deps;
 
     await gymRepository.runInTransaction(async (manager) => {
-      const { gym } = await findGymById.execute({ id: gymId }, manager);
+      const { gym } = await findGymById.execute({ id: gymId, forUpdate: true }, manager);
 
       if (!(await dateExceptionRepository.delete(gymId, exceptionId, manager))) {
         throw new AppError("Exceção não encontrada.", 404);

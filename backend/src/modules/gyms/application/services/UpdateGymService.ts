@@ -19,7 +19,7 @@ export class UpdateGymService {
     const { gymRepository, auditEventRepository, findGymById, ensureFutureBookingsFit } = this.deps;
 
     return gymRepository.runInTransaction(async (manager) => {
-      const { gym } = await findGymById.execute({ id }, manager);
+      const { gym } = await findGymById.execute({ id, forUpdate: true }, manager);
       Object.assign(gym, data);
       await gymRepository.save(gym, manager);
       await ensureFutureBookingsFit.execute({ gym }, manager);

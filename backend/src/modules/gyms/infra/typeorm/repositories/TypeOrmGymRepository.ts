@@ -31,6 +31,10 @@ export class TypeOrmGymRepository implements IGymRepository {
     return this.getRepository(manager).findOneBy({ id });
   }
 
+  findByIdForUpdate(id: string, manager: EntityManager): Promise<Gym | null> {
+    return this.getRepository(manager).findOne({ where: { id }, lock: { mode: "pessimistic_write" } });
+  }
+
   save(gym: Gym, manager?: EntityManager): Promise<Gym> {
     return this.getRepository(manager).save(gym);
   }

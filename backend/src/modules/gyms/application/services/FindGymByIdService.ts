@@ -6,8 +6,8 @@ import type { IGymRepository } from "@/modules/gyms/domain/repositories/IGymRepo
 export class FindGymByIdService {
   constructor(private readonly gymRepository: IGymRepository) {}
 
-  async execute({ id }: { id: string }, manager?: EntityManager): Promise<{ gym: Gym }> {
-    const gym = await this.gymRepository.findById(id, manager);
+  async execute({ id, forUpdate = false }: { id: string; forUpdate?: boolean }, manager?: EntityManager): Promise<{ gym: Gym }> {
+    const gym = forUpdate && manager ? await this.gymRepository.findByIdForUpdate(id, manager) : await this.gymRepository.findById(id, manager);
 
     if (!gym) throw new AppError("Ginásio não encontrado.", 404);
 

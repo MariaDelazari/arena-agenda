@@ -26,7 +26,7 @@ export class PrepareReservationService {
 
   async execute({ kind, data, excludeId }: IRequest, manager: EntityManager): Promise<IReservationIntervalDto> {
     const { reservationRepository, findGymById, findOperatingWindows } = this.deps;
-    const { gym } = await findGymById.execute({ id: data.gymId }, manager);
+    const { gym } = await findGymById.execute({ id: data.gymId, forUpdate: true }, manager);
     const starts = parseTime(data.start);
     const occupied = (await reservationRepository.findConfirmedByGymAndDate(gym.id, data.date, manager)).filter(
       (item) => item.id !== excludeId,

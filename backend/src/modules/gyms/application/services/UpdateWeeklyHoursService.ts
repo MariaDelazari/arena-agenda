@@ -23,7 +23,7 @@ export class UpdateWeeklyHoursService {
     for (let day = 0; day < 7; day++) validateWindows(hours.filter((hour) => hour.weekday === day));
 
     await gymRepository.runInTransaction(async (manager) => {
-      const { gym } = await findGymById.execute({ id: gymId }, manager);
+      const { gym } = await findGymById.execute({ id: gymId, forUpdate: true }, manager);
       await weeklyHourRepository.replace(gymId, hours, manager);
       await ensureFutureBookingsFit.execute({ gym }, manager);
       await auditEventRepository.create({ actorId: adminId, entityType: "gym", entityId: gymId, action: "HOURS_UPDATED" }, manager);
