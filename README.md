@@ -113,7 +113,7 @@ Módulos: `auth` (login, refresh, logout e sessões), `users` (cadastro, perfil,
 routes/            rotas pública, privada e de administrador
 contexts/          AuthProvider (sessão) e MessageProvider (mensagens)
 services/          cliente axios e um service por recurso da API
-layout/            menu lateral, barra superior e rodapé
+layout/            cabeçalho com o menu, conteúdo e rodapé
 components/        buttons, inputs e componentes de interface
 pages/<Página>/
   index/           listagem e hook da página (useX)
@@ -139,6 +139,7 @@ Tabelas: `users`, `sessions`, `gyms`, `weekly_hours`, `date_exceptions`, `reserv
 ## Segurança
 
 - Senhas com hash bcrypt e regras de senha forte (mínimo de 8 caracteres, maiúscula, minúscula e caractere especial).
+- Após 5 senhas incorretas para o mesmo email, o login fica bloqueado por 15 minutos.
 - Token de acesso JWT (15 minutos) e refresh token JWT (7 dias), em cookies `HttpOnly`, `Secure` e `SameSite=Strict`. O refresh token é rotacionado a cada uso e armazenado no banco somente como hash; logout e troca de senha encerram as sessões.
 - Autorização verificada no servidor: rotas autenticadas, rotas de administrador e acesso às próprias reservas.
 - Validação das requisições com Zod; consultas pelo TypeORM, sem SQL concatenado.
@@ -146,6 +147,8 @@ Tabelas: `users`, `sessions`, `gyms`, `weekly_hours`, `date_exceptions`, `reserv
 - Registro das operações em `audit_events`, sem senhas ou tokens.
 
 ## API
+
+As listagens de reservas, bloqueios e usuários são paginadas: aceitam `page` e `limit` (até 100) e respondem `{ data, meta: { page, limit, total } }`. A rota `/bookings/week?gymId=&start=` devolve o funcionamento e as ocupações de 7 dias, usada na agenda semanal.
 
 Prefixo `/api`. Exceto `health` e as rotas públicas de `auth`, todas exigem autenticação.
 
@@ -158,7 +161,7 @@ Prefixo `/api`. Exceto `health` e as rotas públicas de `auth`, todas exigem aut
 | `/gyms`, `/gyms/:id`, `/gyms/:id/schedule`     | GET                           | Autenticado   |
 | `/gyms`, `/gyms/:id`                           | POST, PATCH, DELETE           | Administrador |
 | `/gyms/:id/hours`, `/gyms/:id/exceptions[/:exceptionId]` | PUT, DELETE         | Administrador |
-| `/bookings/availability`                       | GET                           | Autenticado   |
+| `/bookings/availability`, `/bookings/week`     | GET                           | Autenticado   |
 | `/bookings`, `/bookings/:id`                   | GET, POST, PUT                | Autenticado (próprias; administrador vê todas) |
 | `/bookings/:id/cancel`, `/bookings/:id/history` | PATCH, GET                   | Autenticado   |
 | `/blocks` (mesmas rotas de `/bookings`)        | GET, POST, PUT, PATCH         | Administrador |
@@ -168,4 +171,3 @@ Prefixo `/api`. Exceto `health` e as rotas públicas de `auth`, todas exigem aut
 
 - Recuperação de senha por email não está implementada (exige um provedor de email).
 - Recorrência de reservas, pagamentos e listas de espera não fazem parte desta versão.
-- As listagens retornam até 500 registros por consulta.
