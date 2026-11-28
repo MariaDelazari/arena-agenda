@@ -5,6 +5,8 @@ import { ReservationStatus } from "@/modules/reservations/domain/enums/Reservati
 import type { Reservation } from "@/modules/reservations/domain/models/Reservation";
 import type { IOccupiedSlotRepository } from "@/modules/reservations/domain/repositories/IOccupiedSlotRepository";
 import type { IReservationRepository } from "@/modules/reservations/domain/repositories/IReservationRepository";
+import { assertCanChangeReservation } from "@/modules/reservations/domain/utils/booking";
+import { Role } from "@/modules/users/domain/enums/Role";
 import type { IReservationRequestDto } from "../dto/IReservationDto";
 import type { FindReservationByIdService } from "./FindReservationByIdService";
 import type { PrepareReservationService } from "./PrepareReservationService";
@@ -33,9 +35,10 @@ export class UpdateReservationService {
     await reservationRepository.runInTransaction(async (manager) => {
       const { reservation } = await findReservationById.execute({ user, id, kind }, manager);
 
-      if (reservation.status !== ReservationStatus.CONFIRMED || reservation.startsAt <= new Date()) {
-        throw new AppError("Somente agendamentos futuros e confirmados podem ser editados.", 409);
+      if (reservation.status !== ReservationStatus.CONFIRMED) {
+        throw new AppError("Agendamentos cancelados não podem ser remarcados.", 409);
       }
+      assertCanChangeReservation(reservation, user.role === Role.ADMIN);
 
       const before = { gymId: reservation.gymId, date: reservation.date, starts: reservation.starts, ends: reservation.ends };
       await occupiedSlotRepository.release(id, manager);

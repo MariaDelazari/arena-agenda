@@ -1,4 +1,3 @@
-import { AppError } from "@/shared/errors/AppError";
 import type { IAuditEventRepository } from "@/modules/audit/domain/repositories/IAuditEventRepository";
 import { Role } from "@/modules/users/domain/enums/Role";
 import type { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
@@ -6,6 +5,7 @@ import { ReservationStatus } from "@/modules/reservations/domain/enums/Reservati
 import type { Reservation } from "@/modules/reservations/domain/models/Reservation";
 import type { IOccupiedSlotRepository } from "@/modules/reservations/domain/repositories/IOccupiedSlotRepository";
 import type { IReservationRepository } from "@/modules/reservations/domain/repositories/IReservationRepository";
+import { assertCanChangeReservation } from "@/modules/reservations/domain/utils/booking";
 import type { FindReservationByIdService } from "./FindReservationByIdService";
 
 interface IDependencies {
@@ -32,13 +32,7 @@ export class CancelReservationService {
 
       if (reservation.status === ReservationStatus.CANCELLED) return;
 
-      const now = Date.now();
-      if (reservation.startsAt.getTime() <= now) {
-        throw new AppError("Agendamentos iniciados não podem ser cancelados.", 409);
-      }
-      if (user.role !== Role.ADMIN && reservation.startsAt.getTime() < now + reservation.gym!.cancelLeadMinutes * 60_000) {
-        throw new AppError("A antecedência mínima de cancelamento foi ultrapassada.", 409);
-      }
+      assertCanChangeReservation(reservation, user.role === Role.ADMIN);
 
       await occupiedSlotRepository.release(id, manager);
       const { gym: _gym, user: _user, ...current } = reservation;

@@ -3,6 +3,7 @@ import { isValidDate, toInstant } from "@/shared/utils/time";
 import type { Gym } from "@/modules/gyms/domain/models/Gym";
 import { overlaps, validateInterval, type Window } from "@/modules/gyms/domain/utils/schedule";
 import { ReservationKind } from "../enums/ReservationKind";
+import type { Reservation } from "../models/Reservation";
 
 export type OccupiedInterval = { id: string; starts: number; ends: number; kind: ReservationKind };
 export type BookingPolicy = Pick<Gym, "active" | "durations" | "minLeadMinutes" | "maxLeadDays">;
@@ -43,4 +44,15 @@ export function validateBooking(
   if (conflict) throw new AppError("Este horário já foi reservado. Escolha outro.", 409, "SLOT_CONFLICT");
 
   return { ends, startsAt, endsAt };
+}
+
+export function assertCanChangeReservation(reservation: Reservation, isAdmin: boolean, now = Date.now()): void {
+  const startsAt = reservation.startsAt.getTime();
+
+  if (startsAt <= now) {
+    throw new AppError("Agendamentos iniciados não podem ser cancelados nem remarcados.", 409);
+  }
+  if (!isAdmin && startsAt < now + reservation.gym!.cancelLeadMinutes * 60_000) {
+    throw new AppError("O prazo para cancelar ou remarcar este agendamento já passou.", 409);
+  }
 }
