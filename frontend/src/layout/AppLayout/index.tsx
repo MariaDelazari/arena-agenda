@@ -1,5 +1,4 @@
 import {
-  Ban,
   CalendarDays,
   Clock3,
   LayoutDashboard,
@@ -30,7 +29,6 @@ const MENU_PRINCIPAL: ItemMenu[] = [
 
 const MENU_ADMINISTRACAO: ItemMenu[] = [
   { to: "/funcionamento", label: "Funcionamento", icon: Clock3 },
-  { to: "/bloqueios", label: "Bloqueios", icon: Ban },
   { to: "/usuarios", label: "Usuários", icon: Users },
 ];
 

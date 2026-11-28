@@ -10,12 +10,13 @@ import { initialFilters, type ReservationListFilters } from "../shared/interface
 
 const vazio: Paginated<Reservation> = { data: [], meta: { page: 1, limit: 10, total: 0 } };
 
-export function useReservas(kind: ReservationKind) {
+export function useReservas(kind: ReservationKind, fixedGymId?: string) {
   const { isAdmin } = useAuth();
   const message = useAppMessage();
   const navigate = useNavigate();
   const blocks = kind === "BLOCK";
-  const [filters, setFilters] = useState<ReservationListFilters>(initialFilters);
+  const [startFilters] = useState<ReservationListFilters>(() => ({ ...initialFilters, gymId: fixedGymId ?? "" }));
+  const [filters, setFilters] = useState(startFilters);
   const [page, setPage] = useState(1);
   const [result, setResult] = useState(vazio);
   const [gyms, setGyms] = useState<Gym[]>([]);
@@ -63,6 +64,7 @@ export function useReservas(kind: ReservationKind) {
   return {
     kind,
     blocks,
+    fixedGym: Boolean(fixedGymId),
     isAdmin,
     filters,
     result,
@@ -71,7 +73,7 @@ export function useReservas(kind: ReservationKind) {
     detail,
     canceling,
     busy,
-    canClearFilters: JSON.stringify(filters) !== JSON.stringify(initialFilters),
+    canClearFilters: JSON.stringify(filters) !== JSON.stringify(startFilters),
     isEditable: (reservation: Reservation) => reservation.status === "CONFIRMED" && reservation.startsAt > now,
     updateFilter,
     setPage,
@@ -80,9 +82,9 @@ export function useReservas(kind: ReservationKind) {
     handleCancel,
     handleClearFilters: () => {
       setPage(1);
-      setFilters(initialFilters);
+      setFilters(startFilters);
     },
-    handleCreate: () => navigate(blocks ? "/bloqueios/novo" : "/agendamentos/novo"),
+    handleCreate: () => navigate(blocks ? `/bloqueios/novo${fixedGymId ? `?ginasio=${fixedGymId}` : ""}` : "/agendamentos/novo"),
     handleEdit: (reservation: Reservation) =>
       navigate(blocks ? `/bloqueios/${reservation.id}/editar` : `/agendamentos/${reservation.id}/editar`),
   };

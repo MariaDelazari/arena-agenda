@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAppMessage } from "../../../../contexts/MessageProvider";
 import { findGyms } from "../../../../services/gymService";
 import { createReservation, findReservationById, updateReservation } from "../../../../services/reservationService";
@@ -15,10 +15,14 @@ export function useBloqueioForm(id?: string) {
   });
   const message = useAppMessage();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [gyms, setGyms] = useState<Gym[]>([]);
   const [loadingPage, setLoadingPage] = useState(true);
 
-  const handleCancel = useCallback(() => navigate("/bloqueios"), [navigate]);
+  const handleCancel = useCallback(() => {
+    const gymId = form.getValues("gymId") || searchParams.get("ginasio");
+    navigate(gymId ? `/funcionamento?ginasio=${gymId}` : "/funcionamento");
+  }, [form, navigate, searchParams]);
 
   useEffect(() => {
     Promise.all([findGyms({ active: true }), id ? findReservationById("BLOCK", id) : null])
@@ -27,7 +31,7 @@ export function useBloqueioForm(id?: string) {
         form.reset(
           block
             ? { gymId: block.gymId, date: block.date, starts: block.starts, ends: block.ends, title: block.title, notes: block.notes }
-            : { ...form.getValues(), gymId: activeGyms[0]?.id ?? "" },
+            : { ...form.getValues(), gymId: activeGyms.find((gym) => gym.id === searchParams.get("ginasio"))?.id ?? activeGyms[0]?.id ?? "" },
         );
       })
       .catch((error) => {
@@ -35,7 +39,7 @@ export function useBloqueioForm(id?: string) {
         handleCancel();
       })
       .finally(() => setLoadingPage(false));
-  }, [form, handleCancel, id, message]);
+  }, [form, handleCancel, id, message, searchParams]);
 
   const onSubmit = form.handleSubmit(async ({ starts, ends, ...values }) => {
     const payload = { ...values, start: formatTime(starts), end: formatTime(ends) };

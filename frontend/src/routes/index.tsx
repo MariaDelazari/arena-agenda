@@ -6,7 +6,6 @@ import { EditReserva } from "../pages/Agendamentos/edit";
 import { Agendamentos } from "../pages/Agendamentos/index";
 import { CreateBloqueio } from "../pages/Bloqueios/create";
 import { EditBloqueio } from "../pages/Bloqueios/edit";
-import { Bloqueios } from "../pages/Bloqueios/index";
 import { Cadastro } from "../pages/Cadastro";
 import { Funcionamento } from "../pages/Funcionamento/index";
 import { CreateGinasio } from "../pages/Ginasios/create";
@@ -50,7 +49,6 @@ export function Rotas() {
               <Route path="/ginasios/novo" element={<CreateGinasio />} />
               <Route path="/ginasios/:id/editar" element={<EditGinasio />} />
               <Route path="/funcionamento" element={<Funcionamento />} />
-              <Route path="/bloqueios" element={<Bloqueios />} />
               <Route path="/bloqueios/novo" element={<CreateBloqueio />} />
               <Route path="/bloqueios/:id/editar" element={<EditBloqueio />} />
               <Route path="/usuarios" element={<Usuarios />} />

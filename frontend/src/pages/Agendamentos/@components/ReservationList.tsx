@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Eye, Pencil, X } from "lucide-react";
 import { Badge } from "../../../components/Badge";
 import { IconButton, TextButton } from "../../../components/buttons";
@@ -14,14 +15,15 @@ import { statusLabels, statusTone } from "../shared/interface";
 import { CancelReservationModal } from "./CancelReservationModal";
 import { ReservationDetailsModal } from "./ReservationDetailsModal";
 
-export function ReservationList(props: UseReservas) {
-  const { kind, blocks, isAdmin, filters, result, gyms, loading, detail, canceling, busy, canClearFilters } = props;
+export function ReservationList({ heading, ...props }: UseReservas & { heading?: ReactNode }) {
+  const { kind, blocks, fixedGym, isAdmin, filters, result, gyms, loading, detail, canceling, busy, canClearFilters } = props;
   const { isEditable, updateFilter, setPage, setDetail, setCanceling, handleCancel, handleClearFilters, handleEdit } = props;
   const labels = statusLabels[kind];
 
   return (
     <>
       <Panel>
+        {heading}
         <div className="flex flex-wrap items-end gap-3 border-b border-line p-3">
           <SearchInput
             value={filters.search}
@@ -31,16 +33,18 @@ export function ReservationList(props: UseReservas) {
           <FilterField label="Data">
             <input type="date" value={filters.date} onChange={(event) => updateFilter("date", event.target.value)} />
           </FilterField>
-          <FilterField label="Ginásio">
-            <select value={filters.gymId} onChange={(event) => updateFilter("gymId", event.target.value)}>
-              <option value="">Todos</option>
-              {gyms.map((gym) => (
-                <option key={gym.id} value={gym.id}>
-                  {gym.name}
-                </option>
-              ))}
-            </select>
-          </FilterField>
+          {!fixedGym && (
+            <FilterField label="Ginásio">
+              <select value={filters.gymId} onChange={(event) => updateFilter("gymId", event.target.value)}>
+                <option value="">Todos</option>
+                {gyms.map((gym) => (
+                  <option key={gym.id} value={gym.id}>
+                    {gym.name}
+                  </option>
+                ))}
+              </select>
+            </FilterField>
+          )}
           <FilterField label="Situação">
             <select value={filters.status} onChange={(event) => updateFilter("status", event.target.value as ReservationStatus | "")}>
               <option value="">Todas</option>
@@ -68,7 +72,7 @@ export function ReservationList(props: UseReservas) {
               columns={[
                 { title: "Data", render: (reservation) => formatDate(reservation.date), className: "whitespace-nowrap" },
                 { title: "Horário", render: (reservation) => timeRange(reservation.starts, reservation.ends), className: "whitespace-nowrap" },
-                { title: "Ginásio", render: (reservation) => reservation.gymName },
+                ...(fixedGym ? [] : [{ title: "Ginásio", render: (reservation: Reservation) => reservation.gymName }]),
                 { title: blocks ? "Motivo" : "Atividade", render: (reservation) => reservation.title },
                 ...(isAdmin && !blocks ? [{ title: "Responsável", render: (reservation: Reservation) => reservation.userName }] : []),
                 { title: "Situação", render: (reservation) => <Badge tone={statusTone[reservation.status]}>{labels[reservation.status]}</Badge> },
