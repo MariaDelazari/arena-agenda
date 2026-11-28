@@ -40,10 +40,10 @@ export function AuthLayout({ eyebrow, title, subtitle, children, footer }: AuthL
         <div className="mb-6 lg:hidden">
           <Brand />
         </div>
-        <div className="w-full max-w-100 rounded-lg bg-white p-6 shadow-xl sm:p-8 lg:max-w-sm lg:p-0 lg:shadow-none [&_button[type=submit]]:h-10 [&_input:not([type=checkbox])]:h-10">
+        <div className="w-full max-w-100 rounded-lg bg-white p-6 shadow-xl sm:p-8 lg:max-w-md lg:p-0 lg:shadow-none xl:text-base xl:[&_input]:text-base xl:[&_label]:text-base xl:[&_button]:text-base [&_button[type=submit]]:h-11 [&_input:not([type=checkbox])]:h-11">
           <p className="mb-1 text-xs font-semibold tracking-wide text-primary uppercase">{eyebrow}</p>
-          <h1 className="mb-1 text-2xl">{title}</h1>
-          <p className="mb-6 text-muted">{subtitle}</p>
+          <h1 className="mb-1 text-2xl xl:text-3xl">{title}</h1>
+          <p className="mb-7 text-muted">{subtitle}</p>
           {children}
           <p className="mt-6 border-t border-line-soft pt-5 text-center text-muted">{footer}</p>
         </div>
