@@ -28,6 +28,8 @@ docker compose up -d --build
 | API       | <http://localhost:3333/api>     |
 | Banco     | `localhost:5435` (PostgreSQL)   |
 
+O banco e a API ficam acessíveis apenas na própria máquina (`127.0.0.1`); a interface acessa a API pela rede interna do Docker.
+
 Na inicialização, a API aplica as migrações pendentes e executa os seeds. Os dados ficam no volume `postgres_data` e são mantidos quando os contêineres são recriados. Para recomeçar do zero: `docker compose down -v`.
 
 ### Contas de demonstração
