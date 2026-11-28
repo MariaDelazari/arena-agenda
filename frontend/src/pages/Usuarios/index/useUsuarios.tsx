@@ -24,5 +24,12 @@ export function useUsuarios() {
     void loadUsers();
   }, [loadUsers]);
 
-  return { search, users, loading, setSearch, handleEdit: (user: User) => navigate(`/usuarios/${user.id}/editar`) };
+  return {
+    search,
+    users,
+    loading,
+    setSearch,
+    handleCreate: () => navigate("/usuarios/novo"),
+    handleEdit: (user: User) => navigate(`/usuarios/${user.id}/editar`),
+  };
 }

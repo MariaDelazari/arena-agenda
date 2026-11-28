@@ -13,6 +13,7 @@ import { EditGinasio } from "../pages/Ginasios/edit";
 import { Ginasios } from "../pages/Ginasios/index";
 import { Login } from "../pages/Login";
 import { Perfil } from "../pages/Perfil";
+import { CreateUsuario } from "../pages/Usuarios/create";
 import { EditUsuario } from "../pages/Usuarios/edit";
 import { Usuarios } from "../pages/Usuarios/index";
 import { VisaoGeral } from "../pages/VisaoGeral/index";
@@ -52,6 +53,7 @@ export function Rotas() {
               <Route path="/bloqueios/novo" element={<CreateBloqueio />} />
               <Route path="/bloqueios/:id/editar" element={<EditBloqueio />} />
               <Route path="/usuarios" element={<Usuarios />} />
+              <Route path="/usuarios/novo" element={<CreateUsuario />} />
               <Route path="/usuarios/:id/editar" element={<EditUsuario />} />
             </Route>
           </Route>

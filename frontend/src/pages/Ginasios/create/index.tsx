@@ -7,7 +7,7 @@ export function CreateGinasio() {
   return (
     <GinasioFormPage
       title="Novo ginásio"
-      subtitle="Cada cadastro representa uma área de reserva exclusiva."
+      subtitle="Cada cadastro corresponde a uma área de uso exclusivo."
       submitLabel="Salvar ginásio"
       form={form}
       onCancel={handleCancel}

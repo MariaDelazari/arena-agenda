@@ -1,28 +1,34 @@
-import { Settings2 } from "lucide-react";
+import { Plus, Settings2 } from "lucide-react";
 import { Badge } from "../../../components/Badge";
-import { IconButton } from "../../../components/buttons";
+import { IconButton, PrimaryButton } from "../../../components/buttons";
 import { Empty } from "../../../components/Empty";
 import { SearchInput } from "../../../components/inputs";
 import { Loading } from "../../../components/Loading";
 import { PageHeader } from "../../../components/PageHeader";
 import { Panel } from "../../../components/Panel";
 import { Table } from "../../../components/Table";
+import { plural } from "../../../utils/format";
 import { roleLabel } from "../shared/interface";
 import { useUsuarios } from "./useUsuarios";
 
 export function Usuarios() {
-  const { search, users, loading, setSearch, handleEdit } = useUsuarios();
+  const { search, users, loading, setSearch, handleCreate, handleEdit } = useUsuarios();
 
   return (
     <>
       <PageHeader
-        eyebrow="ADMINISTRAÇÃO / PESSOAS"
-        title="Pessoas certas. Acessos definidos."
-        subtitle="Gerencie as contas cadastradas e as permissões de acesso."
+        title="Usuários"
+        subtitle="Contas cadastradas e permissões de acesso."
+        actions={
+          <PrimaryButton onClick={handleCreate}>
+            <Plus size={18} />
+            Cadastrar usuário
+          </PrimaryButton>
+        }
       />
       <div className="mb-6 flex flex-wrap items-center gap-2.5 md:gap-[15px]">
         <SearchInput value={search} onChange={setSearch} placeholder="Buscar por nome ou email" />
-        <span className="ml-auto text-xs whitespace-nowrap text-sage">{users.length} usuários</span>
+        <span className="ml-auto text-xs whitespace-nowrap text-sage">{plural(users.length, "usuário", "usuários")}</span>
       </div>
       {loading ? (
         <Loading />
@@ -69,7 +75,7 @@ export function Usuarios() {
           />
         </Panel>
       ) : (
-        <Empty title="Nenhum usuário encontrado" description="Ajuste a pesquisa. Novas contas aparecem após o cadastro." />
+        <Empty title="Nenhum usuário encontrado" description="Ajuste a pesquisa." />
       )}
     </>
   );

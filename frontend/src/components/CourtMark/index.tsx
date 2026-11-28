@@ -11,13 +11,9 @@ export function CourtMark({ size = 48, className = "" }: { size?: number; classN
 
 export function Brand({ className = "" }: { className?: string }) {
   return (
-    <span className={`flex items-center gap-2.5 text-[33px] leading-none font-bold tracking-[-1.8px] ${className}`}>
-      <span className="inline-flex h-[42px] w-[37px] items-center justify-center rounded-[9px] border border-[#b6d68e44] text-lime">
-        <CourtMark size={28} />
-      </span>
-      <span>
-        arena<span className="text-lime">.</span>
-      </span>
+    <span className={`flex items-center gap-2.5 text-xl font-bold ${className}`}>
+      <CourtMark size={26} className="text-lime" />
+      Arena Fácil
     </span>
   );
 }

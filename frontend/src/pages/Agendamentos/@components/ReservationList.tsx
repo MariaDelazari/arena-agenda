@@ -8,7 +8,7 @@ import { PageHeader } from "../../../components/PageHeader";
 import { Panel } from "../../../components/Panel";
 import { Table } from "../../../components/Table";
 import type { ReservationStatus } from "../../../types";
-import { dateLabel, timeRange } from "../../../utils/format";
+import { dateLabel, plural, timeRange } from "../../../utils/format";
 import type { UseAgendamentos } from "../index/useAgendamentos";
 import { statusLabels, statusTone } from "../shared/interface";
 import { CancelReservationModal } from "./CancelReservationModal";
@@ -22,10 +22,9 @@ export function ReservationList(props: UseAgendamentos) {
   return (
     <>
       <PageHeader
-        eyebrow={blocks ? "ADMINISTRAÇÃO / DISPONIBILIDADE" : isAdmin ? "ADMINISTRAÇÃO / AGENDAMENTOS" : "SEUS AGENDAMENTOS"}
-        title={blocks ? "Espaço para manutenção e eventos." : "Cada partida, no seu horário."}
+        title={blocks ? "Bloqueios" : isAdmin ? "Agendamentos" : "Minhas reservas"}
         subtitle={
-          blocks ? "Bloqueios impedem novas reservas no intervalo escolhido." : "Acompanhe, remarque ou cancele agendamentos e consulte o histórico."
+          blocks ? "Períodos em que o ginásio fica indisponível para reservas." : "Consulte, remarque ou cancele reservas."
         }
         actions={
           <PrimaryButton onClick={handleCreate}>
@@ -69,7 +68,7 @@ export function ReservationList(props: UseAgendamentos) {
           <Table
             rows={reservations}
             rowKey={(reservation) => reservation.id}
-            footer={`${reservations.length} ${blocks ? "bloqueios" : "agendamentos"} encontrados · até 500 registros por consulta`}
+            footer={`${blocks ? plural(reservations.length, "bloqueio", "bloqueios") : plural(reservations.length, "agendamento", "agendamentos")} · até 500 registros por consulta`}
             columns={[
               {
                 title: "Atividade / espaço",
@@ -123,11 +122,11 @@ export function ReservationList(props: UseAgendamentos) {
         </Panel>
       ) : (
         <Empty
-          title={blocks ? "Nenhum bloqueio encontrado" : "A agenda está pronta para você."}
+          title={blocks ? "Nenhum bloqueio encontrado" : "Nenhuma reserva encontrada"}
           description={
             blocks
               ? "Cadastre um bloqueio quando o ginásio precisar ficar indisponível."
-              : "Faça sua primeira reserva ou ajuste os filtros para consultar outros registros."
+              : "Faça uma reserva ou ajuste os filtros."
           }
           action={
             <PrimaryButton onClick={handleCreate}>

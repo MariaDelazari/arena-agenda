@@ -22,7 +22,7 @@ export function ReservationSummary({ starts, duration, date, gymName, form }: Re
           <Check />
         </span>
         <div>
-          <span className="mb-[5px] block text-[8px] font-[650] tracking-[1.5px] text-[#65765b]">SEU HORÁRIO</span>
+          <span className="mb-[5px] block text-xs text-[#65765b]">Horário</span>
           <h3 className="text-[21px]">{timeRange(starts, starts + duration)}</h3>
           <p className="mt-[5px] text-[11px] text-[#899975]">
             {dateLabel(date, { weekday: "long" })} · {gymName}

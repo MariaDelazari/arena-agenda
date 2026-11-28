@@ -24,7 +24,7 @@ export function WeeklyHoursForm({ hours, busy, onSave }: WeeklyHoursFormProps) {
   return (
     <Panel>
       <form onSubmit={handleSubmit((values) => onSave(values.hours))}>
-        <PanelHeading eyebrow="SEMANA PADRÃO" title="Horários de funcionamento" icon={<Clock3 size={20} />} />
+        <PanelHeading title="Horários da semana" icon={<Clock3 size={20} />} />
         <div className="px-5 py-2.5 md:px-6">
           {SEMANA.map((day) => {
             const periods = fields.map((field, index) => ({ field, index })).filter(({ field }) => field.weekday === day);

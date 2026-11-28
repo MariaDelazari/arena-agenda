@@ -36,7 +36,7 @@ export function GinasioFormPage({ title, subtitle, submitLabel, form, loadingPag
 
   return (
     <>
-      <PageHeader eyebrow="ESPAÇOS ESPORTIVOS" title={title} subtitle={subtitle} actions={actions} />
+      <PageHeader title={title} subtitle={subtitle} actions={actions} />
       <Panel>
         {loadingPage ? (
           <Loading />

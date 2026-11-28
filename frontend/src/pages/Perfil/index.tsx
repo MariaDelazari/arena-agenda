@@ -13,7 +13,7 @@ export function Perfil() {
 
   return (
     <>
-      <PageHeader eyebrow="MINHA CONTA" title="Seu perfil, sempre atualizado." subtitle="Cuide dos seus dados de contato e da segurança da conta." />
+      <PageHeader title="Meu perfil" subtitle="Dados de contato e senha da sua conta." />
       <div className="grid items-start gap-[23px] xl:grid-cols-[1.3fr_1fr]">
         <Panel>
           <PanelHeading title="Dados pessoais" icon={<UserRound size={20} />} />

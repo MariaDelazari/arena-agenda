@@ -25,7 +25,7 @@ export function DateExceptionsForm({ exceptions, busy, onSave, onDelete }: DateE
 
   return (
     <Panel>
-      <PanelHeading eyebrow="FERIADOS E DATAS ESPECIAIS" title="Exceção de funcionamento" icon={<CalendarOff size={20} />} />
+      <PanelHeading title="Exceções por data" icon={<CalendarOff size={20} />} />
       <form onSubmit={handleSubmit(onSave)}>
         <PanelBody>
           <TextInput label="Data" type="date" {...register("date", { required: true })} />

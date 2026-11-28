@@ -11,9 +11,8 @@ export function Agenda() {
   return (
     <>
       <PageHeader
-        eyebrow="AGENDA / DISPONIBILIDADE"
-        title={id ? "Ajuste o horário. Preserve o jogo." : "Reserve espaço para uma boa partida."}
-        subtitle="Escolha o ginásio, consulte a disponibilidade e confirme seu horário."
+        title={id ? "Remarcar reserva" : "Nova reserva"}
+        subtitle="Escolha o ginásio, a data e o horário de início."
       />
       {loading ? (
         <Loading />
@@ -21,8 +20,8 @@ export function Agenda() {
         <BookingFlow key={id ?? "new"} gyms={gyms} initialGymId={initialGymId} editing={editing} onDone={handleDone} onBack={handleBack} />
       ) : (
         <Empty
-          title="Ainda não há ginásios ativos"
-          description="Os espaços ficam disponíveis para reserva depois do cadastro e da configuração do funcionamento."
+          title="Nenhum ginásio disponível"
+          description="Os ginásios aparecem aqui depois de cadastrados e com o funcionamento configurado."
           action={<SecondaryButton onClick={handleGyms}>Consultar ginásios</SecondaryButton>}
         />
       )}

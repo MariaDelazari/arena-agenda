@@ -13,9 +13,8 @@ export function Funcionamento() {
   return (
     <>
       <PageHeader
-        eyebrow="ADMINISTRAÇÃO / FUNCIONAMENTO"
-        title="Uma agenda com regras claras."
-        subtitle="Defina a semana, as pausas e as exceções de cada ginásio."
+        title="Funcionamento"
+        subtitle="Horários semanais e exceções (feriados e datas especiais) de cada ginásio."
       />
       <div className="mb-6 flex items-center">
         <FilterField label="Ginásio">
@@ -30,14 +29,14 @@ export function Funcionamento() {
       </div>
       {loading ? (
         <Loading />
+      ) : !gyms.length ? (
+        <Empty title="Nenhum ginásio cadastrado" description="Cadastre um ginásio para configurar o funcionamento." />
       ) : schedule ? (
         <div className="grid items-start gap-[23px] xl:grid-cols-[1.3fr_1fr]">
           <WeeklyHoursForm hours={schedule.hours} busy={busy} onSave={handleSaveHours} />
           <DateExceptionsForm exceptions={schedule.exceptions} busy={busy} onSave={handleSaveException} onDelete={handleDeleteException} />
         </div>
-      ) : (
-        <Empty title="Cadastre um ginásio primeiro" description="Depois do cadastro, configure aqui os períodos de funcionamento." />
-      )}
+      ) : null}
     </>
   );
 }

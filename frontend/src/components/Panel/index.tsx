@@ -6,21 +6,17 @@ export function Panel({ className = "", ...props }: ComponentProps<"section">) {
 
 interface PanelHeadingProps {
   title: ReactNode;
-  eyebrow?: string;
   icon?: ReactNode;
   action?: ReactNode;
 }
 
-export function PanelHeading({ title, eyebrow, icon, action }: PanelHeadingProps) {
+export function PanelHeading({ title, icon, action }: PanelHeadingProps) {
   return (
-    <div className="flex items-center justify-between gap-4 border-b border-[#edf0e8] px-[26px] py-6 max-md:px-5">
-      <div>
-        {eyebrow && <span className="mb-[5px] block text-[11px] font-[650] tracking-[1.5px] text-[#65765b]">{eyebrow}</span>}
-        <h2 className="flex items-center gap-2.5">
-          {icon}
-          {title}
-        </h2>
-      </div>
+    <div className="flex items-center justify-between gap-4 border-b border-[#edf0e8] px-[26px] py-5 max-md:px-5">
+      <h2 className="flex items-center gap-2.5 text-lg">
+        {icon}
+        {title}
+      </h2>
       {action}
     </div>
   );

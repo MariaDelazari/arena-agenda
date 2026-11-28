@@ -24,3 +24,8 @@ export async function findUserById(id: string): Promise<User> {
   const { data } = await api.get<User>(`/users/${id}`);
   return data;
 }
+
+export async function createUser(payload: { name: string; email: string; password: string; role: Role }): Promise<User> {
+  const { data } = await api.post<User>("/users", payload);
+  return data;
+}

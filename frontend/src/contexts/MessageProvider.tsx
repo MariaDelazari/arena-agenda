@@ -7,9 +7,10 @@ type MessageType = "success" | "error";
 interface MessageApi {
   success: (text: string) => void;
   error: (text: string) => void;
+  clear: () => void;
 }
 
-const MessageContext = createContext<MessageApi>({ success: () => {}, error: () => {} });
+const MessageContext = createContext<MessageApi>({ success: () => {}, error: () => {}, clear: () => {} });
 
 export function MessageProvider({ children }: { children: ReactNode }) {
   const [message, setMessage] = useState<{ type: MessageType; text: string }>();
@@ -20,7 +21,11 @@ export function MessageProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const api = useMemo(
-    () => ({ success: (text: string) => show("success", text), error: (text: string) => show("error", text) }),
+    () => ({
+      success: (text: string) => show("success", text),
+      error: (text: string) => show("error", text),
+      clear: () => setMessage(undefined),
+    }),
     [show],
   );
 

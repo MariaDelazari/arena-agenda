@@ -37,9 +37,8 @@ export function BloqueioFormPage({ title, submitLabel, form, gyms, loadingPage, 
   return (
     <>
       <PageHeader
-        eyebrow="ADMINISTRAÇÃO / DISPONIBILIDADE"
         title={title}
-        subtitle="Um bloqueio não pode sobrepor reservas existentes. Cancele ou remarque essas reservas antes."
+        subtitle="O bloqueio não pode coincidir com reservas existentes."
         actions={actions}
       />
       <Panel className="max-w-2xl">

@@ -31,12 +31,7 @@ export function BookingFlow({ gyms, initialGymId, editing, onDone, onBack }: Boo
     <div className="grid items-start gap-[18px] lg:grid-cols-[minmax(0,1fr)_245px] xl:gap-[23px] 2xl:grid-cols-[minmax(0,1fr)_320px]">
       <form onSubmit={onSubmit} noValidate className="overflow-hidden rounded-2xl border border-line bg-white">
         <div className="flex items-center justify-between gap-4 border-b border-[#edf0e8] px-5 py-6 md:px-[26px]">
-          <div>
-            <span className="mb-[5px] block text-[11px] font-[650] tracking-[1.5px] text-[#65765b]">
-              {editing ? "REMARCAR RESERVA" : "NOVA RESERVA"}
-            </span>
-            <h2 className="text-[22px] md:text-[23px]">{summary ? "Tudo certo para confirmar?" : "Encontre seu horário."}</h2>
-          </div>
+          <h2 className="text-xl">{summary ? "Confirmar reserva" : "Escolha o horário"}</h2>
           <SubtleButton small onClick={onBack}>
             <ArrowLeft size={16} />
             Voltar
@@ -128,7 +123,7 @@ export function BookingFlow({ gyms, initialGymId, editing, onDone, onBack }: Boo
             {!isValidDate(date) ? (
               <Empty bordered={false} title="Selecione uma data" description="Escolha uma data válida para consultar os horários." />
             ) : loading ? (
-              <Loading text="Consultando disponibilidade real…" />
+              <Loading text="Carregando horários…" />
             ) : !hours.length ? (
               <Empty bordered={false} title="Sem funcionamento nesta data" description="Escolha outro dia ou consulte a administração." />
             ) : (

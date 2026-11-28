@@ -29,10 +29,10 @@ export function Cadastro() {
   });
 
   return (
-    <AuthLayout title="Seu próximo jogo começa aqui." description="Crie sua conta para organizar horários e reservar seu espaço.">
+    <AuthLayout title="Criar conta" description="Cadastre-se para reservar horários nos ginásios.">
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-[18px]">
         <TextInput
-          label="Como podemos chamar você?"
+          label="Nome"
           autoComplete="name"
           error={errors.name?.message}
           {...register("name", {
@@ -49,7 +49,7 @@ export function Cadastro() {
           {...register("email", { required: "Informe seu email." })}
         />
         <TextInput
-          label="Crie uma senha"
+          label="Senha"
           type="password"
           autoComplete="new-password"
           error={errors.password?.message}
@@ -57,7 +57,7 @@ export function Cadastro() {
           {...register("password", { validate: passwordRules })}
         />
         <PrimaryButton type="submit" full disabled={isSubmitting}>
-          {isSubmitting ? "Aguarde…" : "Criar minha conta"}
+          {isSubmitting ? "Criando…" : "Criar conta"}
           <ArrowRight size={18} />
         </PrimaryButton>
       </form>

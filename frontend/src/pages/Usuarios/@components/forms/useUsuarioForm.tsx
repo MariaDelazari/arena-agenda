@@ -2,26 +2,22 @@ import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { useAppMessage } from "../../../../contexts/MessageProvider";
-import { findUserById, updateUserAccess } from "../../../../services/userService";
-import type { User } from "../../../../types";
+import { createUser, findUserById, updateUserAccess } from "../../../../services/userService";
 import { getApiErrorMessage } from "../../../../utils/apiError";
 import type { UsuarioFormValues } from "../../shared/interface";
 
-export function useUsuarioForm(id: string) {
-  const form = useForm<UsuarioFormValues>({ defaultValues: { role: "USER", active: true } });
+export function useUsuarioForm(id?: string) {
+  const form = useForm<UsuarioFormValues>({ defaultValues: { name: "", email: "", password: "", role: "USER", active: true } });
   const message = useAppMessage();
   const navigate = useNavigate();
-  const [user, setUser] = useState<User>();
-  const [loadingPage, setLoadingPage] = useState(true);
+  const [loadingPage, setLoadingPage] = useState(!!id);
 
   const handleCancel = useCallback(() => navigate("/usuarios"), [navigate]);
 
   useEffect(() => {
+    if (!id) return;
     findUserById(id)
-      .then((found) => {
-        setUser(found);
-        form.reset({ role: found.role, active: found.active });
-      })
+      .then((user) => form.reset({ name: user.name, email: user.email, password: "", role: user.role, active: user.active }))
       .catch((error) => {
         message.error(getApiErrorMessage(error, "Não foi possível carregar o usuário."));
         handleCancel();
@@ -29,15 +25,20 @@ export function useUsuarioForm(id: string) {
       .finally(() => setLoadingPage(false));
   }, [form, handleCancel, id, message]);
 
-  const onSubmit = form.handleSubmit(async (values) => {
+  const onSubmit = form.handleSubmit(async ({ name, email, password, role, active }) => {
     try {
-      await updateUserAccess(id, values);
-      message.success("Permissões atualizadas. As sessões da conta foram encerradas.");
+      if (id) {
+        await updateUserAccess(id, { role, active });
+        message.success("Acesso atualizado. As sessões da conta foram encerradas.");
+      } else {
+        await createUser({ name: name.trim(), email: email.trim(), password, role });
+        message.success("Usuário cadastrado com sucesso!");
+      }
       handleCancel();
     } catch (error) {
-      message.error(getApiErrorMessage(error, "Não foi possível atualizar o acesso."));
+      message.error(getApiErrorMessage(error, "Não foi possível salvar o usuário."));
     }
   });
 
-  return { form, user, loadingPage, handleCancel, onSubmit };
+  return { form, loadingPage, handleCancel, onSubmit };
 }

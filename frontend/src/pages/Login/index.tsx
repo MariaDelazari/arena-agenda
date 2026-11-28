@@ -27,7 +27,7 @@ export function Login() {
   });
 
   return (
-    <AuthLayout title="Bom ter você de volta." description="Entre para consultar a agenda e seus agendamentos.">
+    <AuthLayout title="Entrar" description="Use o email e a senha da sua conta.">
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-[18px]">
         <TextInput
           label="Email"
@@ -37,14 +37,14 @@ export function Login() {
           {...register("email", { required: "Informe seu email." })}
         />
         <TextInput
-          label="Sua senha"
+          label="Senha"
           type="password"
           autoComplete="current-password"
           error={errors.password?.message}
           {...register("password", { required: "Informe sua senha." })}
         />
         <PrimaryButton type="submit" full disabled={isSubmitting}>
-          {isSubmitting ? "Aguarde…" : "Entrar na Arena"}
+          {isSubmitting ? "Entrando…" : "Entrar"}
           <ArrowRight size={18} />
         </PrimaryButton>
       </form>

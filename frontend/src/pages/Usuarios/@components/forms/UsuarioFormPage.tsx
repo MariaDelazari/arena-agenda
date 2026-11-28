@@ -6,48 +6,79 @@ import { CheckboxInput, SelectInput, TextInput } from "../../../../components/in
 import { Loading } from "../../../../components/Loading";
 import { PageHeader } from "../../../../components/PageHeader";
 import { Panel, PanelBody } from "../../../../components/Panel";
-import type { User } from "../../../../types";
+import { PASSWORD_HINT, passwordRules } from "../../../../utils/password";
 import { roleOptions, type UsuarioFormValues } from "../../shared/interface";
 
 interface UsuarioFormPageProps {
+  title: string;
+  subtitle: string;
   form: UseFormReturn<UsuarioFormValues>;
-  user?: User;
-  loadingPage: boolean;
+  editing?: boolean;
+  loadingPage?: boolean;
   onCancel: () => void;
   onSubmit: () => void;
 }
 
-export function UsuarioFormPage({ form, user, loadingPage, onCancel, onSubmit }: UsuarioFormPageProps) {
+export function UsuarioFormPage({ title, subtitle, form, editing = false, loadingPage = false, onCancel, onSubmit }: UsuarioFormPageProps) {
   const { register, formState } = form;
+  const { errors, isSubmitting } = formState;
 
   const actions = (
     <>
       <SecondaryButton onClick={onCancel}>Cancelar</SecondaryButton>
-      <PrimaryButton type="submit" form="usuario-form" disabled={formState.isSubmitting || loadingPage}>
+      <PrimaryButton type="submit" form="usuario-form" disabled={isSubmitting || loadingPage}>
         <Save size={16} />
-        {formState.isSubmitting ? "Salvando…" : "Salvar alterações"}
+        {isSubmitting ? "Salvando…" : "Salvar"}
       </PrimaryButton>
     </>
   );
 
   return (
     <>
-      <PageHeader eyebrow="ADMINISTRAÇÃO / PESSOAS" title="Gerenciar acesso" subtitle="Defina o perfil e a situação da conta." actions={actions} />
+      <PageHeader title={title} subtitle={subtitle} actions={actions} />
       <Panel className="max-w-2xl">
-        {loadingPage || !user ? (
+        {loadingPage ? (
           <Loading />
         ) : (
           <PanelBody>
-            <form id="usuario-form" onSubmit={onSubmit} className="flex flex-col gap-[18px]">
+            <form id="usuario-form" onSubmit={onSubmit} noValidate className="flex flex-col gap-[18px]">
               <div className="grid gap-[17px] sm:grid-cols-2">
-                <TextInput label="Nome" value={user.name} disabled />
-                <TextInput label="Email" value={user.email} disabled />
+                <TextInput
+                  label="Nome"
+                  disabled={editing}
+                  error={errors.name?.message}
+                  {...register("name", {
+                    required: !editing && "Informe o nome.",
+                    minLength: { value: 2, message: "Use ao menos 2 caracteres." },
+                  })}
+                />
+                <TextInput
+                  label="Email"
+                  type="email"
+                  disabled={editing}
+                  error={errors.email?.message}
+                  {...register("email", { required: !editing && "Informe o email." })}
+                />
               </div>
+              {!editing && (
+                <TextInput
+                  label="Senha inicial"
+                  type="password"
+                  autoComplete="new-password"
+                  error={errors.password?.message}
+                  help={PASSWORD_HINT}
+                  {...register("password", { validate: passwordRules })}
+                />
+              )}
               <SelectInput label="Perfil" options={roleOptions} {...register("role")} />
-              <CheckboxInput label="Conta ativa" {...register("active")} />
-              <p className="text-xs text-sage">
-                A inativação exige cancelar as reservas futuras da conta. É necessário manter um administrador ativo.
-              </p>
+              {editing && (
+                <>
+                  <CheckboxInput label="Conta ativa" {...register("active")} />
+                  <p className="text-xs text-sage">
+                    Para inativar, cancele antes as reservas futuras da conta. É necessário manter um administrador ativo.
+                  </p>
+                </>
+              )}
               <FormActions>{actions}</FormActions>
             </form>
           </PanelBody>

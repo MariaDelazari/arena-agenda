@@ -8,16 +8,15 @@ import {
   type LucideIcon,
   Menu,
   Plus,
-  ShieldCheck,
   UserRound,
   Users,
   Warehouse,
   X,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { buttonClass, IconButton } from "../../components/buttons";
-import { Brand, CourtMark } from "../../components/CourtMark";
+import { Brand } from "../../components/CourtMark";
 import { useAuth } from "../../contexts/AuthProvider";
 import { useAppMessage } from "../../contexts/MessageProvider";
 import { getApiErrorMessage } from "../../utils/apiError";
@@ -46,7 +45,7 @@ const TITULOS: Record<string, string> = Object.fromEntries(
   [...MENU_PRINCIPAL, ...MENU_ADMINISTRACAO, { to: "/perfil", label: "Meu perfil" }].map((item) => [item.to, item.label]),
 );
 
-const navLabel = "mx-[13px] mb-[13px] text-[10px] font-semibold tracking-[1.7px] text-[#a2b79d]";
+const navLabel = "mx-[13px] mt-6 mb-2 text-xs text-[#a2b79d]";
 
 export function AppLayout() {
   const { user, isAdmin, signOut } = useAuth();
@@ -55,6 +54,8 @@ export function AppLayout() {
   const [menuAberto, setMenuAberto] = useState(false);
   const [saindo, setSaindo] = useState(false);
   const fechar = () => setMenuAberto(false);
+
+  useEffect(() => message.clear(), [message]);
   const titulo = TITULOS[`/${pathname.split("/")[1]}`] ?? "Arena";
 
   async function handleSignOut() {
@@ -96,32 +97,17 @@ export function AppLayout() {
       <aside
         className={`fixed inset-y-0 left-0 z-50 flex w-[250px] flex-col bg-forest-deep px-5 py-[30px] text-[#c5d0c7] transition-transform md:w-[200px] md:translate-x-0 md:px-[15px] md:pt-[27px] md:pb-[15px] xl:w-[235px] xl:px-[21px] xl:pt-[29px] xl:pb-4 ${menuAberto ? "translate-x-0" : "-translate-x-full"}`}
       >
-        <Link to="/" onClick={fechar} aria-label="Arena, página inicial" className="ml-[5px] text-white">
+        <Link to="/" onClick={fechar} aria-label="Arena Fácil, página inicial" className="ml-[5px] text-white">
           <Brand />
         </Link>
-        <div className="mx-[5px] mt-[18px] mb-[34px] text-[10px] tracking-[0.6px] text-[#a4b9a4]">GESTÃO DE ESPAÇOS ESPORTIVOS</div>
-        <div className="flex-1 overflow-auto [scrollbar-width:thin]">
-          <div className={navLabel}>PRINCIPAL</div>
+        <div className="mt-8 flex-1 overflow-auto [scrollbar-width:thin]">
           <nav aria-label="Navegação principal">{MENU_PRINCIPAL.filter((item) => isAdmin || !item.adminOnly).map(renderItem)}</nav>
           {isAdmin && (
             <>
-              <div className={`${navLabel} mt-[35px]`}>ADMINISTRAÇÃO</div>
+              <div className={navLabel}>Administração</div>
               <nav aria-label="Administração">{MENU_ADMINISTRACAO.map(renderItem)}</nav>
             </>
           )}
-          <div className="mt-10 rounded-[11px] border border-[#3b5d4333] bg-[#f0ffd205] px-3.5 py-[17px] md:mt-[65px]">
-            <CourtMark size={28} className="text-[#95b475]" />
-            <strong className="mt-[9px] block text-[13px] leading-[1.6] font-medium text-[#d6e2cc]">
-              O esporte merece
-              <br />
-              uma agenda à altura.
-            </strong>
-            <p className="mt-[7px] text-[10px] leading-[1.8] text-[#7d9b85]">
-              Horários claros.
-              <br />
-              Espaços bem aproveitados.
-            </p>
-          </div>
         </div>
         <div className="mt-5 border-t border-white/[.06] pt-5">
           <Link to="/perfil" onClick={fechar} className="flex w-full items-center gap-2.5 text-left">
@@ -152,15 +138,11 @@ export function AppLayout() {
               {menuAberto ? <X /> : <Menu />}
             </IconButton>
             <span className="flex items-center gap-3 text-[11px] text-[#8a9587]">
-              Arena <ChevronRight size={13} />
+              Arena Fácil <ChevronRight size={13} />
               <strong className="font-medium text-[#455144]">{titulo}</strong>
             </span>
           </div>
           <div className="flex items-center gap-3 lg:gap-5">
-            <span className="hidden items-center gap-[7px] text-[10px] text-[#6e7c66] lg:flex">
-              <ShieldCheck size={15} />
-              {isAdmin ? "Administração" : "Minha conta"}
-            </span>
             <Link className={buttonClass("primary", { small: true })} to="/agenda">
               <Plus size={16} />
               Nova reserva
@@ -170,11 +152,9 @@ export function AppLayout() {
         <main id="main-content" className="mx-auto w-full max-w-[1700px] flex-1 px-[19px] pt-7 pb-[30px] md:px-[22px] xl:px-[25px] xl:py-[30px] 2xl:px-[50px] 2xl:py-[42px]">
           <Outlet />
         </main>
-        <footer className="flex items-center justify-between border-t border-line px-5 py-5 text-[9px] text-[#9aa18d] xl:px-[38px]">
-          <span className="text-sm font-[650] text-[#506747]">
-            arena. <span className="ml-3 text-[9px] font-normal text-[#8c9784]">Esporte em movimento.</span>
-          </span>
-          <span className="max-lg:hidden">Horário de Brasília · Grade de 30 minutos</span>
+        <footer className="flex items-center justify-between border-t border-line px-5 py-4 text-xs text-[#8c9784] xl:px-[38px]">
+          <span>Arena Fácil</span>
+          <span>Horários de Brasília</span>
         </footer>
       </div>
     </div>

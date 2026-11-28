@@ -1,6 +1,5 @@
 import { CalendarDays, Clock3 } from "lucide-react";
 import { Chips } from "../../../components/Chips";
-import { CourtMark } from "../../../components/CourtMark";
 import { Location } from "../../../components/Location";
 import type { Gym } from "../../../types";
 import { durationLabel } from "../../../utils/format";
@@ -15,10 +14,6 @@ export function GymPreview({ gym }: { gym: Gym }) {
   return (
     <aside className="max-lg:hidden">
       <div className="rounded-[14px] border border-line bg-white p-[18px]">
-        <div className="mb-[18px] flex h-[135px] flex-col items-center justify-center gap-[13px] rounded-[9px] bg-forest text-[#a9c385]">
-          <CourtMark size={61} className="rotate-[8deg]" />
-          <span className="text-[7px] tracking-[2px] text-[#809963]">ESPAÇO ESPORTIVO</span>
-        </div>
         <h3 className="mb-[7px] text-[17px]">{gym.name}</h3>
         <Location address={gym.address} />
         <Chips items={gym.sports} className="mt-4" />
@@ -32,10 +27,6 @@ export function GymPreview({ gym }: { gym: Gym }) {
             </span>
           ))}
         </div>
-      </div>
-      <div className="flex gap-[9px] px-2 py-5 text-xs leading-[1.7] text-[#67785b]">
-        <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#e7efdd] text-[#8eaa6e]">✓</span>A
-        disponibilidade é revalidada na confirmação, inclusive em reservas simultâneas.
       </div>
     </aside>
   );

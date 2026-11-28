@@ -6,6 +6,7 @@ import { FilterField, SearchInput } from "../../../components/inputs";
 import { Loading } from "../../../components/Loading";
 import { Modal } from "../../../components/Modal";
 import { PageHeader } from "../../../components/PageHeader";
+import { plural } from "../../../utils/format";
 import { GymCard } from "../@components/GymCard";
 import { type GinasioStatusFilter, ginasioStatusOptions } from "../shared/interface";
 import { useGinasios } from "./useGinasios";
@@ -32,9 +33,8 @@ export function Ginasios() {
   return (
     <>
       <PageHeader
-        eyebrow="ESPAÇOS ESPORTIVOS"
-        title="O lugar do seu próximo jogo."
-        subtitle="Consulte os ginásios, suas modalidades e equipamentos."
+        title="Ginásios"
+        subtitle="Modalidades, equipamentos e regras de reserva de cada ginásio."
         actions={
           isAdmin && (
             <PrimaryButton onClick={handleCreate}>
@@ -57,17 +57,16 @@ export function Ginasios() {
             </select>
           </FilterField>
         )}
-        <span className="ml-auto text-xs whitespace-nowrap text-sage">{gyms.length} espaços</span>
+        <span className="ml-auto text-xs whitespace-nowrap text-sage">{plural(gyms.length, "ginásio", "ginásios")}</span>
       </div>
       {loading ? (
         <Loading />
       ) : gyms.length ? (
         <div className="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-3 xl:gap-[21px]">
-          {gyms.map((gym, index) => (
+          {gyms.map((gym) => (
             <GymCard
               key={gym.id}
               gym={gym}
-              index={index}
               isAdmin={isAdmin}
               onBook={() => handleBook(gym)}
               onEdit={() => handleEdit(gym)}
@@ -78,20 +77,20 @@ export function Ginasios() {
         </div>
       ) : (
         <Empty
-          title={search ? "Nenhum ginásio encontrado" : "Sua arena começa com um espaço."}
+          title="Nenhum ginásio encontrado"
           description={
             search
               ? "Ajuste a pesquisa ou os filtros."
               : isAdmin
-                ? "Cadastre um ginásio e configure seu funcionamento para abrir a agenda."
-                : "Os ginásios cadastrados pela administração aparecerão aqui."
+                ? "Cadastre um ginásio e configure o funcionamento para liberar as reservas."
+                : "Ainda não há ginásios disponíveis."
           }
           action={
             isAdmin &&
             !search && (
               <PrimaryButton onClick={handleCreate}>
                 <Plus size={17} />
-                Cadastrar primeiro ginásio
+                Cadastrar ginásio
               </PrimaryButton>
             )
           }

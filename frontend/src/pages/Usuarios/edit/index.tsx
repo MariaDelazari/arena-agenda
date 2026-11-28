@@ -4,7 +4,17 @@ import { useUsuarioForm } from "../@components/forms/useUsuarioForm";
 
 export function EditUsuario() {
   const { id } = useParams();
-  const { form, user, loadingPage, handleCancel, onSubmit } = useUsuarioForm(id!);
+  const { form, loadingPage, handleCancel, onSubmit } = useUsuarioForm(id);
 
-  return <UsuarioFormPage form={form} user={user} loadingPage={loadingPage} onCancel={handleCancel} onSubmit={onSubmit} />;
+  return (
+    <UsuarioFormPage
+      title="Gerenciar acesso"
+      subtitle="Perfil e situação da conta."
+      form={form}
+      editing
+      loadingPage={loadingPage}
+      onCancel={handleCancel}
+      onSubmit={onSubmit}
+    />
+  );
 }
