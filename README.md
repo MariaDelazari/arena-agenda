@@ -113,7 +113,7 @@ Módulos: `auth` (login, refresh, logout e sessões), `users` (cadastro, perfil,
 routes/            rotas pública, privada e de administrador
 contexts/          AuthProvider (sessão) e MessageProvider (mensagens)
 services/          cliente axios e um service por recurso da API
-layout/            cabeçalho com o menu, conteúdo e rodapé
+layout/            menu lateral, conteúdo e rodapé
 components/        buttons, inputs e componentes de interface
 pages/<Página>/
   index/           listagem e hook da página (useX)
