@@ -14,7 +14,7 @@ interface TableProps<T> {
 
 export function Table<T>({ rows, columns, rowKey }: TableProps<T>) {
   return (
-    <div className="overflow-x-auto">
+    <div className="relative overflow-x-auto">
       <table className="w-full border-collapse text-left">
         <thead>
           <tr className="border-b border-line bg-page">

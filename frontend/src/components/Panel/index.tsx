@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 
 export function Panel({ className = "", ...props }: ComponentProps<"section">) {
-  return <section className={`rounded-md border border-line bg-white ${className}`} {...props} />;
+  return <section className={`min-w-0 rounded-md border border-line bg-white ${className}`} {...props} />;
 }
 
 export function PanelHeading({ title, action }: { title: ReactNode; action?: ReactNode }) {
