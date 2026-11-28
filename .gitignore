@@ -9,13 +9,10 @@ coverage/
 .env.*
 !.env.example
 
-# legado da stack anterior (Next/Vinext/Cloudflare)
-/.next/
-/.vinext/
-/.wrangler/
-next-env.d.ts
-
 # diversos
 .DS_Store
 *.pem
 npm-debug.log*
+
+# documentação local, fora do repositório
+docs/ARQUITETURA.md
