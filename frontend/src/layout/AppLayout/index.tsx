@@ -1,4 +1,16 @@
-import { LogOut, Menu, X } from "lucide-react";
+import {
+  Ban,
+  CalendarDays,
+  ClipboardList,
+  Clock3,
+  LayoutDashboard,
+  LogOut,
+  type LucideIcon,
+  Menu,
+  UserRound,
+  Users,
+  Warehouse,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthProvider";
@@ -8,24 +20,26 @@ import { getApiErrorMessage } from "../../utils/apiError";
 interface ItemMenu {
   to: string;
   label: string;
-  adminOnly?: boolean;
+  icon: LucideIcon;
 }
 
-const MENU: ItemMenu[] = [
-  { to: "/visao-geral", label: "Visão geral", adminOnly: true },
-  { to: "/agenda", label: "Agenda" },
-  { to: "/reservas", label: "Reservas" },
-  { to: "/ginasios", label: "Ginásios" },
-  { to: "/funcionamento", label: "Funcionamento", adminOnly: true },
-  { to: "/bloqueios", label: "Bloqueios", adminOnly: true },
-  { to: "/usuarios", label: "Usuários", adminOnly: true },
+const MENU_PRINCIPAL: ItemMenu[] = [
+  { to: "/agenda", label: "Agenda", icon: CalendarDays },
+  { to: "/reservas", label: "Reservas", icon: ClipboardList },
+  { to: "/ginasios", label: "Ginásios", icon: Warehouse },
+];
+
+const MENU_ADMINISTRACAO: ItemMenu[] = [
+  { to: "/visao-geral", label: "Visão geral", icon: LayoutDashboard },
+  { to: "/funcionamento", label: "Funcionamento", icon: Clock3 },
+  { to: "/bloqueios", label: "Bloqueios", icon: Ban },
+  { to: "/usuarios", label: "Usuários", icon: Users },
 ];
 
 export function AppLayout() {
   const { user, isAdmin, signOut } = useAuth();
   const message = useAppMessage();
   const [menuAberto, setMenuAberto] = useState(false);
-  const itens = MENU.filter((item) => isAdmin || !item.adminOnly);
 
   useEffect(() => message.clear(), [message]);
 
@@ -37,65 +51,64 @@ export function AppLayout() {
     }
   }
 
-  const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `block rounded px-3 py-2 lg:py-1.5 ${isActive ? "bg-white/15 font-semibold text-white" : "text-white/85 hover:bg-white/10 hover:text-white"}`;
+  const renderItem = ({ to, label, icon: Icon }: ItemMenu) => (
+    <NavLink
+      key={to}
+      to={to}
+      onClick={() => setMenuAberto(false)}
+      className={({ isActive }) =>
+        `flex items-center gap-3 rounded px-3 py-2 ${isActive ? "bg-white/15 font-semibold text-white" : "text-white/80 hover:bg-white/10 hover:text-white"}`
+      }
+    >
+      <Icon size={17} />
+      {label}
+    </NavLink>
+  );
 
   return (
-    <div className="flex min-h-svh flex-col">
-      <header className="bg-primary text-white">
-        <div className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-4">
-          <Link to="/" className="text-base font-semibold whitespace-nowrap">
-            Arena Fácil
-          </Link>
-          <nav aria-label="Menu principal" className="hidden flex-1 items-center gap-1 lg:flex">
-            {itens.map((item) => (
-              <NavLink key={item.to} to={item.to} className={linkClass}>
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
-          <div className="ml-auto hidden items-center gap-4 lg:flex">
-            <NavLink to="/perfil" className="text-white/85 hover:text-white hover:underline">
-              {user!.name}
-            </NavLink>
-            <button className="flex items-center gap-1.5 text-white/85 hover:text-white" onClick={handleSignOut}>
-              <LogOut size={16} />
-              Sair
-            </button>
-          </div>
-          <button
-            className="ml-auto lg:hidden"
-            aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
-            onClick={() => setMenuAberto(!menuAberto)}
-          >
-            {menuAberto ? <X size={22} /> : <Menu size={22} />}
+    <div className="flex min-h-svh">
+      {menuAberto && <button className="fixed inset-0 z-40 bg-black/40 lg:hidden" aria-label="Fechar menu" onClick={() => setMenuAberto(false)} />}
+      <aside
+        className={`fixed inset-y-0 left-0 z-50 flex w-60 flex-col bg-primary text-white transition-transform lg:translate-x-0 ${menuAberto ? "translate-x-0" : "-translate-x-full"}`}
+      >
+        <Link to="/" onClick={() => setMenuAberto(false)} className="border-b border-white/15 px-5 py-4 text-base font-semibold">
+          Arena Fácil
+        </Link>
+        <nav aria-label="Menu" className="flex flex-1 flex-col gap-1 overflow-y-auto p-3">
+          {MENU_PRINCIPAL.map(renderItem)}
+          {isAdmin && (
+            <>
+              <span className="mt-4 mb-1 px-3 text-xs text-white/60">Administração</span>
+              {MENU_ADMINISTRACAO.map(renderItem)}
+            </>
+          )}
+        </nav>
+        <div className="flex flex-col gap-1 border-t border-white/15 p-3">
+          {renderItem({ to: "/perfil", label: user!.name, icon: UserRound })}
+          <button className="flex items-center gap-3 rounded px-3 py-2 text-white/80 hover:bg-white/10 hover:text-white" onClick={handleSignOut}>
+            <LogOut size={17} />
+            Sair
           </button>
         </div>
-        {menuAberto && (
-          <nav aria-label="Menu" className="border-t border-white/15 px-4 py-2 lg:hidden" onClick={() => setMenuAberto(false)}>
-            {itens.map((item) => (
-              <NavLink key={item.to} to={item.to} className={linkClass}>
-                {item.label}
-              </NavLink>
-            ))}
-            <NavLink to="/perfil" className={linkClass}>
-              Meu perfil ({user!.name})
-            </NavLink>
-            <button className="block w-full rounded px-3 py-2 text-left text-white/85 hover:bg-white/10" onClick={handleSignOut}>
-              Sair
-            </button>
-          </nav>
-        )}
-      </header>
-      <main id="main-content" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
-        <Outlet />
-      </main>
-      <footer className="border-t border-line bg-white">
-        <div className="mx-auto flex max-w-6xl justify-between px-4 py-3 text-xs text-muted">
-          <span>Arena Fácil — agendamento de ginásios</span>
-          <span>Horários de Brasília</span>
-        </div>
-      </footer>
+      </aside>
+
+      <div className="flex min-w-0 flex-1 flex-col lg:ml-60">
+        <header className="flex h-14 items-center gap-3 bg-primary px-4 text-white lg:hidden">
+          <button aria-label="Abrir menu" onClick={() => setMenuAberto(true)}>
+            <Menu size={22} />
+          </button>
+          <span className="font-semibold">Arena Fácil</span>
+        </header>
+        <main id="main-content" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 lg:px-8">
+          <Outlet />
+        </main>
+        <footer className="border-t border-line bg-white">
+          <div className="mx-auto flex max-w-6xl justify-between px-4 py-3 text-xs text-muted lg:px-8">
+            <span>Arena Fácil — agendamento de ginásios</span>
+            <span>Horários de Brasília</span>
+          </div>
+        </footer>
+      </div>
     </div>
   );
 }
