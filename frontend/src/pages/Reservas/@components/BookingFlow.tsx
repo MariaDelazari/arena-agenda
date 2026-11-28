@@ -160,7 +160,7 @@ export function BookingFlow({ gyms, initial, editing, onDone, onBack }: BookingF
               <CalendarCheck size={18} className="shrink-0 text-primary" />
               <div>
                 <dt className="text-xs text-muted">Data</dt>
-                <dd className="font-medium capitalize">{isValidDate(date) ? `${formatWeekday(date)}, ${formatDate(date)}` : "—"}</dd>
+                <dd className="font-medium first-letter:uppercase">{isValidDate(date) ? `${formatWeekday(date)}, ${formatDate(date)}` : "—"}</dd>
               </div>
             </div>
             <div className="flex items-center gap-3">

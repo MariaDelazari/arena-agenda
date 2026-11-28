@@ -42,8 +42,10 @@ export function useFuncionamento() {
       try {
         setSchedule(await task());
         message.success(success);
+        return true;
       } catch (error) {
         message.error(getApiErrorMessage(error, "Não foi possível salvar o funcionamento."));
+        return false;
       } finally {
         setBusy(false);
       }

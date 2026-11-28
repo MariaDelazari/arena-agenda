@@ -1,45 +1,60 @@
 import { Clock3 } from "lucide-react";
 import { Empty } from "../../../components/Empty";
-import { FilterField } from "../../../components/inputs";
 import { Loading } from "../../../components/Loading";
 import { PageHeader } from "../../../components/PageHeader";
 import { Panel } from "../../../components/Panel";
-import { DateExceptionsForm } from "../@components/DateExceptionsForm";
-import { WeeklyHoursForm } from "../@components/WeeklyHoursForm";
+import type { GymSchedule } from "../../../types";
+import { ExcecoesGinasio } from "../@components/ExcecoesGinasio";
+import { JornadaSemanal } from "../@components/JornadaSemanal";
+import { useJornadaSemanal } from "../@components/useJornadaSemanal";
 import { useFuncionamento } from "./useFuncionamento";
 
+function FuncionamentoContent({ schedule, ...props }: { schedule: GymSchedule } & Omit<ReturnType<typeof useFuncionamento>, "schedule">) {
+  const jornada = useJornadaSemanal(schedule.hours);
+
+  return (
+    <div className="flex flex-col gap-4">
+      <JornadaSemanal state={jornada} busy={props.busy} onSave={() => void props.handleSaveHours(jornada.toWeeklyHours())} />
+      <ExcecoesGinasio exceptions={schedule.exceptions} busy={props.busy} onSave={props.handleSaveException} onDelete={props.handleDeleteException} />
+    </div>
+  );
+}
+
 export function Funcionamento() {
-  const { gyms, gymId, schedule, loading, busy, handleSelectGym, handleSaveHours, handleSaveException, handleDeleteException } =
-    useFuncionamento();
+  const { schedule, ...props } = useFuncionamento();
+  const { gyms, gymId, loading, handleSelectGym } = props;
 
   return (
     <>
-      <PageHeader icon={Clock3}
+      <PageHeader
+        icon={Clock3}
         title="Funcionamento"
-        subtitle="Horários semanais e exceções (feriados e datas especiais) de cada ginásio."
+        subtitle="Jornada semanal e exceções de cada ginásio."
+        actions={
+          gyms.length > 0 && (
+            <label className="w-full flex-row items-center gap-2 font-normal text-muted sm:w-auto">
+              Ginásio
+              <select className="sm:w-72" value={gymId ?? ""} onChange={(event) => handleSelectGym(event.target.value)}>
+                {gyms.map((gym) => (
+                  <option value={gym.id} key={gym.id}>
+                    {gym.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )
+        }
       />
-      <div className="mb-4">
-        <FilterField label="Ginásio">
-          <select value={gymId ?? ""} onChange={(event) => handleSelectGym(event.target.value)}>
-            {gyms.map((gym) => (
-              <option value={gym.id} key={gym.id}>
-                {gym.name}
-              </option>
-            ))}
-          </select>
-        </FilterField>
-      </div>
       {loading ? (
-        <Loading />
+        <Panel>
+          <Loading />
+        </Panel>
       ) : !gyms.length ? (
         <Panel>
           <Empty title="Nenhum ginásio cadastrado." description="Cadastre um ginásio para configurar o funcionamento." />
         </Panel>
       ) : schedule ? (
-        <div className="grid items-start gap-4 lg:grid-cols-[3fr_2fr]">
-          <WeeklyHoursForm hours={schedule.hours} busy={busy} onSave={handleSaveHours} />
-          <DateExceptionsForm exceptions={schedule.exceptions} busy={busy} onSave={handleSaveException} onDelete={handleDeleteException} />
-        </div>
+        <FuncionamentoContent key={gymId} schedule={schedule} {...props} />
       ) : null}
     </>
   );

@@ -1,9 +1,3 @@
-import type { WeeklyHour } from "../../../types";
-
-export interface HorariosFormValues {
-  hours: WeeklyHour[];
-}
-
 export interface ExcecaoFormValues {
   date: string;
   closed: boolean;
