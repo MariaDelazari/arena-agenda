@@ -3,6 +3,7 @@ export { ChoiceChip } from "./ChoiceChip";
 export { FilterField } from "./FilterField";
 export { PasswordInput } from "./PasswordInput";
 export { SearchInput } from "./SearchInput";
+export { Segmented } from "./Segmented";
 export { SelectInput } from "./SelectInput";
 export { SwitchInput } from "./SwitchInput";
 export { TextAreaInput } from "./TextAreaInput";

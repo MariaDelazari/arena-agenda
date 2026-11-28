@@ -53,3 +53,12 @@ export const slotPeriods = [
   { label: "Tarde", from: 720, to: 1080 },
   { label: "Noite", from: 1080, to: 1440 },
 ];
+
+export type Visao = "dia" | "semana" | "mes" | "lista";
+
+export const visoes: { value: Visao; label: string }[] = [
+  { value: "dia", label: "Dia" },
+  { value: "semana", label: "Semana" },
+  { value: "mes", label: "Mês" },
+  { value: "lista", label: "Lista" },
+];

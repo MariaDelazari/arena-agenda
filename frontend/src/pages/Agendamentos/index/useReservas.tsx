@@ -82,9 +82,9 @@ export function useReservas(kind: ReservationKind) {
       setPage(1);
       setFilters(initialFilters);
     },
-    handleCreate: () => navigate(blocks ? "/bloqueios/novo" : "/reservas/nova"),
+    handleCreate: () => navigate(blocks ? "/bloqueios/novo" : "/agendamentos/novo"),
     handleEdit: (reservation: Reservation) =>
-      navigate(blocks ? `/bloqueios/${reservation.id}/editar` : `/reservas/${reservation.id}/remarcar`),
+      navigate(blocks ? `/bloqueios/${reservation.id}/editar` : `/agendamentos/${reservation.id}/editar`),
   };
 }
 

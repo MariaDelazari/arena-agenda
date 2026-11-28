@@ -37,7 +37,7 @@ export function useReservaPage(id?: string) {
     },
     handleDone: (reservation: Reservation) => {
       message.success(`Reserva ${id ? "remarcada" : "confirmada"}: ${reservation.gymName}.`);
-      navigate("/reservas");
+      navigate("/agendamentos?visao=lista");
     },
     handleBack: () => navigate(-1),
   };

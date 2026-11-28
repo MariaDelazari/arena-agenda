@@ -23,7 +23,7 @@ export function ReservasSemanaPanel({ week, today }: { week: Dashboard["week"]; 
   const highest = Math.max(...week.days.map((day) => day.count), 0);
 
   return (
-    <DashboardPanel title="Reservas nos próximos 7 dias" icon={TrendingUp} link={{ to: "/reservas", label: "Ver reservas" }}>
+    <DashboardPanel title="Reservas nos próximos 7 dias" icon={TrendingUp} link={{ to: "/agendamentos?visao=lista", label: "Ver reservas" }}>
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
           <span className="text-muted">Reservas confirmadas</span>

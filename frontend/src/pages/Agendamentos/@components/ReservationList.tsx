@@ -1,10 +1,9 @@
-import { Ban, ClipboardList, Eye, Pencil, Plus, X } from "lucide-react";
+import { Eye, Pencil, X } from "lucide-react";
 import { Badge } from "../../../components/Badge";
-import { IconButton, PrimaryButton, TextButton } from "../../../components/buttons";
+import { IconButton, TextButton } from "../../../components/buttons";
 import { Empty } from "../../../components/Empty";
 import { CheckboxInput, FilterField, SearchInput } from "../../../components/inputs";
 import { Loading } from "../../../components/Loading";
-import { PageHeader } from "../../../components/PageHeader";
 import { Pagination } from "../../../components/Pagination";
 import { Panel } from "../../../components/Panel";
 import { Table } from "../../../components/Table";
@@ -17,22 +16,11 @@ import { ReservationDetailsModal } from "./ReservationDetailsModal";
 
 export function ReservationList(props: UseReservas) {
   const { kind, blocks, isAdmin, filters, result, gyms, loading, detail, canceling, busy, canClearFilters } = props;
-  const { isEditable, updateFilter, setPage, setDetail, setCanceling, handleCancel, handleClearFilters, handleCreate, handleEdit } =
-    props;
+  const { isEditable, updateFilter, setPage, setDetail, setCanceling, handleCancel, handleClearFilters, handleEdit } = props;
   const labels = statusLabels[kind];
 
   return (
     <>
-      <PageHeader icon={blocks ? Ban : ClipboardList}
-        title={blocks ? "Bloqueios" : isAdmin ? "Reservas" : "Minhas reservas"}
-        subtitle={blocks ? "Períodos em que o ginásio fica indisponível para reservas." : "Consulte, remarque ou cancele reservas."}
-        actions={
-          <PrimaryButton onClick={handleCreate}>
-            <Plus size={16} />
-            {blocks ? "Novo bloqueio" : "Nova reserva"}
-          </PrimaryButton>
-        }
-      />
       <Panel>
         <div className="flex flex-wrap items-end gap-3 border-b border-line p-3">
           <SearchInput

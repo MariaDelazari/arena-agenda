@@ -1,7 +1,6 @@
 import {
   Ban,
   CalendarDays,
-  ClipboardList,
   Clock3,
   LayoutDashboard,
   LogOut,
@@ -25,8 +24,7 @@ interface ItemMenu {
 const DASHBOARD: ItemMenu = { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard };
 
 const MENU_PRINCIPAL: ItemMenu[] = [
-  { to: "/agenda", label: "Agenda", icon: CalendarDays },
-  { to: "/reservas", label: "Reservas", icon: ClipboardList },
+  { to: "/agendamentos", label: "Agendamentos", icon: CalendarDays },
   { to: "/ginasios", label: "Ginásios", icon: Warehouse },
 ];
 

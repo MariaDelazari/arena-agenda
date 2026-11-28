@@ -27,3 +27,17 @@ export function toLocalDate(date: string, minute: number): Date {
   const [year, month, day] = date.split("-").map(Number);
   return new Date(year, month - 1, day, 0, minute);
 }
+
+export function startOfMonth(date: string): string {
+  return `${date.slice(0, 7)}-01`;
+}
+
+export function addMonths(date: string, months: number): string {
+  const [year, month] = date.split("-").map(Number);
+  const next = new Date(Date.UTC(year, month - 1 + months, 1));
+  return next.toISOString().slice(0, 10);
+}
+
+export function endOfMonth(date: string): string {
+  return addDays(addMonths(startOfMonth(date), 1), -1);
+}

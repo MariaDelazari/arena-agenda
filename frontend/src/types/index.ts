@@ -138,8 +138,26 @@ export interface Paginated<T> {
   meta: { page: number; limit: number; total: number };
 }
 
+export type OccupiedSlot = { starts: number; ends: number; kind: ReservationKind; mine: boolean; title: string | null };
+
+export interface GymDay {
+  gymId: string;
+  name: string;
+  minLeadMinutes: number;
+  maxLeadDays: number;
+  hours: Window[];
+  occupied: OccupiedSlot[];
+}
+
+export interface DaySummary {
+  date: string;
+  bookings: number;
+  blocks: number;
+  bookedMinutes: number;
+}
+
 export interface WeekDay {
   date: string;
   hours: Window[];
-  occupied: { starts: number; ends: number; kind: ReservationKind; mine: boolean; title: string | null }[];
+  occupied: OccupiedSlot[];
 }

@@ -15,7 +15,7 @@ import { useDashboard } from "./useDashboard";
 function DashboardContent({ dashboard }: { dashboard: DashboardData }) {
   return (
     <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         {buildMetricCards(dashboard.metrics).map((card) => (
           <MetricCard key={card.key} label={card.label} value={card.value} icon={card.icon} tone={card.tone} />
         ))}

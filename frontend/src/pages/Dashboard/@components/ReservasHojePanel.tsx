@@ -7,7 +7,7 @@ import { DashboardPanel } from "./DashboardPanel";
 
 export function ReservasHojePanel({ reservations }: { reservations: DayReservation[] }) {
   return (
-    <DashboardPanel title="Agenda de hoje" icon={Clock} link={{ to: "/agenda", label: "Ver agenda" }}>
+    <DashboardPanel title="Agenda de hoje" icon={Clock} link={{ to: "/agendamentos", label: "Ver agendamentos" }}>
       {reservations.length ? (
         <ul className="-my-2 divide-y divide-line-soft">
           {reservations.map((reservation) => (

@@ -58,7 +58,7 @@ export function useGinasios() {
     handleDelete,
     handleCreate: () => navigate("/ginasios/novo"),
     handleEdit: (gym: Gym) => navigate(`/ginasios/${gym.id}/editar`),
-    handleAgenda: (gym: Gym) => navigate(`/agenda?ginasio=${gym.id}`),
+    handleAgenda: (gym: Gym) => navigate(`/agendamentos?visao=semana&ginasio=${gym.id}`),
     handleSchedule: (gym: Gym) => navigate(`/funcionamento?ginasio=${gym.id}`),
   };
 }

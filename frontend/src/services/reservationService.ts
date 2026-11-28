@@ -1,5 +1,7 @@
 import type {
   Availability,
+  DaySummary,
+  GymDay,
   HistoryEvent,
   Paginated,
   Reservation,
@@ -57,5 +59,15 @@ export async function findAvailability(params: { gymId: string; date: string; du
 
 export async function findWeekSchedule(gymId: string, start: string): Promise<WeekDay[]> {
   const { data } = await api.get<{ days: WeekDay[] }>("/bookings/week", { params: { gymId, start } });
+  return data.days;
+}
+
+export async function findDaySchedule(date: string): Promise<GymDay[]> {
+  const { data } = await api.get<{ gyms: GymDay[] }>("/bookings/day", { params: { date } });
+  return data.gyms;
+}
+
+export async function findCalendar(params: { from: string; to: string; gymId?: string }): Promise<DaySummary[]> {
+  const { data } = await api.get<{ days: DaySummary[] }>("/bookings/calendar", { params });
   return data.days;
 }

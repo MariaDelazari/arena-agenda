@@ -18,13 +18,13 @@ interface MetricCardProps {
 
 export function MetricCard({ label, value, icon: Icon, tone = "primary" }: MetricCardProps) {
   return (
-    <div className="flex items-center gap-4 rounded-card bg-white p-5 shadow-card">
-      <span className={`flex size-12 shrink-0 items-center justify-center rounded-xl ${tones[tone]}`}>
+    <div className="flex items-center gap-3 rounded-card bg-white p-4 shadow-card sm:gap-4 sm:p-5">
+      <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl sm:size-12 ${tones[tone]}`}>
         <Icon size={22} />
       </span>
       <div className="min-w-0">
-        <strong className="block text-2xl leading-tight font-semibold">{value}</strong>
-        <span className="text-muted">{label}</span>
+        <strong className="block text-xl leading-tight font-semibold sm:text-2xl">{value}</strong>
+        <span className="block text-xs text-muted sm:text-sm">{label}</span>
       </div>
     </div>
   );
