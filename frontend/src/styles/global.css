@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-forest: #173c32;
+  --color-forest-deep: #112c25;
+  --color-forest-hover: #28594a;
+  --color-lime: #daee91;
+  --color-page: #f5f7f3;
+  --color-ink: #1e2c25;
+  --color-muted: #68746e;
+  --color-sage: #68765f;
+  --color-line: #e4e9e1;
+  --color-line-soft: #edf0e7;
+  --color-soft: #f6f8f0;
+  --color-moss: #f2f6e9;
+  --color-danger: #a54139;
+}
+
+@layer base {
+  html,
+  body {
+    @apply min-h-full bg-page font-sans text-sm leading-normal text-ink;
+  }
+  h1 {
+    @apply text-[32px] leading-[1.2] font-[650] tracking-[-1.25px];
+  }
+  h2 {
+    @apply text-xl leading-[1.35] font-[650] tracking-[-0.6px];
+  }
+  h3 {
+    @apply text-base font-[650] tracking-[-0.2px];
+  }
+  button {
+    @apply cursor-pointer disabled:cursor-not-allowed disabled:opacity-55;
+  }
+  label {
+    @apply flex flex-col gap-[7px] text-xs font-[550];
+  }
+  input:not([type="checkbox"]),
+  select,
+  textarea {
+    @apply min-h-[42px] w-full rounded-[9px] border border-[#dce3d8] bg-white px-3 py-2.5 text-ink outline-none;
+    @apply focus:border-[#3c7664] focus:ring-3 focus:ring-[#3c766419];
+    @apply disabled:bg-[#f3f5f1] disabled:text-[#67736c];
+  }
+  input[type="checkbox"] {
+    @apply size-[15px] accent-forest;
+  }
+  textarea {
+    @apply resize-y;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-3 outline-[#6ba88c];
+  }
+}
