@@ -15,6 +15,7 @@ interface IDependencies {
 
 interface IRequest {
   userId: string;
+  isAdmin: boolean;
   kind: ReservationKind;
   data: IReservationRequestDto;
 }
@@ -22,13 +23,13 @@ interface IRequest {
 export class CreateReservationService {
   constructor(private readonly deps: IDependencies) {}
 
-  async execute({ userId, kind, data }: IRequest): Promise<{ reservation: Reservation }> {
+  async execute({ userId, isAdmin, kind, data }: IRequest): Promise<{ reservation: Reservation }> {
     const { reservationRepository, occupiedSlotRepository, auditEventRepository, prepareReservation } = this.deps;
 
     const id = await reservationRepository.runInTransaction(async (manager) => {
-      const interval = await prepareReservation.execute({ kind, data }, manager);
+      const interval = await prepareReservation.execute({ kind, data, isAdmin }, manager);
       const reservation = await reservationRepository.create(
-        { gymId: data.gymId, userId, kind, date: data.date, title: data.title, notes: data.notes, ...interval },
+        { gymId: data.gymId, userId, kind, date: data.date, title: data.title, notes: data.notes, outsideHours: Boolean(data.outsideHours), ...interval },
         manager,
       );
       await occupiedSlotRepository.occupy(reservation, manager);

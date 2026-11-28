@@ -13,7 +13,7 @@ const base = {
   notes: z.string().trim().max(1000).default(""),
 };
 
-export const reservaBodySchema = z.object({ ...base, duration: z.number().int().min(30).max(480) }).strict();
+export const reservaBodySchema = z.object({ ...base, duration: z.number().int().min(30).max(480), outsideHours: z.boolean().default(false) }).strict();
 export const bloqueioBodySchema = z.object({ ...base, end: time }).strict();
 
 export const listarReservasQuerySchema = z.object({
@@ -32,4 +32,5 @@ export const disponibilidadeQuerySchema = z.object({
   date,
   duration: z.coerce.number().int(),
   excludeId: z.uuid().optional(),
+  outsideHours: z.enum(["true", "false"]).default("false").transform((value) => value === "true"),
 });

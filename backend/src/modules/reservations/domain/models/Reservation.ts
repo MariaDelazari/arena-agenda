@@ -18,6 +18,7 @@ export class Reservation {
   status: ReservationStatus.CONFIRMED | ReservationStatus.CANCELLED;
   title: string;
   notes: string;
+  outsideHours: boolean;
   createdAt: Date;
   updatedAt: Date;
 }

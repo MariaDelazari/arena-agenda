@@ -8,9 +8,10 @@ export interface IReservationRequestDto {
   end?: string;
   title: string;
   notes: string;
+  outsideHours?: boolean;
 }
 
 export type IReservationIntervalDto = Pick<Reservation, "starts" | "ends" | "startsAt" | "endsAt">;
 
-export type ICreateReservationDto = Pick<Reservation, "gymId" | "userId" | "kind" | "date" | "title" | "notes"> &
+export type ICreateReservationDto = Pick<Reservation, "gymId" | "userId" | "kind" | "date" | "title" | "notes" | "outsideHours"> &
   IReservationIntervalDto;

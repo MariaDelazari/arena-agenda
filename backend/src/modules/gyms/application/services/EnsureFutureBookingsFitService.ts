@@ -22,7 +22,7 @@ export class EnsureFutureBookingsFitService {
       const fits =
         gym.active &&
         gym.durations.includes(booking.ends - booking.starts) &&
-        windows.some((window) => booking.starts >= window.opens && booking.ends <= window.closes);
+        (booking.outsideHours || windows.some((window) => booking.starts >= window.opens && booking.ends <= window.closes));
 
       if (!fits) {
         throw new AppError("A alteração invalidaria reservas futuras. Cancele ou remarque essas reservas antes.", 409);

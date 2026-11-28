@@ -42,10 +42,10 @@ export class UpdateReservationService {
 
       const before = { gymId: reservation.gymId, date: reservation.date, starts: reservation.starts, ends: reservation.ends };
       await occupiedSlotRepository.release(id, manager);
-      const interval = await prepareReservation.execute({ kind, data, excludeId: id }, manager);
+      const interval = await prepareReservation.execute({ kind, data, isAdmin: user.role === Role.ADMIN, excludeId: id }, manager);
 
       const { gym: _gym, user: _user, ...current } = reservation;
-      const updated = { ...current, ...interval, gymId: data.gymId, date: data.date, title: data.title, notes: data.notes };
+      const updated = { ...current, ...interval, gymId: data.gymId, date: data.date, title: data.title, notes: data.notes, outsideHours: Boolean(data.outsideHours) };
       await reservationRepository.save(updated, manager);
       await occupiedSlotRepository.occupy(updated, manager);
       await auditEventRepository.create(

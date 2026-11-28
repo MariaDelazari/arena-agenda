@@ -56,4 +56,7 @@ export class Reservation extends EntityDefault implements ReservationModel {
 
   @Column({ name: "notes", type: "text", default: "" })
   notes: string;
+
+  @Column({ name: "outside_hours", type: "boolean", default: false })
+  outsideHours: boolean;
 }

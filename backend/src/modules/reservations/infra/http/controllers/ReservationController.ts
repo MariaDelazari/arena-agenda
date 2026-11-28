@@ -19,6 +19,7 @@ import {
   reservaBodySchema,
   semanaQuerySchema,
 } from "@/modules/reservations/infra/schemas/reservationSchemas";
+import { Role } from "@/modules/users/domain/enums/Role";
 import { ReservationViewModel } from "../viewModels/ReservationViewModel";
 
 function kindOf(response: Response): ReservationKind {
@@ -49,7 +50,7 @@ export class ReservationController {
   async create(request: Request, response: Response): Promise<Response> {
     const kind = kindOf(response);
     const data = parseBody(kind, request.body);
-    const { reservation } = await makeCreateReservationService().execute({ userId: request.user.id, kind, data });
+    const { reservation } = await makeCreateReservationService().execute({ userId: request.user.id, isAdmin: request.user.role === Role.ADMIN, kind, data });
     return response.status(201).json(ReservationViewModel.toHTTP(reservation));
   }
 

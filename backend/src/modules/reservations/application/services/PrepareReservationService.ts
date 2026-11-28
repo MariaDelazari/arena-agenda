@@ -3,7 +3,7 @@ import { AppError } from "@/shared/errors/AppError";
 import { parseTime, toInstant } from "@/shared/utils/time";
 import type { FindGymByIdService } from "@/modules/gyms/application/services/FindGymByIdService";
 import type { FindOperatingWindowsService } from "@/modules/gyms/application/services/FindOperatingWindowsService";
-import { overlaps, validateInterval } from "@/modules/gyms/domain/utils/schedule";
+import { FULL_DAY, overlaps, validateInterval } from "@/modules/gyms/domain/utils/schedule";
 import { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
 import type { IReservationRepository } from "@/modules/reservations/domain/repositories/IReservationRepository";
 import { validateBooking } from "@/modules/reservations/domain/utils/booking";
@@ -18,13 +18,14 @@ interface IDependencies {
 interface IRequest {
   kind: ReservationKind;
   data: IReservationRequestDto;
+  isAdmin: boolean;
   excludeId?: string;
 }
 
 export class PrepareReservationService {
   constructor(private readonly deps: IDependencies) {}
 
-  async execute({ kind, data, excludeId }: IRequest, manager: EntityManager): Promise<IReservationIntervalDto> {
+  async execute({ kind, data, isAdmin, excludeId }: IRequest, manager: EntityManager): Promise<IReservationIntervalDto> {
     const { reservationRepository, findGymById, findOperatingWindows } = this.deps;
     const { gym } = await findGymById.execute({ id: data.gymId, forUpdate: true }, manager);
     const starts = parseTime(data.start);
@@ -33,7 +34,10 @@ export class PrepareReservationService {
     );
 
     if (kind === ReservationKind.BOOKING) {
-      const windows = await findOperatingWindows.execute({ gymId: gym.id, date: data.date }, manager);
+      if (data.outsideHours && !isAdmin) {
+        throw new AppError("Somente a administração pode reservar fora do horário de funcionamento.", 403);
+      }
+      const windows = data.outsideHours ? FULL_DAY : await findOperatingWindows.execute({ gymId: gym.id, date: data.date }, manager);
       const { ends, startsAt, endsAt } = validateBooking(
         { date: data.date, starts, duration: data.duration! },
         gym,

@@ -20,6 +20,7 @@ export class ReservationViewModel {
       status: completed ? ReservationStatus.COMPLETED : reservation.status,
       title: reservation.title,
       notes: reservation.notes,
+      outsideHours: reservation.outsideHours,
     };
   }
 

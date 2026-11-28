@@ -3,6 +3,8 @@ import { weekday } from "@/shared/utils/time";
 
 export type Window = { opens: number; closes: number };
 
+export const FULL_DAY: Window[] = [{ opens: 0, closes: 1440 }];
+
 type WeeklyWindow = Window & { weekday: number };
 type ExceptionWindow = { closed: boolean; opens: number | null; closes: number | null };
 
