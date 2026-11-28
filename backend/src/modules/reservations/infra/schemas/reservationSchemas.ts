@@ -25,6 +25,8 @@ export const listarReservasQuerySchema = z.object({
   mine: z.enum(["true", "false"]).default("false").transform((value) => value === "true"),
 });
 
+export const semanaQuerySchema = z.object({ gymId: z.uuid(), start: date });
+
 export const disponibilidadeQuerySchema = z.object({
   gymId: z.uuid(),
   date,

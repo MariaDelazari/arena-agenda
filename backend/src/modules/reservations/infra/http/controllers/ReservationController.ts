@@ -9,6 +9,7 @@ import {
   makeFindReservationByIdService,
   makeFindReservationHistoryService,
   makeFindReservationsService,
+  makeFindWeekScheduleService,
   makeUpdateReservationService,
 } from "@/modules/reservations/infra/factories/makeReservationServices";
 import {
@@ -16,6 +17,7 @@ import {
   disponibilidadeQuerySchema,
   listarReservasQuerySchema,
   reservaBodySchema,
+  semanaQuerySchema,
 } from "@/modules/reservations/infra/schemas/reservationSchemas";
 import { ReservationViewModel } from "../viewModels/ReservationViewModel";
 
@@ -69,6 +71,11 @@ export class ReservationController {
     const { id } = idParamsSchema.parse(request.params);
     const { events } = await makeFindReservationHistoryService().execute({ user: request.user, id, kind: kindOf(response) });
     return response.json(ReservationViewModel.toHTTPHistory(events));
+  }
+
+  async week(request: Request, response: Response): Promise<Response> {
+    const { gymId, start } = semanaQuerySchema.parse(request.query);
+    return response.json(await makeFindWeekScheduleService().execute({ userId: request.user.id, gymId, start }));
   }
 
   async availability(request: Request, response: Response): Promise<Response> {

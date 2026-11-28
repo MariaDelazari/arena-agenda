@@ -13,7 +13,10 @@ function reservationRoutes(kind: ReservationKind) {
     next();
   });
   if (kind === ReservationKind.BLOCK) routes.use(ensureAdmin);
-  else routes.get("/availability", reservationController.availability);
+  else {
+    routes.get("/availability", reservationController.availability);
+    routes.get("/week", reservationController.week);
+  }
 
   routes.get("/", reservationController.findAll);
   routes.post("/", reservationController.create);

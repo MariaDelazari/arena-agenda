@@ -10,6 +10,7 @@ export interface IReservationRepository {
   findAll(filter: IFilterReservationsDto): Promise<IPaginatedResult<Reservation>>;
   findUpcomingBookings(limit: number): Promise<Reservation[]>;
   findById(id: string, manager?: EntityManager): Promise<Reservation | null>;
+  findConfirmedByGymBetween(gymId: string, from: string, to: string): Promise<Reservation[]>;
   findConfirmedByGymAndDate(gymId: string, date: string, manager?: EntityManager): Promise<Reservation[]>;
   findFutureBookingsByGym(gymId: string, manager: EntityManager): Promise<Reservation[]>;
   existsByGym(gymId: string): Promise<boolean>;

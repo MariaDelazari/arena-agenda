@@ -1,4 +1,4 @@
-import { type EntityManager, type FindOptionsWhere, ILike, LessThanOrEqual, MoreThan, type Repository } from "typeorm";
+import { Between, type EntityManager, type FindOptionsWhere, ILike, LessThanOrEqual, MoreThan, type Repository } from "typeorm";
 import type { IPaginatedResult } from "@/shared/dto/IPaginationDto";
 import { postgresConnection } from "@/shared/infra/database/connection";
 import type { IFilterReservationsDto } from "@/modules/reservations/application/dto/IFilterReservationsDto";
@@ -61,6 +61,10 @@ export class TypeOrmReservationRepository implements IReservationRepository {
 
   findById(id: string, manager?: EntityManager): Promise<Reservation | null> {
     return this.getRepository(manager).findOne({ where: { id }, relations: { gym: true, user: true } });
+  }
+
+  findConfirmedByGymBetween(gymId: string, from: string, to: string): Promise<Reservation[]> {
+    return this.getRepository().find({ where: { gymId, date: Between(from, to), status: confirmed }, order: { starts: "ASC" } });
   }
 
   findConfirmedByGymAndDate(gymId: string, date: string, manager?: EntityManager): Promise<Reservation[]> {

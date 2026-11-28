@@ -5,6 +5,7 @@ import { CreateReservationService } from "@/modules/reservations/application/ser
 import { FindAvailabilityService } from "@/modules/reservations/application/services/FindAvailabilityService";
 import { FindReservationByIdService } from "@/modules/reservations/application/services/FindReservationByIdService";
 import { FindReservationHistoryService } from "@/modules/reservations/application/services/FindReservationHistoryService";
+import { FindWeekScheduleService } from "@/modules/reservations/application/services/FindWeekScheduleService";
 import { FindReservationsService } from "@/modules/reservations/application/services/FindReservationsService";
 import { PrepareReservationService } from "@/modules/reservations/application/services/PrepareReservationService";
 import { UpdateReservationService } from "@/modules/reservations/application/services/UpdateReservationService";
@@ -60,5 +61,13 @@ export function makeFindAvailabilityService() {
     findGymById: makeFindGymByIdService(),
     findOperatingWindows: makeFindOperatingWindowsService(),
     findReservationById: makeFindReservationByIdService(),
+  });
+}
+
+export function makeFindWeekScheduleService() {
+  return new FindWeekScheduleService({
+    reservationRepository: makeReservationRepository(),
+    findGymById: makeFindGymByIdService(),
+    findOperatingWindows: makeFindOperatingWindowsService(),
   });
 }
