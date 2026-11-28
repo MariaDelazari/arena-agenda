@@ -1,11 +1,18 @@
 import { useForm } from "react-hook-form";
 import { Link } from "react-router-dom";
+import { LogIn, Mail } from "lucide-react";
 import { PrimaryButton } from "../../components/buttons";
 import { AuthLayout } from "../../components/AuthLayout";
-import { TextInput } from "../../components/inputs";
+import { PasswordInput, TextInput } from "../../components/inputs";
 import { useAuth } from "../../contexts/AuthProvider";
 import { useAppMessage } from "../../contexts/MessageProvider";
 import { getApiErrorMessage } from "../../utils/apiError";
+
+function greeting() {
+  const hour = new Date().getHours();
+  if (hour < 12) return "Bom dia";
+  return hour < 18 ? "Boa tarde" : "Boa noite";
+}
 
 interface LoginFormValues {
   email: string;
@@ -28,7 +35,9 @@ export function Login() {
 
   return (
     <AuthLayout
-      title="Entrar"
+      eyebrow={greeting()}
+      title="Bem-vindo de volta"
+      subtitle="Entre com seu email e senha para acessar suas reservas."
       footer={
         <>
           Ainda não tem conta?{" "}
@@ -43,17 +52,20 @@ export function Login() {
           label="Email"
           type="email"
           autoComplete="email"
+          placeholder="seu@email.com"
+          icon={Mail}
           error={errors.email?.message}
           {...register("email", { required: "Informe seu email." })}
         />
-        <TextInput
+        <PasswordInput
           label="Senha"
-          type="password"
           autoComplete="current-password"
+          placeholder="Sua senha"
           error={errors.password?.message}
           {...register("password", { required: "Informe sua senha." })}
         />
         <PrimaryButton type="submit" full disabled={isSubmitting}>
+          <LogIn className="size-4" />
           {isSubmitting ? "Entrando…" : "Entrar"}
         </PrimaryButton>
       </form>

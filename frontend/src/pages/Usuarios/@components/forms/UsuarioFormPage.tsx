@@ -1,7 +1,7 @@
 import type { UseFormReturn } from "react-hook-form";
 import { PrimaryButton, SecondaryButton } from "../../../../components/buttons";
 import { FormActions } from "../../../../components/FormActions";
-import { CheckboxInput, SelectInput, TextInput } from "../../../../components/inputs";
+import { CheckboxInput, PasswordInput, SelectInput, TextInput } from "../../../../components/inputs";
 import { Loading } from "../../../../components/Loading";
 import { PageHeader } from "../../../../components/PageHeader";
 import { Panel, PanelBody } from "../../../../components/Panel";
@@ -59,9 +59,8 @@ export function UsuarioFormPage({ title, subtitle, form, editing = false, loadin
                 />
               </div>
               {!editing && (
-                <TextInput
+                <PasswordInput
                   label="Senha inicial"
-                  type="password"
                   autoComplete="new-password"
                   error={errors.password?.message}
                   help={PASSWORD_HINT}

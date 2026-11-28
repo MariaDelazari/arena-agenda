@@ -1,8 +1,9 @@
 import { useForm } from "react-hook-form";
 import { Link } from "react-router-dom";
+import { Mail, User, UserPlus } from "lucide-react";
 import { PrimaryButton } from "../../components/buttons";
 import { AuthLayout } from "../../components/AuthLayout";
-import { TextInput } from "../../components/inputs";
+import { PasswordInput, TextInput } from "../../components/inputs";
 import { useAuth } from "../../contexts/AuthProvider";
 import { useAppMessage } from "../../contexts/MessageProvider";
 import { getApiErrorMessage } from "../../utils/apiError";
@@ -30,7 +31,9 @@ export function Cadastro() {
 
   return (
     <AuthLayout
+      eyebrow="Novo por aqui?"
       title="Criar conta"
+      subtitle="Cadastre-se para reservar horários nos ginásios."
       footer={
         <>
           Já tem conta?{" "}
@@ -44,6 +47,8 @@ export function Cadastro() {
         <TextInput
           label="Nome"
           autoComplete="name"
+          placeholder="Seu nome completo"
+          icon={User}
           error={errors.name?.message}
           {...register("name", {
             required: "Informe seu nome.",
@@ -55,18 +60,20 @@ export function Cadastro() {
           label="Email"
           type="email"
           autoComplete="email"
+          placeholder="seu@email.com"
+          icon={Mail}
           error={errors.email?.message}
           {...register("email", { required: "Informe seu email." })}
         />
-        <TextInput
+        <PasswordInput
           label="Senha"
-          type="password"
           autoComplete="new-password"
           error={errors.password?.message}
           help={PASSWORD_HINT}
           {...register("password", { validate: passwordRules })}
         />
         <PrimaryButton type="submit" full disabled={isSubmitting}>
+          <UserPlus className="size-4" />
           {isSubmitting ? "Criando…" : "Criar conta"}
         </PrimaryButton>
       </form>

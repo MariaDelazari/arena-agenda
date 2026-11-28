@@ -1,5 +1,5 @@
 import { PrimaryButton, SecondaryButton } from "../../components/buttons";
-import { TextInput } from "../../components/inputs";
+import { PasswordInput, TextInput } from "../../components/inputs";
 import { PageHeader } from "../../components/PageHeader";
 import { Panel, PanelBody, PanelHeading } from "../../components/Panel";
 import { PASSWORD_HINT, passwordRules } from "../../utils/password";
@@ -36,16 +36,14 @@ export function Perfil() {
           <PanelHeading title="Alterar senha" />
           <form onSubmit={onSubmitSenha} noValidate>
             <PanelBody>
-              <TextInput
+              <PasswordInput
                 label="Senha atual"
-                type="password"
                 autoComplete="current-password"
                 error={senhaErrors.currentPassword?.message}
                 {...senhaForm.register("currentPassword", { required: "Informe a senha atual." })}
               />
-              <TextInput
+              <PasswordInput
                 label="Nova senha"
-                type="password"
                 autoComplete="new-password"
                 error={senhaErrors.password?.message}
                 help={`${PASSWORD_HINT} Após a alteração, todas as sessões serão encerradas.`}
