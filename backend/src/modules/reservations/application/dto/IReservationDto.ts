@@ -11,6 +11,13 @@ export interface IReservationRequestDto {
   outsideHours?: boolean;
 }
 
+export interface IDaySummaryDto {
+  date: string;
+  bookings: number;
+  blocks: number;
+  bookedMinutes: number;
+}
+
 export type IReservationIntervalDto = Pick<Reservation, "starts" | "ends" | "startsAt" | "endsAt">;
 
 export type ICreateReservationDto = Pick<Reservation, "gymId" | "userId" | "kind" | "date" | "title" | "notes" | "outsideHours"> &

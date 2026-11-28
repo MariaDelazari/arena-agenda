@@ -1,8 +1,8 @@
 import type { FindGymByIdService } from "@/modules/gyms/application/services/FindGymByIdService";
 import type { FindOperatingWindowsService } from "@/modules/gyms/application/services/FindOperatingWindowsService";
 import type { Window } from "@/modules/gyms/domain/utils/schedule";
-import { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
 import type { IReservationRepository } from "@/modules/reservations/domain/repositories/IReservationRepository";
+import { type OccupiedSlot, toOccupiedSlot } from "@/modules/reservations/domain/utils/occupied";
 import { addDays } from "@/shared/utils/time";
 
 interface IDependencies {
@@ -20,7 +20,7 @@ interface IRequest {
 interface IDaySchedule {
   date: string;
   hours: Window[];
-  occupied: { starts: number; ends: number; kind: ReservationKind; mine: boolean; title: string | null }[];
+  occupied: OccupiedSlot[];
 }
 
 export class FindWeekScheduleService {
@@ -39,10 +39,7 @@ export class FindWeekScheduleService {
       hours: windowsOn(date),
       occupied: reservations
         .filter((reservation) => reservation.date === date)
-        .map(({ starts, ends, kind, title, userId: owner }) => {
-          const mine = owner === userId;
-          return { starts, ends, kind, mine, title: mine || kind === ReservationKind.BLOCK ? title : null };
-        }),
+        .map((reservation) => toOccupiedSlot(reservation, userId)),
     }));
 
     return { days };

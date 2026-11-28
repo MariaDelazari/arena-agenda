@@ -16,6 +16,8 @@ function reservationRoutes(kind: ReservationKind) {
   else {
     routes.get("/availability", reservationController.availability);
     routes.get("/week", reservationController.week);
+    routes.get("/day", reservationController.day);
+    routes.get("/calendar", reservationController.calendar);
   }
 
   routes.get("/", reservationController.findAll);

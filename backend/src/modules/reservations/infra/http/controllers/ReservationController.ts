@@ -6,6 +6,8 @@ import {
   makeCancelReservationService,
   makeCreateReservationService,
   makeFindAvailabilityService,
+  makeFindCalendarService,
+  makeFindDayScheduleService,
   makeFindReservationByIdService,
   makeFindReservationHistoryService,
   makeFindReservationsService,
@@ -14,6 +16,8 @@ import {
 } from "@/modules/reservations/infra/factories/makeReservationServices";
 import {
   bloqueioBodySchema,
+  calendarioQuerySchema,
+  diaQuerySchema,
   disponibilidadeQuerySchema,
   listarReservasQuerySchema,
   reservaBodySchema,
@@ -77,6 +81,16 @@ export class ReservationController {
   async week(request: Request, response: Response): Promise<Response> {
     const { gymId, start } = semanaQuerySchema.parse(request.query);
     return response.json(await makeFindWeekScheduleService().execute({ userId: request.user.id, gymId, start }));
+  }
+
+  async day(request: Request, response: Response): Promise<Response> {
+    const { date } = diaQuerySchema.parse(request.query);
+    return response.json(await makeFindDayScheduleService().execute({ userId: request.user.id, date }));
+  }
+
+  async calendar(request: Request, response: Response): Promise<Response> {
+    const query = calendarioQuerySchema.parse(request.query);
+    return response.json(await makeFindCalendarService().execute(query));
   }
 
   async availability(request: Request, response: Response): Promise<Response> {

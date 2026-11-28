@@ -2,7 +2,7 @@ import { Between, type EntityManager, type FindOptionsWhere, ILike, LessThanOrEq
 import type { IPaginatedResult } from "@/shared/dto/IPaginationDto";
 import { postgresConnection } from "@/shared/infra/database/connection";
 import type { IFilterReservationsDto } from "@/modules/reservations/application/dto/IFilterReservationsDto";
-import type { ICreateReservationDto } from "@/modules/reservations/application/dto/IReservationDto";
+import type { ICreateReservationDto, IDaySummaryDto } from "@/modules/reservations/application/dto/IReservationDto";
 import { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
 import { ReservationStatus } from "@/modules/reservations/domain/enums/ReservationStatus";
 import type { IReservationRepository } from "@/modules/reservations/domain/repositories/IReservationRepository";
@@ -56,6 +56,25 @@ export class TypeOrmReservationRepository implements IReservationRepository {
 
   findConfirmedByGymBetween(gymId: string, from: string, to: string): Promise<Reservation[]> {
     return this.getRepository().find({ where: { gymId, date: Between(from, to), status: confirmed }, order: { starts: "ASC" } });
+  }
+
+  findConfirmedByDate(date: string): Promise<Reservation[]> {
+    return this.getRepository().find({ where: { date, status: confirmed }, order: { starts: "ASC" } });
+  }
+
+  summarizeByDate(from: string, to: string, gymId?: string): Promise<IDaySummaryDto[]> {
+    const query = this.getRepository()
+      .createQueryBuilder("r")
+      .select("to_char(r.date, 'YYYY-MM-DD')", "date")
+      .addSelect("count(*) FILTER (WHERE r.kind = :booking)::int", "bookings")
+      .addSelect("count(*) FILTER (WHERE r.kind = :block)::int", "blocks")
+      .addSelect("coalesce(sum(r.ends - r.starts) FILTER (WHERE r.kind = :booking), 0)::int", "bookedMinutes")
+      .where("r.status = :status AND r.date BETWEEN :from AND :to", { status: confirmed, from, to })
+      .setParameters({ booking: ReservationKind.BOOKING, block: ReservationKind.BLOCK })
+      .groupBy("r.date")
+      .orderBy("r.date");
+    if (gymId) query.andWhere("r.gym_id = :gymId", { gymId });
+    return query.getRawMany();
   }
 
   findConfirmedByGymAndDate(gymId: string, date: string, manager?: EntityManager): Promise<Reservation[]> {

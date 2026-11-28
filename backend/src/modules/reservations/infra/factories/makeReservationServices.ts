@@ -1,12 +1,14 @@
 import { makeAuditEventRepository } from "@/modules/audit/infra/factories/makeAuditEventRepository";
-import { makeFindGymByIdService, makeFindOperatingWindowsService } from "@/modules/gyms/infra/factories/makeGymServices";
+import { makeFindGymByIdService, makeFindGymsService, makeFindOperatingWindowsService } from "@/modules/gyms/infra/factories/makeGymServices";
 import { CancelReservationService } from "@/modules/reservations/application/services/CancelReservationService";
 import { CreateReservationService } from "@/modules/reservations/application/services/CreateReservationService";
 import { FindAvailabilityService } from "@/modules/reservations/application/services/FindAvailabilityService";
+import { FindCalendarService } from "@/modules/reservations/application/services/FindCalendarService";
+import { FindDayScheduleService } from "@/modules/reservations/application/services/FindDayScheduleService";
 import { FindReservationByIdService } from "@/modules/reservations/application/services/FindReservationByIdService";
 import { FindReservationHistoryService } from "@/modules/reservations/application/services/FindReservationHistoryService";
-import { FindWeekScheduleService } from "@/modules/reservations/application/services/FindWeekScheduleService";
 import { FindReservationsService } from "@/modules/reservations/application/services/FindReservationsService";
+import { FindWeekScheduleService } from "@/modules/reservations/application/services/FindWeekScheduleService";
 import { PrepareReservationService } from "@/modules/reservations/application/services/PrepareReservationService";
 import { UpdateReservationService } from "@/modules/reservations/application/services/UpdateReservationService";
 import { makeOccupiedSlotRepository, makeReservationRepository } from "./makeReservationRepository";
@@ -70,4 +72,16 @@ export function makeFindWeekScheduleService() {
     findGymById: makeFindGymByIdService(),
     findOperatingWindows: makeFindOperatingWindowsService(),
   });
+}
+
+export function makeFindDayScheduleService() {
+  return new FindDayScheduleService({
+    reservationRepository: makeReservationRepository(),
+    findGyms: makeFindGymsService(),
+    findOperatingWindows: makeFindOperatingWindowsService(),
+  });
+}
+
+export function makeFindCalendarService() {
+  return new FindCalendarService(makeReservationRepository());
 }
