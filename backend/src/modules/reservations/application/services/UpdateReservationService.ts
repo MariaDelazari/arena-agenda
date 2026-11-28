@@ -24,7 +24,6 @@ interface IRequest {
   data: IReservationRequestDto;
 }
 
-/** Remarca uma reserva futura. Se a validação falhar, a original é mantida. */
 export class UpdateReservationService {
   constructor(private readonly deps: IDependencies) {}
 

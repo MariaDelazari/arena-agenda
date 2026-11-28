@@ -11,7 +11,6 @@ interface IRequest {
   kind: ReservationKind;
 }
 
-/** Carrega a reserva verificando o tipo e se o usuário pode acessá-la. */
 export class FindReservationByIdService {
   constructor(private readonly reservationRepository: IReservationRepository) {}
 

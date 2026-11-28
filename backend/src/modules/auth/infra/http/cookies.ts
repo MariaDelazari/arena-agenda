@@ -6,11 +6,9 @@ import type { ITokens } from "../../domain/utils/tokens";
 export const ACCESS_COOKIE = "access_token";
 export const REFRESH_COOKIE = "refresh_token";
 
-/** HttpOnly: inacessível a scripts. Secure: só em HTTPS (ou localhost). SameSite: não vai em requisições de outros sites. */
 const options = (path: string): CookieOptions => ({ httpOnly: true, secure: env.COOKIE_SECURE, sameSite: "strict", path });
 
 const accessOptions = options("/api");
-// O refresh token só é enviado às rotas de autenticação.
 const refreshOptions = options("/api/auth");
 
 export function setAuthCookies(response: Response, { accessToken, refreshToken }: ITokens) {

@@ -5,6 +5,5 @@ export interface ICreateAuditEventDto {
   entityType: AuditEntityType;
   entityId: string;
   action: string;
-  /** Somente dados de negócio; nunca senhas ou tokens. */
   details?: Record<string, unknown>;
 }

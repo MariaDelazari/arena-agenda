@@ -4,10 +4,6 @@ import type { IReservationRepository } from "../../../reservations/domain/reposi
 import type { Gym } from "../../domain/models/Gym";
 import type { FindOperatingWindowsService } from "./FindOperatingWindowsService";
 
-/**
- * Impede alterações no ginásio que invalidariam reservas futuras confirmadas.
- * Roda dentro da transação da alteração: se falhar, nada é gravado.
- */
 export class EnsureFutureBookingsFitService {
   constructor(
     private readonly reservationRepository: IReservationRepository,

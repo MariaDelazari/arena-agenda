@@ -20,7 +20,6 @@ interface IDependencies {
   auditEventRepository: IAuditEventRepository;
 }
 
-/** Administrador altera papel e situação de uma conta; as sessões dela são encerradas. */
 export class UpdateUserAccessService {
   constructor(private readonly deps: IDependencies) {}
 

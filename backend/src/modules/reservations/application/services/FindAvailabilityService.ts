@@ -21,7 +21,6 @@ interface IRequest {
   gymId: string;
   date: string;
   duration: number;
-  /** Na remarcação, a própria reserva aparece como livre. */
   excludeId?: string;
 }
 
@@ -32,7 +31,6 @@ interface IResponse {
   slots: { minute: number; state: SlotState; reason: string }[];
 }
 
-/** Situação de cada início possível (grade de 30 minutos), aplicando as mesmas regras da reserva. */
 export class FindAvailabilityService {
   constructor(private readonly deps: IDependencies) {}
 

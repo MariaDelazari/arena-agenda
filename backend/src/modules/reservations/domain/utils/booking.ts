@@ -7,10 +7,6 @@ import { ReservationKind } from "../enums/ReservationKind";
 export type OccupiedInterval = { id: string; starts: number; ends: number; kind: ReservationKind };
 export type BookingPolicy = Pick<Gym, "active" | "durations" | "minLeadMinutes" | "maxLeadDays">;
 
-/**
- * Regras de uma reserva: grade de 30 minutos, duração permitida, dentro de um período
- * de funcionamento, antecedência mínima e máxima e sem conflito com reservas ou bloqueios.
- */
 export function validateBooking(
   input: { date: string; starts: number; duration: number },
   policy: BookingPolicy,

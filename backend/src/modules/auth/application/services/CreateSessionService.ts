@@ -2,7 +2,6 @@ import { jwtConfig } from "../../../../config/jwtConfig";
 import type { ISessionRepository } from "../../domain/repositories/ISessionRepository";
 import { createTokens, hashToken, type ITokens } from "../../domain/utils/tokens";
 
-/** Emite o par de tokens e registra o refresh token. */
 export class CreateSessionService {
   constructor(private readonly sessionRepository: ISessionRepository) {}
 

@@ -12,7 +12,6 @@ export class FindGymsService {
   constructor(private readonly gymRepository: IGymRepository) {}
 
   async execute({ role, search, active }: IRequest): Promise<{ gyms: Gym[] }> {
-    // Usuários comuns veem somente ginásios ativos.
     const gyms = await this.gymRepository.findAll({ search, active: role === Role.ADMIN ? active : true });
     return { gyms };
   }

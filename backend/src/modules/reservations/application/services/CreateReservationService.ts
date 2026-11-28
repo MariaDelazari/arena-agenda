@@ -19,10 +19,6 @@ interface IRequest {
   data: IReservationRequestDto;
 }
 
-/**
- * Valida e grava a reserva e seus blocos de 30 minutos na mesma transação.
- * Se outra requisição ocupar o horário ao mesmo tempo, a chave dos blocos falha e nada é gravado.
- */
 export class CreateReservationService {
   constructor(private readonly deps: IDependencies) {}
 

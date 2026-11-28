@@ -11,7 +11,6 @@ interface IDependencies {
   findGymById: FindGymByIdService;
 }
 
-/** Só exclui ginásios sem nenhuma reserva ou bloqueio; os demais devem ser inativados. */
 export class DeleteGymService {
   constructor(private readonly deps: IDependencies) {}
 

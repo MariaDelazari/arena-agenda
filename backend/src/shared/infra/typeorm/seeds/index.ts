@@ -2,7 +2,6 @@ import { postgresConnection } from "../../database/connection";
 import { adminSeeder } from "./admin.seeder";
 import { demoSeeder } from "./demo.seeder";
 
-/** npm run seed — idempotente: pode ser executado a cada inicialização. */
 async function seed() {
   await postgresConnection.initialize();
 

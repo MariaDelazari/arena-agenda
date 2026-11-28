@@ -21,7 +21,6 @@ interface IRequest {
   kind: ReservationKind;
 }
 
-/** Cancela e libera o horário. O registro e o histórico são preservados. */
 export class CancelReservationService {
   constructor(private readonly deps: IDependencies) {}
 
@@ -37,7 +36,6 @@ export class CancelReservationService {
       if (reservation.startsAt.getTime() <= now) {
         throw new AppError("Agendamentos iniciados não podem ser cancelados.", 409);
       }
-      // Administradores podem cancelar sem respeitar a antecedência de cancelamento.
       if (user.role !== Role.ADMIN && reservation.startsAt.getTime() < now + reservation.gym!.cancelLeadMinutes * 60_000) {
         throw new AppError("A antecedência mínima de cancelamento foi ultrapassada.", 409);
       }

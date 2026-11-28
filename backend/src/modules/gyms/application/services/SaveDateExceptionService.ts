@@ -14,7 +14,6 @@ interface IDependencies {
   ensureFutureBookingsFit: EnsureFutureBookingsFitService;
 }
 
-/** Cria ou substitui a exceção de funcionamento de uma data (feriado, evento, horário especial). */
 export class SaveDateExceptionService {
   constructor(private readonly deps: IDependencies) {}
 

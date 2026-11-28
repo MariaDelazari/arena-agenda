@@ -25,7 +25,6 @@ function makeEnsureFutureBookingsFitService() {
   return new EnsureFutureBookingsFitService(makeReservationRepository(), makeFindOperatingWindowsService());
 }
 
-/** Dependências comuns às alterações de funcionamento. */
 function scheduleDependencies() {
   return {
     gymRepository: makeGymRepository(),

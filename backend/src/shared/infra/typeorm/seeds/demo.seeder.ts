@@ -59,10 +59,6 @@ const DEMO_GYMS = [
   },
 ];
 
-/**
- * Ginásios, funcionamento, um feriado, um bloqueio e reservas de exemplo.
- * Roda uma única vez: a existência dos usuários de exemplo indica que já foi aplicado.
- */
 export async function demoSeeder(dataSource: DataSource, admin: User): Promise<void> {
   const users = dataSource.getRepository(User);
   if (await users.existsBy({ email: DEMO_USERS[0].email })) return;
@@ -78,7 +74,6 @@ export async function demoSeeder(dataSource: DataSource, admin: User): Promise<v
     gyms.push({ id: created.id, openDays: hours.map((hour) => hour.weekday) });
   }
 
-  /** Primeiro dia de funcionamento do ginásio a partir de hoje + offset. */
   const openDay = (gymIndex: number, offset: number) => {
     let date = addDays(today(), offset);
     while (!gyms[gymIndex].openDays.includes(weekday(date))) date = addDays(date, 1);
@@ -90,7 +85,6 @@ export async function demoSeeder(dataSource: DataSource, admin: User): Promise<v
     data: { gymId: gyms[1].id, date: addDays(today(), 14), closed: true, opens: null, closes: null, reason: "Feriado municipal (exemplo)" },
   });
 
-  // A antecedência mínima é de um dia; por isso as reservas começam em dois dias.
   const bookings: [User, number, number, string, number, string][] = [
     [joao, 0, 2, "09:00", 90, "Treino de basquete"],
     [maria, 0, 3, "10:00", 60, "Aula de vôlei"],

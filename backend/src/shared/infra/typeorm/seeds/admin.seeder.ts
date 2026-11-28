@@ -9,7 +9,6 @@ export const SEED_ADMIN = {
   password: "Admin@123",
 } as const;
 
-/** Garante o administrador inicial. */
 export async function adminSeeder(dataSource: DataSource): Promise<User> {
   const users = dataSource.getRepository(User);
   const existing = await users.findOneBy({ email: SEED_ADMIN.email });

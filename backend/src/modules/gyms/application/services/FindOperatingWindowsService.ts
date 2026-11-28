@@ -4,7 +4,6 @@ import type { IDateExceptionRepository } from "../../domain/repositories/IDateEx
 import type { IWeeklyHourRepository } from "../../domain/repositories/IWeeklyHourRepository";
 import type { Window } from "../../domain/utils/schedule";
 
-/** Períodos de funcionamento de uma data: a exceção, se houver, substitui a semana padrão. */
 export class FindOperatingWindowsService {
   constructor(
     private readonly weeklyHourRepository: IWeeklyHourRepository,

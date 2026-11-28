@@ -6,7 +6,6 @@ import { env } from "./config/envConfig";
 import { errorHandler } from "./shared/infra/http/middleware/errorHandler";
 import { routes } from "./shared/infra/http/routes/routes";
 
-// Mensagens de validação do Zod em português.
 z.config(z.locales.ptBR());
 
 const app = express();

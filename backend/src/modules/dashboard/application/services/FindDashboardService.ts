@@ -17,7 +17,6 @@ interface IResponse {
   recent: AuditEvent[];
 }
 
-/** Indicadores do painel administrativo (Visão geral). */
 export class FindDashboardService {
   constructor(private readonly deps: IDependencies) {}
 

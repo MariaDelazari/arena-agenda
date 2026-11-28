@@ -12,7 +12,6 @@ interface IDependencies {
   ensureFutureBookingsFit: EnsureFutureBookingsFitService;
 }
 
-/** Atualização parcial: somente os campos enviados são alterados. */
 export class UpdateGymService {
   constructor(private readonly deps: IDependencies) {}
 

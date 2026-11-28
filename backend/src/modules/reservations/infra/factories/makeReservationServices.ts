@@ -22,7 +22,6 @@ function makePrepareReservationService() {
   });
 }
 
-/** Dependências comuns às operações que alteram reservas. */
 function writeDependencies() {
   return {
     reservationRepository: makeReservationRepository(),

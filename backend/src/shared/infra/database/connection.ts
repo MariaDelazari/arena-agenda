@@ -11,7 +11,6 @@ import { OccupiedSlot } from "../../../modules/reservations/infra/typeorm/entiti
 import { Reservation } from "../../../modules/reservations/infra/typeorm/entities/Reservation";
 import { User } from "../../../modules/users/infra/typeorm/entities/User";
 
-// Colunas "date" chegam como "YYYY-MM-DD", sem conversão de fuso.
 types.setTypeParser(types.builtins.DATE, (value: string) => value);
 
 export const postgresConnection = new DataSource({
@@ -29,7 +28,6 @@ export const postgresConnection = new DataSource({
 
 const RETRY_INTERVAL = 5000;
 
-/** Conecta ao PostgreSQL (aplicando as migrações pendentes), tentando de novo se ele ainda não estiver pronto. */
 export async function initializePostgres(): Promise<void> {
   while (!postgresConnection.isInitialized) {
     try {

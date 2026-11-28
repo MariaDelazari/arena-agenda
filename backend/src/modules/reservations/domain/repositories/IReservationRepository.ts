@@ -7,9 +7,7 @@ import type { Reservation } from "../models/Reservation";
 export interface IReservationRepository {
   create(data: ICreateReservationDto, manager: EntityManager): Promise<Reservation>;
   findAll(filter: IFilterReservationsDto): Promise<Reservation[]>;
-  /** Carrega também o ginásio e o usuário. */
   findById(id: string, manager?: EntityManager): Promise<Reservation | null>;
-  /** Reservas e bloqueios confirmados de um ginásio em uma data. */
   findConfirmedByGymAndDate(gymId: string, date: string, manager?: EntityManager): Promise<Reservation[]>;
   findFutureBookingsByGym(gymId: string, manager: EntityManager): Promise<Reservation[]>;
   existsByGym(gymId: string): Promise<boolean>;

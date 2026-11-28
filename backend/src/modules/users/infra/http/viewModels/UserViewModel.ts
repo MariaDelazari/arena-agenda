@@ -1,6 +1,5 @@
 import type { User } from "../../../domain/models/User";
 
-/** Resposta pública do usuário: nunca inclui o hash da senha. */
 export class UserViewModel {
   static toHTTP(user: User) {
     return {

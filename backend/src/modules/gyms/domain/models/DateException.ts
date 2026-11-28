@@ -1,4 +1,3 @@
-/** Substitui o funcionamento semanal em uma data: fechado ou com um período especial. */
 export class DateException {
   id: string;
   gymId: string;

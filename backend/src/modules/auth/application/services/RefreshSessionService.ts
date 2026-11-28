@@ -11,7 +11,6 @@ interface IDependencies {
   createSessionService: CreateSessionService;
 }
 
-/** Troca um refresh token válido por um novo par (rotação): o token usado deixa de valer. */
 export class RefreshSessionService {
   constructor(private readonly deps: IDependencies) {}
 

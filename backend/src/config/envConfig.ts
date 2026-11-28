@@ -29,5 +29,4 @@ if (!_env.success) {
 
 export const env = _env.data;
 
-// Datas e horários dos ginásios são locais deste fuso (o artigo trata de um único município).
 process.env.TZ = env.TZ;

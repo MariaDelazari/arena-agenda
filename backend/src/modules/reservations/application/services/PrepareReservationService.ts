@@ -18,11 +18,9 @@ interface IDependencies {
 interface IRequest {
   kind: ReservationKind;
   data: IReservationRequestDto;
-  /** Na remarcação, a própria reserva não conta como conflito. */
   excludeId?: string;
 }
 
-/** Valida uma reserva ou bloqueio e calcula o intervalo a gravar. */
 export class PrepareReservationService {
   constructor(private readonly deps: IDependencies) {}
 
@@ -46,7 +44,6 @@ export class PrepareReservationService {
       return { starts, ends, startsAt, endsAt };
     }
 
-    // Bloqueio: qualquer intervalo futuro da grade, sem sobrepor reservas ou outros bloqueios.
     if (!gym.active) throw new AppError("O ginásio está inativo.", 409);
     const ends = parseTime(data.end!, true);
     validateInterval(starts, ends);

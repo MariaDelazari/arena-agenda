@@ -12,7 +12,6 @@ interface IRequest {
   password: string;
 }
 
-/** Cadastro público: toda conta nova é de usuário comum. */
 export class CreateUserService {
   constructor(
     private readonly userRepository: IUserRepository,

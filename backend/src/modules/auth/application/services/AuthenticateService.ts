@@ -19,7 +19,6 @@ export class AuthenticateService {
   async execute({ email, password }: IRequest): Promise<{ user: User; tokens: ITokens }> {
     const user = await this.userRepository.findByEmail(email.toLowerCase());
 
-    // Mesma mensagem para email inexistente, senha errada ou conta inativa.
     if (!user || !(await bcrypt.compare(password, user.passwordHash)) || !user.active) {
       throw new AppError("Email ou senha inválidos, ou conta inativa.", 401);
     }

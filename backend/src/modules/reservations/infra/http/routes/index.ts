@@ -25,9 +25,7 @@ function reservationRoutes(kind: ReservationKind) {
   return routes;
 }
 
-/** Reservas dos usuários. */
 const bookingRoutes = reservationRoutes(ReservationKind.BOOKING);
-/** Bloqueios administrativos de horários. */
 const blockRoutes = reservationRoutes(ReservationKind.BLOCK);
 
 export { blockRoutes, bookingRoutes };

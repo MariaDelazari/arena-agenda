@@ -1,7 +1,6 @@
 import { AppError } from "../../../../shared/errors/AppError";
 
 export const SENHA_TAMANHO_MINIMO = 8;
-/** O bcrypt considera somente os primeiros 72 bytes da senha. */
 export const SENHA_BYTES_MAXIMO = 72;
 
 const REGRAS_SENHA: { teste: RegExp; mensagem: string }[] = [

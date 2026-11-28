@@ -8,7 +8,6 @@ const MENSAGENS_CORPO_INVALIDO: Record<string, string> = {
   "entity.too.large": "O corpo da requisição excede o tamanho permitido.",
 };
 
-/** Restrições do PostgreSQL que podem falhar em operações simultâneas. */
 const MENSAGENS_RESTRICAO: Record<string, string> = {
   PK_occupied_slots: "O horário acabou de ser ocupado. Atualize a disponibilidade.",
   UQ_users_email: "Este email já está cadastrado.",

@@ -14,7 +14,6 @@ export function hashToken(token: string): string {
 }
 
 function sign(userId: string, typ: TokenType, expiresIn: number): string {
-  // jwtid torna cada token único, mesmo se emitido no mesmo segundo.
   return jwt.sign({ typ }, jwtConfig.secret, { subject: userId, expiresIn, jwtid: randomUUID() });
 }
 
@@ -25,7 +24,6 @@ export function createTokens(userId: string): ITokens {
   };
 }
 
-/** Retorna o id do usuário, ou null se o token for inválido, expirado ou de outro tipo. */
 export function verifyToken(token: string | undefined, typ: TokenType): string | null {
   if (!token) return null;
   try {

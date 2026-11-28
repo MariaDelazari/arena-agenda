@@ -19,7 +19,6 @@ import {
 } from "../../schemas/reservationSchemas";
 import { ReservationViewModel } from "../viewModels/ReservationViewModel";
 
-/** O tipo (reserva ou bloqueio) vem da rota: /bookings ou /blocks. */
 function kindOf(response: Response): ReservationKind {
   return response.locals.kind;
 }

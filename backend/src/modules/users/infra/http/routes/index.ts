@@ -10,6 +10,7 @@ const userController = new UserController();
 userRoutes.patch("/me", profileController.update);
 userRoutes.patch("/me/password", profileController.changePassword);
 userRoutes.get("/", ensureAdmin, userController.findAll);
+userRoutes.get("/:id", ensureAdmin, userController.findById);
 userRoutes.patch("/:id/access", ensureAdmin, userController.updateAccess);
 
 export { userRoutes };

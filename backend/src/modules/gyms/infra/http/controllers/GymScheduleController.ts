@@ -9,7 +9,6 @@ import {
 import { excecaoBodySchema, excecaoParamsSchema, horariosBodySchema } from "../../schemas/gymSchemas";
 import { GymViewModel } from "../viewModels/GymViewModel";
 
-/** Funcionamento semanal e exceções de datas. As escritas devolvem o funcionamento atualizado. */
 export class GymScheduleController {
   async findByGym(request: Request, response: Response): Promise<Response> {
     const { id } = idParamsSchema.parse(request.params);

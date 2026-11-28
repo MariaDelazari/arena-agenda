@@ -1,9 +1,7 @@
 import { AppError } from "../../../../shared/errors/AppError";
 
-/** Período de funcionamento em minutos desde 00:00 (fechamento até 1440 = 24:00). */
 export type Window = { opens: number; closes: number };
 
-/** Intervalos são [início, término): 18:00–19:00 não conflita com 19:00–20:00. */
 export function overlaps(a: { starts: number; ends: number }, b: { starts: number; ends: number }): boolean {
   return a.starts < b.ends && b.starts < a.ends;
 }

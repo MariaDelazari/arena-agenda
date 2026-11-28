@@ -3,10 +3,6 @@ import { Gym } from "../../../../gyms/infra/typeorm/entities/Gym";
 import type { OccupiedSlot as OccupiedSlotModel } from "../../../domain/models/OccupiedSlot";
 import { Reservation } from "./Reservation";
 
-/**
- * A chave primária (ginásio, data, minuto) impede que dois registros ocupem
- * o mesmo bloco de 30 minutos, mesmo com requisições simultâneas.
- */
 @Entity("occupied_slots")
 @Check("CK_occupied_slots_grid", `"minute" >= 0 AND "minute" < 1440 AND "minute" % 30 = 0`)
 export class OccupiedSlot implements OccupiedSlotModel {

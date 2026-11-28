@@ -11,7 +11,6 @@ interface IRequest {
   newPassword: string;
 }
 
-/** Altera a senha e encerra todas as sessões do usuário. */
 export class ChangePasswordService {
   constructor(
     private readonly userRepository: IUserRepository,
