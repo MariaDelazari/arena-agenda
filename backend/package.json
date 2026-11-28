@@ -33,6 +33,7 @@
     "dev": "tsx watch src/server.ts",
     "start": "tsx src/server.ts",
     "typecheck": "tsc --noEmit",
+    "test": "tsx --test \"src/**/*.test.ts\"",
     "seed": "tsx src/shared/infra/typeorm/seeds/index.ts",
     "typeorm": "tsx ./node_modules/typeorm/cli.js -d src/shared/infra/database/connection.ts",
     "migration:generate": "npm run typeorm -- migration:generate",

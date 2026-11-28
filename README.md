@@ -71,6 +71,7 @@ npm run dev       # http://localhost:5173 (encaminha /api para a porta 3333)
 | ---------- | ------------------------------ | ----------------------------------------------- |
 | `backend`  | `npm run dev` / `npm start`    | API com recarga automática / execução           |
 | `backend`  | `npm run typecheck`            | Verificação de tipos                            |
+| `backend`  | `npm test`                     | Testes das regras de agendamento (node:test)    |
 | `backend`  | `npm run seed`                 | Migrações e seeds                               |
 | `backend`  | `npm run migration:generate -- src/shared/infra/typeorm/migrations/Nome` | Gera migração a partir das entidades |
 | `backend`  | `npm run migration:run` / `migration:revert` | Aplica / desfaz migrações          |
@@ -136,12 +137,14 @@ Tabelas: `users`, `sessions`, `gyms`, `weekly_hours`, `date_exceptions`, `reserv
 
 ## Segurança
 
-- Senhas com hash bcrypt e regras de senha forte (mínimo de 8 caracteres, maiúscula, minúscula e caractere especial).
+- Senhas com hash bcrypt e regras de senha forte para novas senhas (mínimo de 8 caracteres, maiúscula, minúscula e caractere especial). A senha inicial do administrador (`123456`) não segue essa regra e deve ser trocada.
 - Após 20 senhas incorretas para o mesmo email, o login fica bloqueado por 5 minutos.
 - Token de acesso JWT (15 minutos) e refresh token JWT (7 dias), em cookies `HttpOnly`, `Secure` e `SameSite=Strict`. O refresh token é rotacionado a cada uso e armazenado no banco somente como hash; logout e troca de senha encerram as sessões.
 - Autorização verificada no servidor: rotas autenticadas, rotas de administrador e acesso às próprias reservas.
 - Validação das requisições com Zod; consultas pelo TypeORM, sem SQL concatenado.
 - Respostas da API com `Cache-Control: no-store`, para que dados pessoais não fiquem no cache do navegador.
+- O nginx envia Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy e Permissions-Policy.
+- No Docker, o banco e a API ficam acessíveis apenas na própria máquina; o acesso externo é feito pelo frontend.
 - Registro das operações em `audit_events`, sem senhas ou tokens.
 
 ## API
