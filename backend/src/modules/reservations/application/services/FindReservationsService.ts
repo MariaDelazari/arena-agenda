@@ -1,5 +1,6 @@
 import { Role } from "@/modules/users/domain/enums/Role";
 import type { Reservation } from "@/modules/reservations/domain/models/Reservation";
+import type { IPaginatedResult } from "@/shared/dto/IPaginationDto";
 import type { IReservationRepository } from "@/modules/reservations/domain/repositories/IReservationRepository";
 import type { IFilterReservationsDto } from "../dto/IFilterReservationsDto";
 
@@ -12,8 +13,8 @@ interface IRequest {
 export class FindReservationsService {
   constructor(private readonly reservationRepository: IReservationRepository) {}
 
-  async execute({ user, onlyMine, filter }: IRequest): Promise<{ reservations: Reservation[] }> {
+  async execute({ user, onlyMine, filter }: IRequest): Promise<IPaginatedResult<Reservation>> {
     const userId = user.role !== Role.ADMIN || onlyMine ? user.id : undefined;
-    return { reservations: await this.reservationRepository.findAll({ ...filter, userId }) };
+    return this.reservationRepository.findAll({ ...filter, userId });
   }
 }

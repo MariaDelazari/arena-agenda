@@ -1,5 +1,6 @@
 import z from "zod";
 import { Role } from "@/modules/users/domain/enums/Role";
+import { paginationQuerySchema } from "@/shared/infra/http/schemas/paginationQuerySchema";
 import { senhaForteSchema } from "./passwordSchema";
 
 export const atualizarPerfilBodySchema = z
@@ -21,4 +22,4 @@ export const criarUsuarioBodySchema = z
 
 export const alterarAcessoBodySchema = z.object({ role: z.enum(Role), active: z.boolean() }).strict();
 
-export const listarUsuariosQuerySchema = z.object({ search: z.string().max(120).default("") });
+export const listarUsuariosQuerySchema = z.object({ ...paginationQuerySchema, search: z.string().max(120).default("") });

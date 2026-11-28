@@ -23,6 +23,10 @@ export class ReservationViewModel {
     };
   }
 
+  static toHTTPList(reservations: Reservation[], meta: { page: number; limit: number; total: number }) {
+    return { data: reservations.map(ReservationViewModel.toHTTP), meta };
+  }
+
   static toHTTPHistory(events: AuditEvent[]) {
     return events.map(({ action, actor, createdAt }) => ({ action, actorName: actor?.name ?? "", createdAt }));
   }

@@ -1,4 +1,5 @@
 import { type EntityManager, type FindOptionsWhere, ILike, LessThanOrEqual, MoreThan, type Repository } from "typeorm";
+import type { IPaginatedResult } from "@/shared/dto/IPaginationDto";
 import { postgresConnection } from "@/shared/infra/database/connection";
 import type { IFilterReservationsDto } from "@/modules/reservations/application/dto/IFilterReservationsDto";
 import type { ICreateReservationDto } from "@/modules/reservations/application/dto/IReservationDto";
@@ -19,7 +20,7 @@ export class TypeOrmReservationRepository implements IReservationRepository {
     return repository.save(repository.create(data));
   }
 
-  findAll({ kind, userId, gymId, date, status, search }: IFilterReservationsDto): Promise<Reservation[]> {
+  async findAll({ kind, userId, gymId, date, status, search, page, limit }: IFilterReservationsDto): Promise<IPaginatedResult<Reservation>> {
     const now = new Date();
     const statusFilter: FindOptionsWhere<Reservation> =
       status === ReservationStatus.CANCELLED
@@ -39,11 +40,22 @@ export class TypeOrmReservationRepository implements IReservationRepository {
     const term = search ? ILike(`%${search}%`) : undefined;
     const where = term ? [{ ...base, title: term }, { ...base, gym: { name: term } }, { ...base, user: { name: term } }] : base;
 
-    return this.getRepository().find({
+    const [data, total] = await this.getRepository().findAndCount({
       where,
       relations: { gym: true, user: true },
       order: { date: "DESC", starts: "DESC" },
-      take: 500,
+      skip: (page - 1) * limit,
+      take: limit,
+    });
+    return { data, total };
+  }
+
+  findUpcomingBookings(limit: number): Promise<Reservation[]> {
+    return this.getRepository().find({
+      where: { kind: ReservationKind.BOOKING, status: confirmed, endsAt: MoreThan(new Date()) },
+      relations: { gym: true, user: true },
+      order: { startsAt: "ASC" },
+      take: limit,
     });
   }
 

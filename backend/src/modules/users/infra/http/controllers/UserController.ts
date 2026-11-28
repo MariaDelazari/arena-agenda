@@ -12,9 +12,9 @@ export class UserController {
   }
 
   async findAll(request: Request, response: Response): Promise<Response> {
-    const { search } = listarUsuariosQuerySchema.parse(request.query);
-    const { users } = await makeFindUsersService().execute({ search });
-    return response.json(users.map(UserViewModel.toHTTP));
+    const { search, page, limit } = listarUsuariosQuerySchema.parse(request.query);
+    const { data, total } = await makeFindUsersService().execute({ search, page, limit });
+    return response.json(UserViewModel.toHTTPList(data, { page, limit, total }));
   }
 
   async findById(request: Request, response: Response): Promise<Response> {

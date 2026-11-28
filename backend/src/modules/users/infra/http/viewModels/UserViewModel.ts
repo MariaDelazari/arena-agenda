@@ -11,4 +11,8 @@ export class UserViewModel {
       active: user.active,
     };
   }
+
+  static toHTTPList(users: User[], meta: { page: number; limit: number; total: number }) {
+    return { data: users.map(UserViewModel.toHTTP), meta };
+  }
 }

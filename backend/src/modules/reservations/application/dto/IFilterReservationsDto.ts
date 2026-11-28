@@ -1,7 +1,8 @@
 import type { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
 import type { ReservationStatus } from "@/modules/reservations/domain/enums/ReservationStatus";
+import type { IPaginationDto } from "@/shared/dto/IPaginationDto";
 
-export interface IFilterReservationsDto {
+export interface IFilterReservationsDto extends IPaginationDto {
   kind: ReservationKind;
   userId?: string;
   gymId?: string;

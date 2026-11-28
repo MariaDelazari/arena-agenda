@@ -1,4 +1,5 @@
 import type { EntityManager } from "typeorm";
+import type { IPaginatedResult } from "@/shared/dto/IPaginationDto";
 import type { IFilterReservationsDto } from "@/modules/reservations/application/dto/IFilterReservationsDto";
 import type { ICreateReservationDto } from "@/modules/reservations/application/dto/IReservationDto";
 import type { ReservationKind } from "../enums/ReservationKind";
@@ -6,7 +7,8 @@ import type { Reservation } from "../models/Reservation";
 
 export interface IReservationRepository {
   create(data: ICreateReservationDto, manager: EntityManager): Promise<Reservation>;
-  findAll(filter: IFilterReservationsDto): Promise<Reservation[]>;
+  findAll(filter: IFilterReservationsDto): Promise<IPaginatedResult<Reservation>>;
+  findUpcomingBookings(limit: number): Promise<Reservation[]>;
   findById(id: string, manager?: EntityManager): Promise<Reservation | null>;
   findConfirmedByGymAndDate(gymId: string, date: string, manager?: EntityManager): Promise<Reservation[]>;
   findFutureBookingsByGym(gymId: string, manager: EntityManager): Promise<Reservation[]>;

@@ -1,4 +1,5 @@
 import { type EntityManager, ILike, type Repository } from "typeorm";
+import type { IPaginatedResult, IPaginationDto } from "@/shared/dto/IPaginationDto";
 import { postgresConnection } from "@/shared/infra/database/connection";
 import type { ICreateUserDto } from "@/modules/users/application/dto/ICreateUserDto";
 import { Role } from "@/modules/users/domain/enums/Role";
@@ -15,9 +16,15 @@ export class TypeOrmUserRepository implements IUserRepository {
     return repository.save(repository.create(data));
   }
 
-  findAll(search: string): Promise<User[]> {
+  async findAll({ search, page, limit }: IPaginationDto & { search: string }): Promise<IPaginatedResult<User>> {
     const term = ILike(`%${search}%`);
-    return this.getRepository().find({ where: [{ name: term }, { email: term }], order: { name: "ASC" }, take: 500 });
+    const [data, total] = await this.getRepository().findAndCount({
+      where: [{ name: term }, { email: term }],
+      order: { name: "ASC" },
+      skip: (page - 1) * limit,
+      take: limit,
+    });
+    return { data, total };
   }
 
   findById(id: string, manager?: EntityManager): Promise<User | null> {

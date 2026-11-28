@@ -30,12 +30,12 @@ function parseBody(kind: ReservationKind, body: unknown) {
 export class ReservationController {
   async findAll(request: Request, response: Response): Promise<Response> {
     const { mine, ...filter } = listarReservasQuerySchema.parse(request.query);
-    const { reservations } = await makeFindReservationsService().execute({
+    const { data, total } = await makeFindReservationsService().execute({
       user: request.user,
       onlyMine: mine,
       filter: { ...filter, kind: kindOf(response) },
     });
-    return response.json(reservations.map(ReservationViewModel.toHTTP));
+    return response.json(ReservationViewModel.toHTTPList(data, { page: filter.page, limit: filter.limit, total }));
   }
 
   async findById(request: Request, response: Response): Promise<Response> {

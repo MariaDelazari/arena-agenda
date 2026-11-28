@@ -1,4 +1,5 @@
 import z from "zod";
+import { paginationQuerySchema } from "@/shared/infra/http/schemas/paginationQuerySchema";
 import { isValidDate } from "@/shared/utils/time";
 import { ReservationStatus } from "@/modules/reservations/domain/enums/ReservationStatus";
 
@@ -16,6 +17,7 @@ export const reservaBodySchema = z.object({ ...base, duration: z.number().int().
 export const bloqueioBodySchema = z.object({ ...base, end: time }).strict();
 
 export const listarReservasQuerySchema = z.object({
+  ...paginationQuerySchema,
   search: z.string().max(120).optional(),
   date: date.optional(),
   gymId: z.uuid().optional(),

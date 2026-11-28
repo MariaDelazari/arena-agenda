@@ -2,6 +2,7 @@ import type { AuditEvent } from "@/modules/audit/domain/models/AuditEvent";
 import type { IAuditEventRepository } from "@/modules/audit/domain/repositories/IAuditEventRepository";
 import type { IGymRepository } from "@/modules/gyms/domain/repositories/IGymRepository";
 import { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
+import type { Reservation } from "@/modules/reservations/domain/models/Reservation";
 import type { IReservationRepository } from "@/modules/reservations/domain/repositories/IReservationRepository";
 import type { IUserRepository } from "@/modules/users/domain/repositories/IUserRepository";
 
@@ -14,6 +15,7 @@ interface IDependencies {
 
 interface IResponse {
   counts: { gyms: number; users: number; bookings: number; blocks: number };
+  upcoming: Reservation[];
   recent: AuditEvent[];
 }
 
@@ -22,13 +24,14 @@ export class FindDashboardService {
 
   async execute(): Promise<IResponse> {
     const { gymRepository, userRepository, reservationRepository, auditEventRepository } = this.deps;
-    const [gyms, users, bookings, blocks, recent] = await Promise.all([
+    const [gyms, users, bookings, blocks, upcoming, recent] = await Promise.all([
       gymRepository.countActive(),
       userRepository.countActive(),
       reservationRepository.countFuture(ReservationKind.BOOKING),
       reservationRepository.countFuture(ReservationKind.BLOCK),
+      reservationRepository.findUpcomingBookings(5),
       auditEventRepository.findRecent(8),
     ]);
-    return { counts: { gyms, users, bookings, blocks }, recent };
+    return { counts: { gyms, users, bookings, blocks }, upcoming, recent };
   }
 }
