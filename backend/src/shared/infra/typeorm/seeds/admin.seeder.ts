@@ -1,7 +1,7 @@
 import bcrypt from "bcrypt";
 import type { DataSource } from "typeorm";
-import { Role } from "../../../../modules/users/domain/enums/Role";
-import { User } from "../../../../modules/users/infra/typeorm/entities/User";
+import { Role } from "@/modules/users/domain/enums/Role";
+import { User } from "@/modules/users/infra/typeorm/entities/User";
 
 export const SEED_ADMIN = {
   name: "Administrador",

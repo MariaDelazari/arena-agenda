@@ -1,10 +1,10 @@
 import bcrypt from "bcrypt";
-import { AppError } from "../../../../shared/errors/AppError";
-import type { IAuditEventRepository } from "../../../audit/domain/repositories/IAuditEventRepository";
-import { Role } from "../../domain/enums/Role";
-import type { User } from "../../domain/models/User";
-import type { IUserRepository } from "../../domain/repositories/IUserRepository";
-import { assertSenhaForte } from "../../domain/utils/password";
+import { AppError } from "@/shared/errors/AppError";
+import type { IAuditEventRepository } from "@/modules/audit/domain/repositories/IAuditEventRepository";
+import { Role } from "@/modules/users/domain/enums/Role";
+import type { User } from "@/modules/users/domain/models/User";
+import type { IUserRepository } from "@/modules/users/domain/repositories/IUserRepository";
+import { assertSenhaForte } from "@/modules/users/domain/utils/password";
 
 interface IRequest {
   name: string;

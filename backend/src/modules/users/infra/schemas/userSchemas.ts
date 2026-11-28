@@ -1,5 +1,5 @@
 import z from "zod";
-import { Role } from "../../domain/enums/Role";
+import { Role } from "@/modules/users/domain/enums/Role";
 import { senhaForteSchema } from "./passwordSchema";
 
 export const atualizarPerfilBodySchema = z

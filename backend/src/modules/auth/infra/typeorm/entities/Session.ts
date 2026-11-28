@@ -1,6 +1,6 @@
 import { Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from "typeorm";
-import { User } from "../../../../users/infra/typeorm/entities/User";
-import type { Session as SessionModel } from "../../../domain/models/Session";
+import { User } from "@/modules/users/infra/typeorm/entities/User";
+import type { Session as SessionModel } from "@/modules/auth/domain/models/Session";
 
 @Entity("sessions")
 export class Session implements SessionModel {

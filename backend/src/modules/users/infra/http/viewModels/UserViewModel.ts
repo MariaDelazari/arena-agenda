@@ -1,4 +1,4 @@
-import type { User } from "../../../domain/models/User";
+import type { User } from "@/modules/users/domain/models/User";
 
 export class UserViewModel {
   static toHTTP(user: User) {

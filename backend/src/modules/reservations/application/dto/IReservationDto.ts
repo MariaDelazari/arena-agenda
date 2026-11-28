@@ -1,4 +1,4 @@
-import type { Reservation } from "../../domain/models/Reservation";
+import type { Reservation } from "@/modules/reservations/domain/models/Reservation";
 
 export interface IReservationRequestDto {
   gymId: string;

@@ -1,11 +1,11 @@
 import bcrypt from "bcrypt";
 import type { DataSource } from "typeorm";
-import { makeCreateGymService, makeSaveDateExceptionService, makeUpdateWeeklyHoursService } from "../../../../modules/gyms/infra/factories/makeGymServices";
-import { ReservationKind } from "../../../../modules/reservations/domain/enums/ReservationKind";
-import { makeCreateReservationService } from "../../../../modules/reservations/infra/factories/makeReservationServices";
-import { Role } from "../../../../modules/users/domain/enums/Role";
-import { User } from "../../../../modules/users/infra/typeorm/entities/User";
-import { addDays, today, weekday } from "../../../utils/time";
+import { makeCreateGymService, makeSaveDateExceptionService, makeUpdateWeeklyHoursService } from "@/modules/gyms/infra/factories/makeGymServices";
+import { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
+import { makeCreateReservationService } from "@/modules/reservations/infra/factories/makeReservationServices";
+import { Role } from "@/modules/users/domain/enums/Role";
+import { User } from "@/modules/users/infra/typeorm/entities/User";
+import { addDays, today, weekday } from "@/shared/utils/time";
 
 export const DEMO_PASSWORD = "Arena@123";
 

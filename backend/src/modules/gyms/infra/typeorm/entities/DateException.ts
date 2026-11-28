@@ -1,5 +1,5 @@
 import { Check, Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, Unique } from "typeorm";
-import type { DateException as DateExceptionModel } from "../../../domain/models/DateException";
+import type { DateException as DateExceptionModel } from "@/modules/gyms/domain/models/DateException";
 import { Gym } from "./Gym";
 
 @Entity("date_exceptions")

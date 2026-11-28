@@ -1,7 +1,7 @@
 import type { EntityManager } from "typeorm";
-import { postgresConnection } from "../../../../../shared/infra/database/connection";
-import type { IDateExceptionDto } from "../../../application/dto/IDateExceptionDto";
-import type { IDateExceptionRepository } from "../../../domain/repositories/IDateExceptionRepository";
+import { postgresConnection } from "@/shared/infra/database/connection";
+import type { IDateExceptionDto } from "@/modules/gyms/application/dto/IDateExceptionDto";
+import type { IDateExceptionRepository } from "@/modules/gyms/domain/repositories/IDateExceptionRepository";
 import { DateException } from "../entities/DateException";
 
 export class TypeOrmDateExceptionRepository implements IDateExceptionRepository {

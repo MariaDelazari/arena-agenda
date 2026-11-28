@@ -1,10 +1,10 @@
 import { Check, Column, Entity, Index, JoinColumn, ManyToOne } from "typeorm";
-import { EntityDefault } from "../../../../../shared/infra/typeorm/entities/EntityDefault";
-import { Gym } from "../../../../gyms/infra/typeorm/entities/Gym";
-import { User } from "../../../../users/infra/typeorm/entities/User";
-import { ReservationKind } from "../../../domain/enums/ReservationKind";
-import { ReservationStatus } from "../../../domain/enums/ReservationStatus";
-import type { Reservation as ReservationModel } from "../../../domain/models/Reservation";
+import { EntityDefault } from "@/shared/infra/typeorm/entities/EntityDefault";
+import { Gym } from "@/modules/gyms/infra/typeorm/entities/Gym";
+import { User } from "@/modules/users/infra/typeorm/entities/User";
+import { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
+import { ReservationStatus } from "@/modules/reservations/domain/enums/ReservationStatus";
+import type { Reservation as ReservationModel } from "@/modules/reservations/domain/models/Reservation";
 
 @Entity("reservations")
 @Index("IDX_reservations_gym_date", ["gymId", "date", "status"])

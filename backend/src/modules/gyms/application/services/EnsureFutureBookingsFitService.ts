@@ -1,7 +1,7 @@
 import type { EntityManager } from "typeorm";
-import { AppError } from "../../../../shared/errors/AppError";
-import type { IReservationRepository } from "../../../reservations/domain/repositories/IReservationRepository";
-import type { Gym } from "../../domain/models/Gym";
+import { AppError } from "@/shared/errors/AppError";
+import type { IReservationRepository } from "@/modules/reservations/domain/repositories/IReservationRepository";
+import type { Gym } from "@/modules/gyms/domain/models/Gym";
 import type { FindOperatingWindowsService } from "./FindOperatingWindowsService";
 
 export class EnsureFutureBookingsFitService {

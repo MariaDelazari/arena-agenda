@@ -1,6 +1,6 @@
 import z from "zod";
-import { isValidDate } from "../../../../shared/utils/time";
-import { ReservationStatus } from "../../domain/enums/ReservationStatus";
+import { isValidDate } from "@/shared/utils/time";
+import { ReservationStatus } from "@/modules/reservations/domain/enums/ReservationStatus";
 
 const date = z.string().refine(isValidDate, "Data inválida.");
 const time = z.string().regex(/^\d{2}:\d{2}$/, "Use o formato HH:MM.");

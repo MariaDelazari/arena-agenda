@@ -1,6 +1,6 @@
 import { type EntityManager, LessThanOrEqual } from "typeorm";
-import { postgresConnection } from "../../../../../shared/infra/database/connection";
-import type { ISessionRepository } from "../../../domain/repositories/ISessionRepository";
+import { postgresConnection } from "@/shared/infra/database/connection";
+import type { ISessionRepository } from "@/modules/auth/domain/repositories/ISessionRepository";
 import { Session } from "../entities/Session";
 
 export class TypeOrmSessionRepository implements ISessionRepository {

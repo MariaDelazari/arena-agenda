@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import jwt from "jsonwebtoken";
-import { jwtConfig } from "../../../../config/jwtConfig";
+import { jwtConfig } from "@/config/jwtConfig";
 
 export type TokenType = "access" | "refresh";
 

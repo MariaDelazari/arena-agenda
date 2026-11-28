@@ -1,9 +1,9 @@
 import type { EntityManager } from "typeorm";
-import { AppError } from "../../../../shared/errors/AppError";
-import { Role } from "../../../users/domain/enums/Role";
-import type { ReservationKind } from "../../domain/enums/ReservationKind";
-import type { Reservation } from "../../domain/models/Reservation";
-import type { IReservationRepository } from "../../domain/repositories/IReservationRepository";
+import { AppError } from "@/shared/errors/AppError";
+import { Role } from "@/modules/users/domain/enums/Role";
+import type { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
+import type { Reservation } from "@/modules/reservations/domain/models/Reservation";
+import type { IReservationRepository } from "@/modules/reservations/domain/repositories/IReservationRepository";
 
 interface IRequest {
   user: Express.Request["user"];

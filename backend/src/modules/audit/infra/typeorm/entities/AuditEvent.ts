@@ -1,6 +1,6 @@
 import { Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
-import { User } from "../../../../users/infra/typeorm/entities/User";
-import type { AuditEntityType, AuditEvent as AuditEventModel } from "../../../domain/models/AuditEvent";
+import { User } from "@/modules/users/infra/typeorm/entities/User";
+import type { AuditEntityType, AuditEvent as AuditEventModel } from "@/modules/audit/domain/models/AuditEvent";
 
 @Entity("audit_events")
 @Index("IDX_audit_events_entity", ["entityType", "entityId", "createdAt"])

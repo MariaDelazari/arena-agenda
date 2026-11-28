@@ -1,8 +1,8 @@
 import type { EntityManager } from "typeorm";
-import { postgresConnection } from "../../../../../shared/infra/database/connection";
-import type { ICreateAuditEventDto } from "../../../application/dto/ICreateAuditEventDto";
-import type { AuditEntityType } from "../../../domain/models/AuditEvent";
-import type { IAuditEventRepository } from "../../../domain/repositories/IAuditEventRepository";
+import { postgresConnection } from "@/shared/infra/database/connection";
+import type { ICreateAuditEventDto } from "@/modules/audit/application/dto/ICreateAuditEventDto";
+import type { AuditEntityType } from "@/modules/audit/domain/models/AuditEvent";
+import type { IAuditEventRepository } from "@/modules/audit/domain/repositories/IAuditEventRepository";
 import { AuditEvent } from "../entities/AuditEvent";
 
 export class TypeOrmAuditEventRepository implements IAuditEventRepository {

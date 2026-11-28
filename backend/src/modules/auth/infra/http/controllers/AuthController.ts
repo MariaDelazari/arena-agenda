@@ -1,14 +1,14 @@
 import type { Request, Response } from "express";
-import { makeCreateUserService } from "../../../../users/infra/factories/makeUserServices";
-import { makeUserRepository } from "../../../../users/infra/factories/makeUserRepository";
-import { UserViewModel } from "../../../../users/infra/http/viewModels/UserViewModel";
+import { makeCreateUserService } from "@/modules/users/infra/factories/makeUserServices";
+import { makeUserRepository } from "@/modules/users/infra/factories/makeUserRepository";
+import { UserViewModel } from "@/modules/users/infra/http/viewModels/UserViewModel";
 import {
   makeAuthenticateService,
   makeCreateSessionService,
   makeLogoutService,
   makeRefreshSessionService,
-} from "../../factories/makeAuthServices";
-import { loginBodySchema, registerBodySchema } from "../../schemas/authSchemas";
+} from "@/modules/auth/infra/factories/makeAuthServices";
+import { loginBodySchema, registerBodySchema } from "@/modules/auth/infra/schemas/authSchemas";
 import { clearAuthCookies, REFRESH_COOKIE, setAuthCookies } from "../cookies";
 
 export class AuthController {

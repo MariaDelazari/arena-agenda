@@ -1,8 +1,8 @@
 import { type EntityManager, ILike, type Repository } from "typeorm";
-import { postgresConnection } from "../../../../../shared/infra/database/connection";
-import type { ICreateUserDto } from "../../../application/dto/ICreateUserDto";
-import { Role } from "../../../domain/enums/Role";
-import type { IUserRepository } from "../../../domain/repositories/IUserRepository";
+import { postgresConnection } from "@/shared/infra/database/connection";
+import type { ICreateUserDto } from "@/modules/users/application/dto/ICreateUserDto";
+import { Role } from "@/modules/users/domain/enums/Role";
+import type { IUserRepository } from "@/modules/users/domain/repositories/IUserRepository";
 import { User } from "../entities/User";
 
 export class TypeOrmUserRepository implements IUserRepository {

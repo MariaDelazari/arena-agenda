@@ -1,7 +1,7 @@
 import { Check, Column, Entity, Unique } from "typeorm";
-import { EntityDefault } from "../../../../../shared/infra/typeorm/entities/EntityDefault";
-import { Role } from "../../../domain/enums/Role";
-import type { User as UserModel } from "../../../domain/models/User";
+import { EntityDefault } from "@/shared/infra/typeorm/entities/EntityDefault";
+import { Role } from "@/modules/users/domain/enums/Role";
+import type { User as UserModel } from "@/modules/users/domain/models/User";
 
 @Entity("users")
 @Unique("UQ_users_email", ["email"])

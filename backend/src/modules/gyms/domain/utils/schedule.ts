@@ -1,4 +1,4 @@
-import { AppError } from "../../../../shared/errors/AppError";
+import { AppError } from "@/shared/errors/AppError";
 
 export type Window = { opens: number; closes: number };
 

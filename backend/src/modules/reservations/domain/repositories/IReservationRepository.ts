@@ -1,6 +1,6 @@
 import type { EntityManager } from "typeorm";
-import type { IFilterReservationsDto } from "../../application/dto/IFilterReservationsDto";
-import type { ICreateReservationDto } from "../../application/dto/IReservationDto";
+import type { IFilterReservationsDto } from "@/modules/reservations/application/dto/IFilterReservationsDto";
+import type { ICreateReservationDto } from "@/modules/reservations/application/dto/IReservationDto";
 import type { ReservationKind } from "../enums/ReservationKind";
 import type { Reservation } from "../models/Reservation";
 

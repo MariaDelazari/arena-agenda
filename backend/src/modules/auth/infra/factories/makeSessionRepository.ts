@@ -1,4 +1,4 @@
-import type { ISessionRepository } from "../../domain/repositories/ISessionRepository";
+import type { ISessionRepository } from "@/modules/auth/domain/repositories/ISessionRepository";
 import { TypeOrmSessionRepository } from "../typeorm/repositories/TypeOrmSessionRepository";
 
 export function makeSessionRepository(): ISessionRepository {

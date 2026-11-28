@@ -1,10 +1,10 @@
-import { AppError } from "../../../../shared/errors/AppError";
-import type { FindGymByIdService } from "../../../gyms/application/services/FindGymByIdService";
-import type { FindOperatingWindowsService } from "../../../gyms/application/services/FindOperatingWindowsService";
-import type { Window } from "../../../gyms/domain/utils/schedule";
-import { ReservationKind } from "../../domain/enums/ReservationKind";
-import type { IReservationRepository } from "../../domain/repositories/IReservationRepository";
-import { validateBooking } from "../../domain/utils/booking";
+import { AppError } from "@/shared/errors/AppError";
+import type { FindGymByIdService } from "@/modules/gyms/application/services/FindGymByIdService";
+import type { FindOperatingWindowsService } from "@/modules/gyms/application/services/FindOperatingWindowsService";
+import type { Window } from "@/modules/gyms/domain/utils/schedule";
+import { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
+import type { IReservationRepository } from "@/modules/reservations/domain/repositories/IReservationRepository";
+import { validateBooking } from "@/modules/reservations/domain/utils/booking";
 import type { FindReservationByIdService } from "./FindReservationByIdService";
 
 export type SlotState = "available" | "occupied" | "blocked" | "unavailable";

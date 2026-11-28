@@ -1,4 +1,4 @@
-import type { AuditEntityType } from "../../domain/models/AuditEvent";
+import type { AuditEntityType } from "@/modules/audit/domain/models/AuditEvent";
 
 export interface ICreateAuditEventDto {
   actorId: string;

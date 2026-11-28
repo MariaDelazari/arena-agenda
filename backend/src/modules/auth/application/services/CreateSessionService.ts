@@ -1,6 +1,6 @@
-import { jwtConfig } from "../../../../config/jwtConfig";
-import type { ISessionRepository } from "../../domain/repositories/ISessionRepository";
-import { createTokens, hashToken, type ITokens } from "../../domain/utils/tokens";
+import { jwtConfig } from "@/config/jwtConfig";
+import type { ISessionRepository } from "@/modules/auth/domain/repositories/ISessionRepository";
+import { createTokens, hashToken, type ITokens } from "@/modules/auth/domain/utils/tokens";
 
 export class CreateSessionService {
   constructor(private readonly sessionRepository: ISessionRepository) {}

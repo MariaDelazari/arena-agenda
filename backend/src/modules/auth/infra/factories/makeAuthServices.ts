@@ -1,8 +1,8 @@
-import { makeUserRepository } from "../../../users/infra/factories/makeUserRepository";
-import { AuthenticateService } from "../../application/services/AuthenticateService";
-import { CreateSessionService } from "../../application/services/CreateSessionService";
-import { LogoutService } from "../../application/services/LogoutService";
-import { RefreshSessionService } from "../../application/services/RefreshSessionService";
+import { makeUserRepository } from "@/modules/users/infra/factories/makeUserRepository";
+import { AuthenticateService } from "@/modules/auth/application/services/AuthenticateService";
+import { CreateSessionService } from "@/modules/auth/application/services/CreateSessionService";
+import { LogoutService } from "@/modules/auth/application/services/LogoutService";
+import { RefreshSessionService } from "@/modules/auth/application/services/RefreshSessionService";
 import { makeSessionRepository } from "./makeSessionRepository";
 
 export function makeCreateSessionService() {

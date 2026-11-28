@@ -1,5 +1,5 @@
 import type { EntityManager } from "typeorm";
-import type { IDateExceptionDto } from "../../application/dto/IDateExceptionDto";
+import type { IDateExceptionDto } from "@/modules/gyms/application/dto/IDateExceptionDto";
 import type { DateException } from "../models/DateException";
 
 export interface IDateExceptionRepository {

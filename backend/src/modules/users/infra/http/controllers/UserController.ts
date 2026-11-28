@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
-import { idParamsSchema } from "../../../../../shared/infra/http/schemas/idParamsSchema";
-import { makeFindUserByIdService, makeFindUsersService, makeUpdateUserAccessService } from "../../factories/makeUserServices";
-import { alterarAcessoBodySchema, listarUsuariosQuerySchema } from "../../schemas/userSchemas";
+import { idParamsSchema } from "@/shared/infra/http/schemas/idParamsSchema";
+import { makeFindUserByIdService, makeFindUsersService, makeUpdateUserAccessService } from "@/modules/users/infra/factories/makeUserServices";
+import { alterarAcessoBodySchema, listarUsuariosQuerySchema } from "@/modules/users/infra/schemas/userSchemas";
 import { UserViewModel } from "../viewModels/UserViewModel";
 
 export class UserController {

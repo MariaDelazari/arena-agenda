@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
-import { idParamsSchema } from "../../../../../shared/infra/http/schemas/idParamsSchema";
-import type { ReservationKind } from "../../../domain/enums/ReservationKind";
-import { ReservationKind as Kind } from "../../../domain/enums/ReservationKind";
+import { idParamsSchema } from "@/shared/infra/http/schemas/idParamsSchema";
+import type { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
+import { ReservationKind as Kind } from "@/modules/reservations/domain/enums/ReservationKind";
 import {
   makeCancelReservationService,
   makeCreateReservationService,
@@ -10,13 +10,13 @@ import {
   makeFindReservationHistoryService,
   makeFindReservationsService,
   makeUpdateReservationService,
-} from "../../factories/makeReservationServices";
+} from "@/modules/reservations/infra/factories/makeReservationServices";
 import {
   bloqueioBodySchema,
   disponibilidadeQuerySchema,
   listarReservasQuerySchema,
   reservaBodySchema,
-} from "../../schemas/reservationSchemas";
+} from "@/modules/reservations/infra/schemas/reservationSchemas";
 import { ReservationViewModel } from "../viewModels/ReservationViewModel";
 
 function kindOf(response: Response): ReservationKind {

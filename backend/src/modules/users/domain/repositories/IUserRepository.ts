@@ -1,5 +1,5 @@
 import type { EntityManager } from "typeorm";
-import type { ICreateUserDto } from "../../application/dto/ICreateUserDto";
+import type { ICreateUserDto } from "@/modules/users/application/dto/ICreateUserDto";
 import type { User } from "../models/User";
 
 export interface IUserRepository {

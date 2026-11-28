@@ -1,8 +1,8 @@
 import bcrypt from "bcrypt";
-import { AppError } from "../../../../shared/errors/AppError";
-import type { User } from "../../../users/domain/models/User";
-import type { IUserRepository } from "../../../users/domain/repositories/IUserRepository";
-import type { ITokens } from "../../domain/utils/tokens";
+import { AppError } from "@/shared/errors/AppError";
+import type { User } from "@/modules/users/domain/models/User";
+import type { IUserRepository } from "@/modules/users/domain/repositories/IUserRepository";
+import type { ITokens } from "@/modules/auth/domain/utils/tokens";
 import type { CreateSessionService } from "./CreateSessionService";
 
 interface IRequest {

@@ -1,5 +1,5 @@
 import { Check, Column, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
-import type { WeeklyHour as WeeklyHourModel } from "../../../domain/models/WeeklyHour";
+import type { WeeklyHour as WeeklyHourModel } from "@/modules/gyms/domain/models/WeeklyHour";
 import { Gym } from "./Gym";
 
 @Entity("weekly_hours")

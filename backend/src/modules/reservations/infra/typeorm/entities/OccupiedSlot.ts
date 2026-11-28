@@ -1,6 +1,6 @@
 import { Check, Column, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from "typeorm";
-import { Gym } from "../../../../gyms/infra/typeorm/entities/Gym";
-import type { OccupiedSlot as OccupiedSlotModel } from "../../../domain/models/OccupiedSlot";
+import { Gym } from "@/modules/gyms/infra/typeorm/entities/Gym";
+import type { OccupiedSlot as OccupiedSlotModel } from "@/modules/reservations/domain/models/OccupiedSlot";
 import { Reservation } from "./Reservation";
 
 @Entity("occupied_slots")

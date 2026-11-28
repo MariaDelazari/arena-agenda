@@ -1,7 +1,7 @@
 import type { EntityManager } from "typeorm";
-import { AppError } from "../../../../shared/errors/AppError";
-import type { Gym } from "../../domain/models/Gym";
-import type { IGymRepository } from "../../domain/repositories/IGymRepository";
+import { AppError } from "@/shared/errors/AppError";
+import type { Gym } from "@/modules/gyms/domain/models/Gym";
+import type { IGymRepository } from "@/modules/gyms/domain/repositories/IGymRepository";
 
 export class FindGymByIdService {
   constructor(private readonly gymRepository: IGymRepository) {}

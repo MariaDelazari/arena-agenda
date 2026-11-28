@@ -1,6 +1,6 @@
-import { Role } from "../../../users/domain/enums/Role";
-import type { Reservation } from "../../domain/models/Reservation";
-import type { IReservationRepository } from "../../domain/repositories/IReservationRepository";
+import { Role } from "@/modules/users/domain/enums/Role";
+import type { Reservation } from "@/modules/reservations/domain/models/Reservation";
+import type { IReservationRepository } from "@/modules/reservations/domain/repositories/IReservationRepository";
 import type { IFilterReservationsDto } from "../dto/IFilterReservationsDto";
 
 interface IRequest {

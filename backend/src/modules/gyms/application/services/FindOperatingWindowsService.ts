@@ -1,8 +1,8 @@
 import type { EntityManager } from "typeorm";
-import { weekday } from "../../../../shared/utils/time";
-import type { IDateExceptionRepository } from "../../domain/repositories/IDateExceptionRepository";
-import type { IWeeklyHourRepository } from "../../domain/repositories/IWeeklyHourRepository";
-import type { Window } from "../../domain/utils/schedule";
+import { weekday } from "@/shared/utils/time";
+import type { IDateExceptionRepository } from "@/modules/gyms/domain/repositories/IDateExceptionRepository";
+import type { IWeeklyHourRepository } from "@/modules/gyms/domain/repositories/IWeeklyHourRepository";
+import type { Window } from "@/modules/gyms/domain/utils/schedule";
 
 export class FindOperatingWindowsService {
   constructor(

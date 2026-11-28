@@ -1,5 +1,5 @@
-import type { Gym } from "../../../gyms/domain/models/Gym";
-import type { User } from "../../../users/domain/models/User";
+import type { Gym } from "@/modules/gyms/domain/models/Gym";
+import type { User } from "@/modules/users/domain/models/User";
 import type { ReservationKind } from "../enums/ReservationKind";
 import type { ReservationStatus } from "../enums/ReservationStatus";
 

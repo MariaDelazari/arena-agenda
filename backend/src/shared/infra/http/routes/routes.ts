@@ -1,9 +1,9 @@
 import { Router } from "express";
-import { authRoutes } from "../../../../modules/auth/infra/http/routes";
-import { blockRoutes, bookingRoutes } from "../../../../modules/reservations/infra/http/routes";
-import { dashboardRoutes } from "../../../../modules/dashboard/infra/http/routes";
-import { gymRoutes } from "../../../../modules/gyms/infra/http/routes";
-import { userRoutes } from "../../../../modules/users/infra/http/routes";
+import { authRoutes } from "@/modules/auth/infra/http/routes";
+import { blockRoutes, bookingRoutes } from "@/modules/reservations/infra/http/routes";
+import { dashboardRoutes } from "@/modules/dashboard/infra/http/routes";
+import { gymRoutes } from "@/modules/gyms/infra/http/routes";
+import { userRoutes } from "@/modules/users/infra/http/routes";
 import { ensureAuthenticated } from "../middleware/ensureAuthenticated";
 
 const routes = Router();

@@ -1,7 +1,7 @@
 import type { CookieOptions, Response } from "express";
-import { env } from "../../../../config/envConfig";
-import { jwtConfig } from "../../../../config/jwtConfig";
-import type { ITokens } from "../../domain/utils/tokens";
+import { env } from "@/config/envConfig";
+import { jwtConfig } from "@/config/jwtConfig";
+import type { ITokens } from "@/modules/auth/domain/utils/tokens";
 
 export const ACCESS_COOKIE = "access_token";
 export const REFRESH_COOKIE = "refresh_token";

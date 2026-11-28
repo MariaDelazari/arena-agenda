@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 import { QueryFailedError } from "typeorm";
 import { ZodError } from "zod";
-import { AppError } from "../../../errors/AppError";
+import { AppError } from "@/shared/errors/AppError";
 
 const MENSAGENS_CORPO_INVALIDO: Record<string, string> = {
   "entity.parse.failed": "O corpo da requisição não é um JSON válido.",

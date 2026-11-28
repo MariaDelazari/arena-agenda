@@ -1,5 +1,5 @@
 import z from "zod";
-import { senhaForteSchema } from "../../../users/infra/schemas/passwordSchema";
+import { senhaForteSchema } from "@/modules/users/infra/schemas/passwordSchema";
 
 const email = z.email("Email inválido.").max(254);
 

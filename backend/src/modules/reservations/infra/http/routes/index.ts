@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { ensureAdmin } from "../../../../../shared/infra/http/middleware/ensureAdmin";
-import { ReservationKind } from "../../../domain/enums/ReservationKind";
+import { ensureAdmin } from "@/shared/infra/http/middleware/ensureAdmin";
+import { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
 import { ReservationController } from "../controllers/ReservationController";
 
 const reservationController = new ReservationController();

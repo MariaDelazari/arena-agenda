@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { ensureAuthenticated } from "../../../../../shared/infra/http/middleware/ensureAuthenticated";
+import { ensureAuthenticated } from "@/shared/infra/http/middleware/ensureAuthenticated";
 import { AuthController } from "../controllers/AuthController";
 
 const authRoutes = Router();

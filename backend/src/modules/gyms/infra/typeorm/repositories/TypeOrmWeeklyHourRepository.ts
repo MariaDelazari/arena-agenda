@@ -1,7 +1,7 @@
 import type { EntityManager } from "typeorm";
-import { postgresConnection } from "../../../../../shared/infra/database/connection";
-import type { IWeeklyHourDto } from "../../../application/dto/IWeeklyHourDto";
-import type { IWeeklyHourRepository } from "../../../domain/repositories/IWeeklyHourRepository";
+import { postgresConnection } from "@/shared/infra/database/connection";
+import type { IWeeklyHourDto } from "@/modules/gyms/application/dto/IWeeklyHourDto";
+import type { IWeeklyHourRepository } from "@/modules/gyms/domain/repositories/IWeeklyHourRepository";
 import { WeeklyHour } from "../entities/WeeklyHour";
 
 export class TypeOrmWeeklyHourRepository implements IWeeklyHourRepository {

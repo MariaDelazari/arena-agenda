@@ -1,5 +1,5 @@
 import type { EntityManager } from "typeorm";
-import type { IGymDto } from "../../application/dto/IGymDto";
+import type { IGymDto } from "@/modules/gyms/application/dto/IGymDto";
 import type { Gym } from "../models/Gym";
 
 export interface IGymRepository {

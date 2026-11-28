@@ -1,12 +1,12 @@
 import type { Request, Response } from "express";
-import { idParamsSchema } from "../../../../../shared/infra/http/schemas/idParamsSchema";
+import { idParamsSchema } from "@/shared/infra/http/schemas/idParamsSchema";
 import {
   makeDeleteDateExceptionService,
   makeFindGymScheduleService,
   makeSaveDateExceptionService,
   makeUpdateWeeklyHoursService,
-} from "../../factories/makeGymServices";
-import { excecaoBodySchema, excecaoParamsSchema, horariosBodySchema } from "../../schemas/gymSchemas";
+} from "@/modules/gyms/infra/factories/makeGymServices";
+import { excecaoBodySchema, excecaoParamsSchema, horariosBodySchema } from "@/modules/gyms/infra/schemas/gymSchemas";
 import { GymViewModel } from "../viewModels/GymViewModel";
 
 export class GymScheduleController {

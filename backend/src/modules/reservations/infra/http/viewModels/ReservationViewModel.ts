@@ -1,6 +1,6 @@
-import type { AuditEvent } from "../../../../audit/domain/models/AuditEvent";
-import { ReservationStatus } from "../../../domain/enums/ReservationStatus";
-import type { Reservation } from "../../../domain/models/Reservation";
+import type { AuditEvent } from "@/modules/audit/domain/models/AuditEvent";
+import { ReservationStatus } from "@/modules/reservations/domain/enums/ReservationStatus";
+import type { Reservation } from "@/modules/reservations/domain/models/Reservation";
 
 export class ReservationViewModel {
   static toHTTP(reservation: Reservation) {

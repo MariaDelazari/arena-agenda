@@ -1,7 +1,7 @@
 import { type EntityManager, ILike, type Repository } from "typeorm";
-import { postgresConnection } from "../../../../../shared/infra/database/connection";
-import type { IGymDto } from "../../../application/dto/IGymDto";
-import type { IGymRepository } from "../../../domain/repositories/IGymRepository";
+import { postgresConnection } from "@/shared/infra/database/connection";
+import type { IGymDto } from "@/modules/gyms/application/dto/IGymDto";
+import type { IGymRepository } from "@/modules/gyms/domain/repositories/IGymRepository";
 import { Gym } from "../entities/Gym";
 
 export class TypeOrmGymRepository implements IGymRepository {

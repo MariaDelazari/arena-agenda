@@ -1,9 +1,9 @@
 import bcrypt from "bcrypt";
-import { AppError } from "../../../../shared/errors/AppError";
-import type { IAuditEventRepository } from "../../../audit/domain/repositories/IAuditEventRepository";
-import type { ISessionRepository } from "../../../auth/domain/repositories/ISessionRepository";
-import type { IUserRepository } from "../../domain/repositories/IUserRepository";
-import { assertSenhaForte } from "../../domain/utils/password";
+import { AppError } from "@/shared/errors/AppError";
+import type { IAuditEventRepository } from "@/modules/audit/domain/repositories/IAuditEventRepository";
+import type { ISessionRepository } from "@/modules/auth/domain/repositories/ISessionRepository";
+import type { IUserRepository } from "@/modules/users/domain/repositories/IUserRepository";
+import { assertSenhaForte } from "@/modules/users/domain/utils/password";
 
 interface IRequest {
   userId: string;

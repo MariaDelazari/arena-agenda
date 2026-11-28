@@ -1,8 +1,8 @@
-import type { DateException } from "../../domain/models/DateException";
-import type { Gym } from "../../domain/models/Gym";
-import type { WeeklyHour } from "../../domain/models/WeeklyHour";
-import type { IDateExceptionRepository } from "../../domain/repositories/IDateExceptionRepository";
-import type { IWeeklyHourRepository } from "../../domain/repositories/IWeeklyHourRepository";
+import type { DateException } from "@/modules/gyms/domain/models/DateException";
+import type { Gym } from "@/modules/gyms/domain/models/Gym";
+import type { WeeklyHour } from "@/modules/gyms/domain/models/WeeklyHour";
+import type { IDateExceptionRepository } from "@/modules/gyms/domain/repositories/IDateExceptionRepository";
+import type { IWeeklyHourRepository } from "@/modules/gyms/domain/repositories/IWeeklyHourRepository";
 import type { FindGymByIdService } from "./FindGymByIdService";
 
 interface IResponse {

@@ -1,5 +1,5 @@
 import type { EntityManager } from "typeorm";
-import type { IWeeklyHourDto } from "../../application/dto/IWeeklyHourDto";
+import type { IWeeklyHourDto } from "@/modules/gyms/application/dto/IWeeklyHourDto";
 import type { WeeklyHour } from "../models/WeeklyHour";
 
 export interface IWeeklyHourRepository {

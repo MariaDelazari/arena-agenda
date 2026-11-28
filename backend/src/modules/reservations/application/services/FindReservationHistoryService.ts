@@ -1,6 +1,6 @@
-import type { AuditEvent } from "../../../audit/domain/models/AuditEvent";
-import type { IAuditEventRepository } from "../../../audit/domain/repositories/IAuditEventRepository";
-import type { ReservationKind } from "../../domain/enums/ReservationKind";
+import type { AuditEvent } from "@/modules/audit/domain/models/AuditEvent";
+import type { IAuditEventRepository } from "@/modules/audit/domain/repositories/IAuditEventRepository";
+import type { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
 import type { FindReservationByIdService } from "./FindReservationByIdService";
 
 interface IRequest {

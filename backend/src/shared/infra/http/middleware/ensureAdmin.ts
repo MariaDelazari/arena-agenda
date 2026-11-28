@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
-import { Role } from "../../../../modules/users/domain/enums/Role";
+import { Role } from "@/modules/users/domain/enums/Role";
 
 export function ensureAdmin(request: Request, response: Response, next: NextFunction) {
   if (request.user.role !== Role.ADMIN) {

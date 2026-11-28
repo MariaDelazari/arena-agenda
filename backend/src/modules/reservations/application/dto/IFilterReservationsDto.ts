@@ -1,5 +1,5 @@
-import type { ReservationKind } from "../../domain/enums/ReservationKind";
-import type { ReservationStatus } from "../../domain/enums/ReservationStatus";
+import type { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
+import type { ReservationStatus } from "@/modules/reservations/domain/enums/ReservationStatus";
 
 export interface IFilterReservationsDto {
   kind: ReservationKind;

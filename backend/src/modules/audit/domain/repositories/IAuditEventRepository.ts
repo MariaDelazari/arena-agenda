@@ -1,5 +1,5 @@
 import type { EntityManager } from "typeorm";
-import type { ICreateAuditEventDto } from "../../application/dto/ICreateAuditEventDto";
+import type { ICreateAuditEventDto } from "@/modules/audit/application/dto/ICreateAuditEventDto";
 import type { AuditEntityType, AuditEvent } from "../models/AuditEvent";
 
 export interface IAuditEventRepository {

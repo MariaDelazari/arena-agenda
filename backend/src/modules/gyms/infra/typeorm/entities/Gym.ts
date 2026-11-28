@@ -1,6 +1,6 @@
 import { Check, Column, Entity, OneToMany } from "typeorm";
-import { EntityDefault } from "../../../../../shared/infra/typeorm/entities/EntityDefault";
-import type { Gym as GymModel } from "../../../domain/models/Gym";
+import { EntityDefault } from "@/shared/infra/typeorm/entities/EntityDefault";
+import type { Gym as GymModel } from "@/modules/gyms/domain/models/Gym";
 import { DateException } from "./DateException";
 import { WeeklyHour } from "./WeeklyHour";
 

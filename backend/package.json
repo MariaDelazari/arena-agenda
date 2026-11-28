@@ -27,7 +27,7 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^22.20.7",
     "@types/pg": "^8.23.1",
-    "typescript": "~5.9.3"
+    "typescript": "^7.0.2"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -38,5 +38,6 @@
     "migration:generate": "npm run typeorm -- migration:generate",
     "migration:run": "npm run typeorm -- migration:run",
     "migration:revert": "npm run typeorm -- migration:revert"
-  }
+  },
+  "type": "module"
 }

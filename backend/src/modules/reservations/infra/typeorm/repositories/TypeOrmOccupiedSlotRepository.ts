@@ -1,6 +1,6 @@
 import type { EntityManager } from "typeorm";
-import type { Reservation } from "../../../domain/models/Reservation";
-import type { IOccupiedSlotRepository } from "../../../domain/repositories/IOccupiedSlotRepository";
+import type { Reservation } from "@/modules/reservations/domain/models/Reservation";
+import type { IOccupiedSlotRepository } from "@/modules/reservations/domain/repositories/IOccupiedSlotRepository";
 import { OccupiedSlot } from "../entities/OccupiedSlot";
 
 export class TypeOrmOccupiedSlotRepository implements IOccupiedSlotRepository {

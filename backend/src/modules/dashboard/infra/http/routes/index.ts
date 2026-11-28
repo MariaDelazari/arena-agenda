@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { ensureAdmin } from "../../../../../shared/infra/http/middleware/ensureAdmin";
+import { ensureAdmin } from "@/shared/infra/http/middleware/ensureAdmin";
 import { DashboardController } from "../controllers/DashboardController";
 
 const dashboardRoutes = Router();

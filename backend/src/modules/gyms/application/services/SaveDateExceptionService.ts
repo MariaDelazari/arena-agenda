@@ -1,7 +1,7 @@
-import type { IAuditEventRepository } from "../../../audit/domain/repositories/IAuditEventRepository";
-import type { IDateExceptionRepository } from "../../domain/repositories/IDateExceptionRepository";
-import type { IGymRepository } from "../../domain/repositories/IGymRepository";
-import { validateInterval } from "../../domain/utils/schedule";
+import type { IAuditEventRepository } from "@/modules/audit/domain/repositories/IAuditEventRepository";
+import type { IDateExceptionRepository } from "@/modules/gyms/domain/repositories/IDateExceptionRepository";
+import type { IGymRepository } from "@/modules/gyms/domain/repositories/IGymRepository";
+import { validateInterval } from "@/modules/gyms/domain/utils/schedule";
 import type { IDateExceptionDto } from "../dto/IDateExceptionDto";
 import type { EnsureFutureBookingsFitService } from "./EnsureFutureBookingsFitService";
 import type { FindGymByIdService } from "./FindGymByIdService";

@@ -1,4 +1,4 @@
-import type { User } from "../../../users/domain/models/User";
+import type { User } from "@/modules/users/domain/models/User";
 
 export type AuditEntityType = "user" | "gym" | "reservation";
 

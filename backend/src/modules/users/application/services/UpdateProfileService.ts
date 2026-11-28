@@ -1,7 +1,7 @@
-import { AppError } from "../../../../shared/errors/AppError";
-import type { IAuditEventRepository } from "../../../audit/domain/repositories/IAuditEventRepository";
-import type { User } from "../../domain/models/User";
-import type { IUserRepository } from "../../domain/repositories/IUserRepository";
+import { AppError } from "@/shared/errors/AppError";
+import type { IAuditEventRepository } from "@/modules/audit/domain/repositories/IAuditEventRepository";
+import type { User } from "@/modules/users/domain/models/User";
+import type { IUserRepository } from "@/modules/users/domain/repositories/IUserRepository";
 
 interface IRequest {
   userId: string;

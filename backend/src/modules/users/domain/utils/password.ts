@@ -1,4 +1,4 @@
-import { AppError } from "../../../../shared/errors/AppError";
+import { AppError } from "@/shared/errors/AppError";
 
 export const SENHA_TAMANHO_MINIMO = 8;
 export const SENHA_BYTES_MAXIMO = 72;

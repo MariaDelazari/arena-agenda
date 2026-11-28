@@ -1,6 +1,6 @@
-import { Role } from "../../../users/domain/enums/Role";
-import type { Gym } from "../../domain/models/Gym";
-import type { IGymRepository } from "../../domain/repositories/IGymRepository";
+import { Role } from "@/modules/users/domain/enums/Role";
+import type { Gym } from "@/modules/gyms/domain/models/Gym";
+import type { IGymRepository } from "@/modules/gyms/domain/repositories/IGymRepository";
 
 interface IRequest {
   role: Role;

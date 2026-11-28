@@ -1,4 +1,4 @@
-import { postgresConnection } from "../../database/connection";
+import { postgresConnection } from "@/shared/infra/database/connection";
 import { adminSeeder } from "./admin.seeder";
 import { demoSeeder } from "./demo.seeder";
 

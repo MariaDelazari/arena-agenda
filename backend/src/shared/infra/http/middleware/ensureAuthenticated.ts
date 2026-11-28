@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
-import { verifyToken } from "../../../../modules/auth/domain/utils/tokens";
-import { ACCESS_COOKIE } from "../../../../modules/auth/infra/http/cookies";
-import { makeUserRepository } from "../../../../modules/users/infra/factories/makeUserRepository";
+import { verifyToken } from "@/modules/auth/domain/utils/tokens";
+import { ACCESS_COOKIE } from "@/modules/auth/infra/http/cookies";
+import { makeUserRepository } from "@/modules/users/infra/factories/makeUserRepository";
 
 export async function ensureAuthenticated(request: Request, response: Response, next: NextFunction) {
   const userId = verifyToken(request.cookies[ACCESS_COOKIE], "access");

@@ -1,7 +1,7 @@
-import { AppError } from "../../../../shared/errors/AppError";
-import type { IAuditEventRepository } from "../../../audit/domain/repositories/IAuditEventRepository";
-import type { IReservationRepository } from "../../../reservations/domain/repositories/IReservationRepository";
-import type { IGymRepository } from "../../domain/repositories/IGymRepository";
+import { AppError } from "@/shared/errors/AppError";
+import type { IAuditEventRepository } from "@/modules/audit/domain/repositories/IAuditEventRepository";
+import type { IReservationRepository } from "@/modules/reservations/domain/repositories/IReservationRepository";
+import type { IGymRepository } from "@/modules/gyms/domain/repositories/IGymRepository";
 import type { FindGymByIdService } from "./FindGymByIdService";
 
 interface IDependencies {

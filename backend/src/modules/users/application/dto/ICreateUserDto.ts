@@ -1,4 +1,4 @@
-import type { Role } from "../../domain/enums/Role";
+import type { Role } from "@/modules/users/domain/enums/Role";
 
 export interface ICreateUserDto {
   name: string;

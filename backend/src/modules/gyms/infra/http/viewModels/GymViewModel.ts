@@ -1,6 +1,6 @@
-import type { DateException } from "../../../domain/models/DateException";
-import type { Gym } from "../../../domain/models/Gym";
-import type { WeeklyHour } from "../../../domain/models/WeeklyHour";
+import type { DateException } from "@/modules/gyms/domain/models/DateException";
+import type { Gym } from "@/modules/gyms/domain/models/Gym";
+import type { WeeklyHour } from "@/modules/gyms/domain/models/WeeklyHour";
 
 export class GymViewModel {
   static toHTTP(gym: Gym) {

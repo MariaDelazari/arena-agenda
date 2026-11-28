@@ -1,10 +1,10 @@
 import { type EntityManager, type FindOptionsWhere, ILike, LessThanOrEqual, MoreThan, type Repository } from "typeorm";
-import { postgresConnection } from "../../../../../shared/infra/database/connection";
-import type { IFilterReservationsDto } from "../../../application/dto/IFilterReservationsDto";
-import type { ICreateReservationDto } from "../../../application/dto/IReservationDto";
-import { ReservationKind } from "../../../domain/enums/ReservationKind";
-import { ReservationStatus } from "../../../domain/enums/ReservationStatus";
-import type { IReservationRepository } from "../../../domain/repositories/IReservationRepository";
+import { postgresConnection } from "@/shared/infra/database/connection";
+import type { IFilterReservationsDto } from "@/modules/reservations/application/dto/IFilterReservationsDto";
+import type { ICreateReservationDto } from "@/modules/reservations/application/dto/IReservationDto";
+import { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
+import { ReservationStatus } from "@/modules/reservations/domain/enums/ReservationStatus";
+import type { IReservationRepository } from "@/modules/reservations/domain/repositories/IReservationRepository";
 import { Reservation } from "../entities/Reservation";
 
 const confirmed = ReservationStatus.CONFIRMED as const;

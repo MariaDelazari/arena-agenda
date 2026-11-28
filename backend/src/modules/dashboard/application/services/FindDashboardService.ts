@@ -1,9 +1,9 @@
-import type { AuditEvent } from "../../../audit/domain/models/AuditEvent";
-import type { IAuditEventRepository } from "../../../audit/domain/repositories/IAuditEventRepository";
-import type { IGymRepository } from "../../../gyms/domain/repositories/IGymRepository";
-import { ReservationKind } from "../../../reservations/domain/enums/ReservationKind";
-import type { IReservationRepository } from "../../../reservations/domain/repositories/IReservationRepository";
-import type { IUserRepository } from "../../../users/domain/repositories/IUserRepository";
+import type { AuditEvent } from "@/modules/audit/domain/models/AuditEvent";
+import type { IAuditEventRepository } from "@/modules/audit/domain/repositories/IAuditEventRepository";
+import type { IGymRepository } from "@/modules/gyms/domain/repositories/IGymRepository";
+import { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
+import type { IReservationRepository } from "@/modules/reservations/domain/repositories/IReservationRepository";
+import type { IUserRepository } from "@/modules/users/domain/repositories/IUserRepository";
 
 interface IDependencies {
   gymRepository: IGymRepository;

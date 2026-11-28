@@ -1,12 +1,12 @@
 import type { EntityManager } from "typeorm";
-import { AppError } from "../../../../shared/errors/AppError";
-import { parseTime, toInstant } from "../../../../shared/utils/time";
-import type { FindGymByIdService } from "../../../gyms/application/services/FindGymByIdService";
-import type { FindOperatingWindowsService } from "../../../gyms/application/services/FindOperatingWindowsService";
-import { overlaps, validateInterval } from "../../../gyms/domain/utils/schedule";
-import { ReservationKind } from "../../domain/enums/ReservationKind";
-import type { IReservationRepository } from "../../domain/repositories/IReservationRepository";
-import { validateBooking } from "../../domain/utils/booking";
+import { AppError } from "@/shared/errors/AppError";
+import { parseTime, toInstant } from "@/shared/utils/time";
+import type { FindGymByIdService } from "@/modules/gyms/application/services/FindGymByIdService";
+import type { FindOperatingWindowsService } from "@/modules/gyms/application/services/FindOperatingWindowsService";
+import { overlaps, validateInterval } from "@/modules/gyms/domain/utils/schedule";
+import { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
+import type { IReservationRepository } from "@/modules/reservations/domain/repositories/IReservationRepository";
+import { validateBooking } from "@/modules/reservations/domain/utils/booking";
 import type { IReservationIntervalDto, IReservationRequestDto } from "../dto/IReservationDto";
 
 interface IDependencies {

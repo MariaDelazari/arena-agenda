@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { ensureAdmin } from "../../../../../shared/infra/http/middleware/ensureAdmin";
+import { ensureAdmin } from "@/shared/infra/http/middleware/ensureAdmin";
 import { ProfileController } from "../controllers/ProfileController";
 import { UserController } from "../controllers/UserController";
 

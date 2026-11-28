@@ -1,7 +1,7 @@
-import { AppError } from "../../../../shared/errors/AppError";
-import { isValidDate, toInstant } from "../../../../shared/utils/time";
-import type { Gym } from "../../../gyms/domain/models/Gym";
-import { overlaps, validateInterval, type Window } from "../../../gyms/domain/utils/schedule";
+import { AppError } from "@/shared/errors/AppError";
+import { isValidDate, toInstant } from "@/shared/utils/time";
+import type { Gym } from "@/modules/gyms/domain/models/Gym";
+import { overlaps, validateInterval, type Window } from "@/modules/gyms/domain/utils/schedule";
 import { ReservationKind } from "../enums/ReservationKind";
 
 export type OccupiedInterval = { id: string; starts: number; ends: number; kind: ReservationKind };

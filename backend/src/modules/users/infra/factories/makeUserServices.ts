@@ -1,12 +1,12 @@
-import { makeAuditEventRepository } from "../../../audit/infra/factories/makeAuditEventRepository";
-import { makeSessionRepository } from "../../../auth/infra/factories/makeSessionRepository";
-import { makeReservationRepository } from "../../../reservations/infra/factories/makeReservationRepository";
-import { ChangePasswordService } from "../../application/services/ChangePasswordService";
-import { CreateUserService } from "../../application/services/CreateUserService";
-import { FindUserByIdService } from "../../application/services/FindUserByIdService";
-import { FindUsersService } from "../../application/services/FindUsersService";
-import { UpdateProfileService } from "../../application/services/UpdateProfileService";
-import { UpdateUserAccessService } from "../../application/services/UpdateUserAccessService";
+import { makeAuditEventRepository } from "@/modules/audit/infra/factories/makeAuditEventRepository";
+import { makeSessionRepository } from "@/modules/auth/infra/factories/makeSessionRepository";
+import { makeReservationRepository } from "@/modules/reservations/infra/factories/makeReservationRepository";
+import { ChangePasswordService } from "@/modules/users/application/services/ChangePasswordService";
+import { CreateUserService } from "@/modules/users/application/services/CreateUserService";
+import { FindUserByIdService } from "@/modules/users/application/services/FindUserByIdService";
+import { FindUsersService } from "@/modules/users/application/services/FindUsersService";
+import { UpdateProfileService } from "@/modules/users/application/services/UpdateProfileService";
+import { UpdateUserAccessService } from "@/modules/users/application/services/UpdateUserAccessService";
 import { makeUserRepository } from "./makeUserRepository";
 
 export function makeCreateUserService() {

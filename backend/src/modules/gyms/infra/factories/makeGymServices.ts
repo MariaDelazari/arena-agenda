@@ -1,16 +1,16 @@
-import { makeAuditEventRepository } from "../../../audit/infra/factories/makeAuditEventRepository";
-import { makeReservationRepository } from "../../../reservations/infra/factories/makeReservationRepository";
-import { CreateGymService } from "../../application/services/CreateGymService";
-import { DeleteDateExceptionService } from "../../application/services/DeleteDateExceptionService";
-import { DeleteGymService } from "../../application/services/DeleteGymService";
-import { EnsureFutureBookingsFitService } from "../../application/services/EnsureFutureBookingsFitService";
-import { FindGymByIdService } from "../../application/services/FindGymByIdService";
-import { FindGymScheduleService } from "../../application/services/FindGymScheduleService";
-import { FindGymsService } from "../../application/services/FindGymsService";
-import { FindOperatingWindowsService } from "../../application/services/FindOperatingWindowsService";
-import { SaveDateExceptionService } from "../../application/services/SaveDateExceptionService";
-import { UpdateGymService } from "../../application/services/UpdateGymService";
-import { UpdateWeeklyHoursService } from "../../application/services/UpdateWeeklyHoursService";
+import { makeAuditEventRepository } from "@/modules/audit/infra/factories/makeAuditEventRepository";
+import { makeReservationRepository } from "@/modules/reservations/infra/factories/makeReservationRepository";
+import { CreateGymService } from "@/modules/gyms/application/services/CreateGymService";
+import { DeleteDateExceptionService } from "@/modules/gyms/application/services/DeleteDateExceptionService";
+import { DeleteGymService } from "@/modules/gyms/application/services/DeleteGymService";
+import { EnsureFutureBookingsFitService } from "@/modules/gyms/application/services/EnsureFutureBookingsFitService";
+import { FindGymByIdService } from "@/modules/gyms/application/services/FindGymByIdService";
+import { FindGymScheduleService } from "@/modules/gyms/application/services/FindGymScheduleService";
+import { FindGymsService } from "@/modules/gyms/application/services/FindGymsService";
+import { FindOperatingWindowsService } from "@/modules/gyms/application/services/FindOperatingWindowsService";
+import { SaveDateExceptionService } from "@/modules/gyms/application/services/SaveDateExceptionService";
+import { UpdateGymService } from "@/modules/gyms/application/services/UpdateGymService";
+import { UpdateWeeklyHoursService } from "@/modules/gyms/application/services/UpdateWeeklyHoursService";
 import { makeDateExceptionRepository, makeGymRepository, makeWeeklyHourRepository } from "./makeGymRepositories";
 
 export function makeFindGymByIdService() {

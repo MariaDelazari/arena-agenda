@@ -1,13 +1,13 @@
-import { makeAuditEventRepository } from "../../../audit/infra/factories/makeAuditEventRepository";
-import { makeFindGymByIdService, makeFindOperatingWindowsService } from "../../../gyms/infra/factories/makeGymServices";
-import { CancelReservationService } from "../../application/services/CancelReservationService";
-import { CreateReservationService } from "../../application/services/CreateReservationService";
-import { FindAvailabilityService } from "../../application/services/FindAvailabilityService";
-import { FindReservationByIdService } from "../../application/services/FindReservationByIdService";
-import { FindReservationHistoryService } from "../../application/services/FindReservationHistoryService";
-import { FindReservationsService } from "../../application/services/FindReservationsService";
-import { PrepareReservationService } from "../../application/services/PrepareReservationService";
-import { UpdateReservationService } from "../../application/services/UpdateReservationService";
+import { makeAuditEventRepository } from "@/modules/audit/infra/factories/makeAuditEventRepository";
+import { makeFindGymByIdService, makeFindOperatingWindowsService } from "@/modules/gyms/infra/factories/makeGymServices";
+import { CancelReservationService } from "@/modules/reservations/application/services/CancelReservationService";
+import { CreateReservationService } from "@/modules/reservations/application/services/CreateReservationService";
+import { FindAvailabilityService } from "@/modules/reservations/application/services/FindAvailabilityService";
+import { FindReservationByIdService } from "@/modules/reservations/application/services/FindReservationByIdService";
+import { FindReservationHistoryService } from "@/modules/reservations/application/services/FindReservationHistoryService";
+import { FindReservationsService } from "@/modules/reservations/application/services/FindReservationsService";
+import { PrepareReservationService } from "@/modules/reservations/application/services/PrepareReservationService";
+import { UpdateReservationService } from "@/modules/reservations/application/services/UpdateReservationService";
 import { makeOccupiedSlotRepository, makeReservationRepository } from "./makeReservationRepository";
 
 export function makeFindReservationByIdService() {

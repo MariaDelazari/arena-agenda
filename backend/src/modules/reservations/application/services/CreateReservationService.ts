@@ -1,8 +1,8 @@
-import type { IAuditEventRepository } from "../../../audit/domain/repositories/IAuditEventRepository";
-import type { ReservationKind } from "../../domain/enums/ReservationKind";
-import type { Reservation } from "../../domain/models/Reservation";
-import type { IOccupiedSlotRepository } from "../../domain/repositories/IOccupiedSlotRepository";
-import type { IReservationRepository } from "../../domain/repositories/IReservationRepository";
+import type { IAuditEventRepository } from "@/modules/audit/domain/repositories/IAuditEventRepository";
+import type { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
+import type { Reservation } from "@/modules/reservations/domain/models/Reservation";
+import type { IOccupiedSlotRepository } from "@/modules/reservations/domain/repositories/IOccupiedSlotRepository";
+import type { IReservationRepository } from "@/modules/reservations/domain/repositories/IReservationRepository";
 import type { IReservationRequestDto } from "../dto/IReservationDto";
 import type { PrepareReservationService } from "./PrepareReservationService";
 

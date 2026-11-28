@@ -1,6 +1,6 @@
-import type { IAuditEventRepository } from "../../../audit/domain/repositories/IAuditEventRepository";
-import type { Gym } from "../../domain/models/Gym";
-import type { IGymRepository } from "../../domain/repositories/IGymRepository";
+import type { IAuditEventRepository } from "@/modules/audit/domain/repositories/IAuditEventRepository";
+import type { Gym } from "@/modules/gyms/domain/models/Gym";
+import type { IGymRepository } from "@/modules/gyms/domain/repositories/IGymRepository";
 import type { IGymDto } from "../dto/IGymDto";
 
 export class CreateGymService {

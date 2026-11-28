@@ -1,10 +1,10 @@
-import { AppError } from "../../../../shared/errors/AppError";
-import type { IAuditEventRepository } from "../../../audit/domain/repositories/IAuditEventRepository";
-import type { ISessionRepository } from "../../../auth/domain/repositories/ISessionRepository";
-import type { IReservationRepository } from "../../../reservations/domain/repositories/IReservationRepository";
-import { Role } from "../../domain/enums/Role";
-import type { User } from "../../domain/models/User";
-import type { IUserRepository } from "../../domain/repositories/IUserRepository";
+import { AppError } from "@/shared/errors/AppError";
+import type { IAuditEventRepository } from "@/modules/audit/domain/repositories/IAuditEventRepository";
+import type { ISessionRepository } from "@/modules/auth/domain/repositories/ISessionRepository";
+import type { IReservationRepository } from "@/modules/reservations/domain/repositories/IReservationRepository";
+import { Role } from "@/modules/users/domain/enums/Role";
+import type { User } from "@/modules/users/domain/models/User";
+import type { IUserRepository } from "@/modules/users/domain/repositories/IUserRepository";
 
 interface IRequest {
   adminId: string;

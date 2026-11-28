@@ -1,5 +1,5 @@
 import z from "zod";
-import { isValidDate } from "../../../../shared/utils/time";
+import { isValidDate } from "@/shared/utils/time";
 
 const text = (min: number, max: number) => z.string().trim().min(min).max(max);
 const minute = z
