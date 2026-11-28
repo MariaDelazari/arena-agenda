@@ -1,8 +1,7 @@
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import { Link } from "react-router-dom";
 import { buttonClass, SecondaryButton } from "../../../components/buttons";
 import { Empty } from "../../../components/Empty";
-import { FilterField } from "../../../components/inputs";
 import { Loading } from "../../../components/Loading";
 import { PageHeader } from "../../../components/PageHeader";
 import { Panel } from "../../../components/Panel";
@@ -23,6 +22,7 @@ export function Agenda() {
         subtitle="Horários livres e ocupados da semana. Clique em um horário livre para reservar."
         actions={
           <Link className={buttonClass("primary")} to="/reservas/nova">
+            <Plus size={16} />
             Nova reserva
           </Link>
         }
@@ -34,7 +34,8 @@ export function Agenda() {
       ) : (
         <Panel>
           <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line p-3">
-            <FilterField label="Ginásio">
+            <label className="w-full font-normal text-muted sm:w-80">
+              Ginásio
               <select value={gym?.id ?? ""} onChange={(event) => handleGymChange(event.target.value)}>
                 {gyms.map((item) => (
                   <option key={item.id} value={item.id}>
@@ -42,7 +43,7 @@ export function Agenda() {
                   </option>
                 ))}
               </select>
-            </FilterField>
+            </label>
             <div className="flex items-center gap-2">
               <SecondaryButton small aria-label="Semana anterior" onClick={() => handleWeekChange(-7)}>
                 <ChevronLeft size={16} />
@@ -58,10 +59,10 @@ export function Agenda() {
               </span>
             </div>
           </div>
-          <ul className="flex flex-wrap gap-4 border-b border-line px-3 py-2 text-xs text-muted">
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 border-b border-line px-3 py-2.5 text-xs text-muted">
             {LEGENDA.map((state) => (
               <li key={state} className="flex items-center gap-1.5">
-                <span className={`size-3 rounded-sm border border-line ${cellStyles[state]}`} />
+                <span className={`size-3.5 rounded-sm border border-line ${cellStyles[state]}`} />
                 {cellLabels[state]}
               </li>
             ))}

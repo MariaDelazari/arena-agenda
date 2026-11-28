@@ -17,3 +17,9 @@ export const cellLabels: Record<CellState, string> = {
   unavailable: "Indisponível",
   closed: "Fechado",
 };
+
+export const blockStyles: Partial<Record<CellState, string>> = {
+  mine: "bg-primary text-white",
+  occupied: "border-l-4 border-info bg-info-soft text-info",
+  blocked: "border-l-4 border-warning bg-warning-soft text-warning",
+};

@@ -120,5 +120,5 @@ export interface Paginated<T> {
 export interface WeekDay {
   date: string;
   hours: Window[];
-  occupied: { starts: number; ends: number; kind: ReservationKind; mine: boolean }[];
+  occupied: { starts: number; ends: number; kind: ReservationKind; mine: boolean; title: string | null }[];
 }
