@@ -11,6 +11,11 @@ z.config(z.locales.ptBR());
 const app = express();
 
 app.disable("x-powered-by");
+app.disable("etag");
+app.use((_request, response, next) => {
+  response.set("Cache-Control", "no-store");
+  next();
+});
 app.use(cors({ origin: env.CORS.split(","), credentials: true }));
 app.use(express.json({ limit: "32kb" }));
 app.use(cookieParser());
