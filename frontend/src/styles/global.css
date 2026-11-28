@@ -25,7 +25,9 @@
 }
 
 @layer base {
-  html,
+  html {
+    @apply min-h-full;
+  }
   body {
     @apply min-h-full bg-page font-sans text-sm text-ink;
   }

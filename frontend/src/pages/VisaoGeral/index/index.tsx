@@ -22,7 +22,7 @@ export function VisaoGeral() {
       <PageHeader title="Visão geral" subtitle="Situação atual dos ginásios e das reservas." />
       <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {metricCardsConfig.map((config) => (
-          <MetricCard key={config.key} label={config.label} value={dashboard.counts[config.key]} />
+          <MetricCard key={config.key} label={config.label} icon={config.icon} value={dashboard.counts[config.key]} />
         ))}
       </div>
       <div className="grid items-start gap-4 lg:grid-cols-[3fr_2fr]">

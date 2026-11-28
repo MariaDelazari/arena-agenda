@@ -7,7 +7,6 @@ import {
   LogOut,
   type LucideIcon,
   Menu,
-  UserRound,
   Users,
   Warehouse,
 } from "lucide-react";
@@ -36,6 +35,11 @@ const MENU_ADMINISTRACAO: ItemMenu[] = [
   { to: "/usuarios", label: "Usuários", icon: Users },
 ];
 
+function initials(name: string) {
+  const parts = name.trim().split(/\s+/);
+  return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
+}
+
 export function AppLayout() {
   const { user, isAdmin, signOut } = useAuth();
   const message = useAppMessage();
@@ -57,7 +61,7 @@ export function AppLayout() {
       to={to}
       onClick={() => setMenuAberto(false)}
       className={({ isActive }) =>
-        `flex items-center gap-3 rounded px-3 py-2 ${isActive ? "bg-white/15 font-semibold text-white" : "text-white/80 hover:bg-white/10 hover:text-white"}`
+        `flex items-center gap-3 rounded-md px-3 py-2 ${isActive ? "bg-white/15 font-semibold text-white" : "text-white/75 hover:bg-white/10 hover:text-white"}`
       }
     >
       <Icon size={17} />
@@ -69,41 +73,55 @@ export function AppLayout() {
     <div className="flex min-h-svh">
       {menuAberto && <button className="fixed inset-0 z-40 bg-black/40 lg:hidden" aria-label="Fechar menu" onClick={() => setMenuAberto(false)} />}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-60 flex-col bg-primary text-white transition-transform lg:translate-x-0 ${menuAberto ? "translate-x-0" : "-translate-x-full"}`}
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-primary-deep text-white transition-transform lg:translate-x-0 ${menuAberto ? "translate-x-0" : "-translate-x-full"}`}
       >
-        <Link to="/" onClick={() => setMenuAberto(false)} className="border-b border-white/15 px-5 py-4 text-base font-semibold">
-          Arena Fácil
+        <Link to="/" onClick={() => setMenuAberto(false)} className="flex items-center gap-3 border-b border-white/10 px-5 py-4">
+          <img src="/favicon.svg" alt="" className="size-9" />
+          <span className="leading-tight">
+            <span className="block text-base font-semibold">Arena Fácil</span>
+            <span className="block text-xs text-white/60">Ginásios públicos de Perobal</span>
+          </span>
         </Link>
         <nav aria-label="Menu" className="flex flex-1 flex-col gap-1 overflow-y-auto p-3">
           {MENU_PRINCIPAL.map(renderItem)}
           {isAdmin && (
             <>
-              <span className="mt-4 mb-1 px-3 text-xs text-white/60">Administração</span>
+              <span className="mt-5 mb-1 px-3 text-xs font-semibold tracking-wide text-white/50 uppercase">Administração</span>
               {MENU_ADMINISTRACAO.map(renderItem)}
             </>
           )}
         </nav>
-        <div className="flex flex-col gap-1 border-t border-white/15 p-3">
-          {renderItem({ to: "/perfil", label: user!.name, icon: UserRound })}
-          <button className="flex items-center gap-3 rounded px-3 py-2 text-white/80 hover:bg-white/10 hover:text-white" onClick={handleSignOut}>
-            <LogOut size={17} />
-            Sair
+        <div className="flex items-center gap-2 border-t border-white/10 p-3">
+          <NavLink
+            to="/perfil"
+            onClick={() => setMenuAberto(false)}
+            className={({ isActive }) => `flex min-w-0 flex-1 items-center gap-3 rounded-md px-2 py-2 ${isActive ? "bg-white/15" : "hover:bg-white/10"}`}
+          >
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-sm font-semibold">{initials(user!.name)}</span>
+            <span className="min-w-0 leading-tight">
+              <span className="block truncate font-medium">{user!.name}</span>
+              <span className="block text-xs text-white/60">{isAdmin ? "Administrador" : "Usuário"}</span>
+            </span>
+          </NavLink>
+          <button aria-label="Sair" title="Sair" className="flex size-9 shrink-0 items-center justify-center rounded-md text-white/75 hover:bg-white/10 hover:text-white" onClick={handleSignOut}>
+            <LogOut size={18} />
           </button>
         </div>
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col lg:ml-60">
-        <header className="flex h-14 items-center gap-3 bg-primary px-4 text-white lg:hidden">
+      <div className="flex min-w-0 flex-1 flex-col lg:ml-64">
+        <header className="flex h-14 items-center gap-3 bg-primary-deep px-4 text-white lg:hidden">
           <button aria-label="Abrir menu" onClick={() => setMenuAberto(true)}>
             <Menu size={22} />
           </button>
+          <img src="/favicon.svg" alt="" className="size-7" />
           <span className="font-semibold">Arena Fácil</span>
         </header>
-        <main id="main-content" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 lg:px-8">
+        <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 lg:px-8 lg:py-8">
           <Outlet />
         </main>
         <footer className="border-t border-line bg-white">
-          <div className="mx-auto flex max-w-6xl justify-between px-4 py-3 text-xs text-muted lg:px-8">
+          <div className="mx-auto flex max-w-7xl justify-between px-4 py-3 text-xs text-muted lg:px-8">
             <span>Arena Fácil — agendamento de ginásios</span>
             <span>Horários de Brasília</span>
           </div>
