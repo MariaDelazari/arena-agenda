@@ -12,9 +12,13 @@ export class EnsureFutureBookingsFitService {
 
   async execute({ gym }: { gym: Gym }, manager: EntityManager): Promise<void> {
     const bookings = await this.reservationRepository.findFutureBookingsByGym(gym.id, manager);
+    if (!bookings.length) return;
+
+    const dates = bookings.map((booking) => booking.date).sort();
+    const windowsOn = await this.findOperatingWindows.executeRange({ gymId: gym.id, from: dates[0], to: dates[dates.length - 1] }, manager);
 
     for (const booking of bookings) {
-      const windows = await this.findOperatingWindows.execute({ gymId: gym.id, date: booking.date }, manager);
+      const windows = windowsOn(booking.date);
       const fits =
         gym.active &&
         gym.durations.includes(booking.ends - booking.starts) &&

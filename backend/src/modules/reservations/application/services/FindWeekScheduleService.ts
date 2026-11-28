@@ -32,16 +32,15 @@ export class FindWeekScheduleService {
 
     const dates = Array.from({ length: 7 }, (_, index) => addDays(start, index));
     const reservations = await reservationRepository.findConfirmedByGymBetween(gymId, dates[0], dates[6]);
+    const windowsOn = await findOperatingWindows.executeRange({ gymId, from: dates[0], to: dates[6] });
 
-    const days = await Promise.all(
-      dates.map(async (date) => ({
-        date,
-        hours: await findOperatingWindows.execute({ gymId, date }),
-        occupied: reservations
-          .filter((reservation) => reservation.date === date)
-          .map(({ starts, ends, kind, userId: owner }) => ({ starts, ends, kind, mine: owner === userId })),
-      })),
-    );
+    const days = dates.map((date) => ({
+      date,
+      hours: windowsOn(date),
+      occupied: reservations
+        .filter((reservation) => reservation.date === date)
+        .map(({ starts, ends, kind, userId: owner }) => ({ starts, ends, kind, mine: owner === userId })),
+    }));
 
     return { days };
   }

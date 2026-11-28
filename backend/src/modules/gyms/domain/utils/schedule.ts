@@ -1,6 +1,20 @@
 import { AppError } from "@/shared/errors/AppError";
+import { weekday } from "@/shared/utils/time";
 
 export type Window = { opens: number; closes: number };
+
+type WeeklyWindow = Window & { weekday: number };
+type ExceptionWindow = { closed: boolean; opens: number | null; closes: number | null };
+
+export function windowsForDate(date: string, weeklyHours: WeeklyWindow[], exception?: ExceptionWindow | null): Window[] {
+  if (exception) return exception.closed ? [] : [{ opens: exception.opens!, closes: exception.closes! }];
+
+  const day = weekday(date);
+  return weeklyHours
+    .filter((hour) => hour.weekday === day)
+    .map(({ opens, closes }) => ({ opens, closes }))
+    .sort((a, b) => a.opens - b.opens);
+}
 
 export function overlaps(a: { starts: number; ends: number }, b: { starts: number; ends: number }): boolean {
   return a.starts < b.ends && b.starts < a.ends;

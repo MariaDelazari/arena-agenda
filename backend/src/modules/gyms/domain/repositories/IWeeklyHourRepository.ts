@@ -3,7 +3,7 @@ import type { IWeeklyHourDto } from "@/modules/gyms/application/dto/IWeeklyHourD
 import type { WeeklyHour } from "../models/WeeklyHour";
 
 export interface IWeeklyHourRepository {
-  findByGym(gymId: string): Promise<WeeklyHour[]>;
+  findByGym(gymId: string, manager?: EntityManager): Promise<WeeklyHour[]>;
   findByGymAndWeekday(gymId: string, weekday: number, manager?: EntityManager): Promise<WeeklyHour[]>;
   replace(gymId: string, hours: IWeeklyHourDto[], manager: EntityManager): Promise<void>;
 }

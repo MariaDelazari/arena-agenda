@@ -5,8 +5,8 @@ import type { IWeeklyHourRepository } from "@/modules/gyms/domain/repositories/I
 import { WeeklyHour } from "../entities/WeeklyHour";
 
 export class TypeOrmWeeklyHourRepository implements IWeeklyHourRepository {
-  findByGym(gymId: string): Promise<WeeklyHour[]> {
-    return postgresConnection.manager.find(WeeklyHour, { where: { gymId }, order: { weekday: "ASC", opens: "ASC" } });
+  findByGym(gymId: string, manager?: EntityManager): Promise<WeeklyHour[]> {
+    return (manager ?? postgresConnection.manager).find(WeeklyHour, { where: { gymId }, order: { weekday: "ASC", opens: "ASC" } });
   }
 
   findByGymAndWeekday(gymId: string, weekday: number, manager?: EntityManager): Promise<WeeklyHour[]> {
