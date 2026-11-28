@@ -21,7 +21,7 @@ function toFormValues(gym?: Gym): GinasioFormValues {
     capacity: gym?.capacity?.toString() ?? "",
     sports: gym?.sports.join(", ") ?? "",
     resources: gym?.resources.join(", ") ?? "",
-    durations: gym?.durations.join(", ") ?? "60, 90, 120",
+    durations: (gym?.durations ?? [60, 90, 120]).map(String),
     minLeadMinutes: gym?.minLeadMinutes ?? 1440,
     maxLeadDays: gym?.maxLeadDays ?? 60,
     cancelLeadMinutes: gym?.cancelLeadMinutes ?? 60,
@@ -38,13 +38,11 @@ function toPayload(values: GinasioFormValues): GymPayload {
     capacity: values.capacity ? Number(values.capacity) : null,
     sports: toList(values.sports),
     resources: toList(values.resources),
-    durations: toList(values.durations).map(Number),
+    durations: values.durations.map(Number).sort((a, b) => a - b),
   };
 }
 
-export const validarDuracoes = (value: string) =>
-  (toList(value).length > 0 && toList(value).every((item) => Number(item) > 0 && Number(item) % 30 === 0)) ||
-  "Informe múltiplos de 30, separados por vírgula.";
+export const validarDuracoes = (value: string[]) => value.length > 0 || "Escolha ao menos uma duração.";
 
 export function useGinasioForm(id?: string) {
   const form = useForm<GinasioFormValues>({ defaultValues: toFormValues() });

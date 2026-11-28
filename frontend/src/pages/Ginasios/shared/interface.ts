@@ -5,7 +5,7 @@ export interface GinasioFormValues {
   capacity: string;
   sports: string;
   resources: string;
-  durations: string;
+  durations: string[];
   minLeadMinutes: number;
   maxLeadDays: number;
   cancelLeadMinutes: number;
@@ -19,3 +19,8 @@ export const ginasioStatusOptions = [
   { value: "true", label: "Ativos" },
   { value: "false", label: "Inativos" },
 ];
+
+export const durationChoices = [30, 60, 90, 120, 150, 180, 240];
+export const minLeadChoices = [0, 60, 120, 240, 720, 1440, 2880, 4320, 10080];
+export const cancelLeadChoices = [0, 30, 60, 120, 240, 720, 1440, 2880];
+export const maxLeadDayChoices = [7, 14, 30, 60, 90, 180, 365];
