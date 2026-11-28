@@ -43,10 +43,6 @@ export class TypeOrmGymRepository implements IGymRepository {
     await this.getRepository(manager).delete({ id });
   }
 
-  countActive(): Promise<number> {
-    return this.getRepository().countBy({ active: true });
-  }
-
   runInTransaction<T>(operation: (manager: EntityManager) => Promise<T>): Promise<T> {
     return postgresConnection.transaction(operation);
   }

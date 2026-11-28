@@ -9,6 +9,5 @@ export interface IGymRepository {
   findByIdForUpdate(id: string, manager: EntityManager): Promise<Gym | null>;
   save(gym: Gym, manager?: EntityManager): Promise<Gym>;
   delete(id: string, manager?: EntityManager): Promise<void>;
-  countActive(): Promise<number>;
   runInTransaction<T>(operation: (manager: EntityManager) => Promise<T>): Promise<T>;
 }

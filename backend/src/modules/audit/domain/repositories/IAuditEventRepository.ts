@@ -5,5 +5,4 @@ import type { AuditEntityType, AuditEvent } from "../models/AuditEvent";
 export interface IAuditEventRepository {
   create(data: ICreateAuditEventDto, manager: EntityManager): Promise<AuditEvent>;
   findByEntity(entityType: AuditEntityType, entityId: string): Promise<AuditEvent[]>;
-  findRecent(limit: number): Promise<AuditEvent[]>;
 }

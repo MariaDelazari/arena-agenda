@@ -50,15 +50,6 @@ export class TypeOrmReservationRepository implements IReservationRepository {
     return { data, total };
   }
 
-  findUpcomingBookings(limit: number): Promise<Reservation[]> {
-    return this.getRepository().find({
-      where: { kind: ReservationKind.BOOKING, status: confirmed, endsAt: MoreThan(new Date()) },
-      relations: { gym: true, user: true },
-      order: { startsAt: "ASC" },
-      take: limit,
-    });
-  }
-
   findById(id: string, manager?: EntityManager): Promise<Reservation | null> {
     return this.getRepository(manager).findOne({ where: { id }, relations: { gym: true, user: true } });
   }
@@ -91,10 +82,6 @@ export class TypeOrmReservationRepository implements IReservationRepository {
       status: confirmed,
       startsAt: MoreThan(new Date()),
     });
-  }
-
-  countFuture(kind: ReservationKind): Promise<number> {
-    return this.getRepository().countBy({ kind, status: confirmed, endsAt: MoreThan(new Date()) });
   }
 
   save(reservation: Reservation, manager: EntityManager): Promise<Reservation> {

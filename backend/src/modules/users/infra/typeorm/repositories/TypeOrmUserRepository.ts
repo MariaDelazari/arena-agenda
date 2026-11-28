@@ -43,10 +43,6 @@ export class TypeOrmUserRepository implements IUserRepository {
     return this.getRepository(manager).existsBy({ role: Role.ADMIN, active: true });
   }
 
-  countActive(): Promise<number> {
-    return this.getRepository().countBy({ active: true });
-  }
-
   runInTransaction<T>(operation: (manager: EntityManager) => Promise<T>): Promise<T> {
     return postgresConnection.transaction(operation);
   }

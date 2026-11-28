@@ -17,7 +17,4 @@ export class TypeOrmAuditEventRepository implements IAuditEventRepository {
     return this.repository.find({ where: { entityType, entityId }, relations: { actor: true }, order: { createdAt: "ASC" } });
   }
 
-  findRecent(limit: number): Promise<AuditEvent[]> {
-    return this.repository.find({ relations: { actor: true }, order: { createdAt: "DESC" }, take: limit });
-  }
 }

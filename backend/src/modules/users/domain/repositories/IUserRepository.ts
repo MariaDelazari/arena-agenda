@@ -10,6 +10,5 @@ export interface IUserRepository {
   findByEmail(email: string, manager?: EntityManager): Promise<User | null>;
   save(user: User, manager?: EntityManager): Promise<User>;
   existsActiveAdmin(manager?: EntityManager): Promise<boolean>;
-  countActive(): Promise<number>;
   runInTransaction<T>(operation: (manager: EntityManager) => Promise<T>): Promise<T>;
 }

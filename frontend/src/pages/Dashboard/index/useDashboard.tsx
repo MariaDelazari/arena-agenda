@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useAppMessage } from "../../../contexts/MessageProvider";
 import { findDashboard } from "../../../services/dashboardService";
 import type { Dashboard } from "../../../types";
@@ -9,12 +9,17 @@ export function useDashboard() {
   const [dashboard, setDashboard] = useState<Dashboard>();
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    findDashboard()
+  const reload = useCallback(() => {
+    setLoading(true);
+    return findDashboard()
       .then(setDashboard)
-      .catch((error) => message.error(getApiErrorMessage(error, "Não foi possível carregar a visão geral.")))
+      .catch((error) => message.error(getApiErrorMessage(error, "Não foi possível carregar o dashboard.")))
       .finally(() => setLoading(false));
   }, [message]);
 
-  return { dashboard, loading };
+  useEffect(() => {
+    void reload();
+  }, [reload]);
+
+  return { dashboard, loading, reload };
 }

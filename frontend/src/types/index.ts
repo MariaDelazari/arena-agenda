@@ -108,10 +108,29 @@ export interface HistoryEvent {
   createdAt: string;
 }
 
+export interface DayReservation {
+  id: string;
+  kind: ReservationKind;
+  starts: number;
+  ends: number;
+  title: string;
+  gymName: string;
+  userName: string;
+  outsideHours: boolean;
+}
+
+export type DashboardNotice =
+  | { type: "EXCEPTION"; date: string; gymName: string; closed: boolean; opens: number | null; closes: number | null; reason: string }
+  | { type: "BLOCK"; date: string; gymName: string; starts: number; ends: number; title: string }
+  | { type: "NO_HOURS"; gymName: string };
+
 export interface Dashboard {
-  counts: { gyms: number; users: number; bookings: number; blocks: number };
-  upcoming: Reservation[];
-  recent: { action: string; entityType: string; createdAt: string; actorName: string }[];
+  period: { today: string; weekEnd: string };
+  metrics: { todayBookings: number; weekBookings: number; occupancyRate: number | null; activeUsers: number };
+  today: DayReservation[];
+  week: { days: { date: string; count: number }[]; total: number; previousTotal: number };
+  occupancy: { gymId: string; name: string; bookedMinutes: number; openMinutes: number }[];
+  notices: DashboardNotice[];
 }
 
 export interface Paginated<T> {
