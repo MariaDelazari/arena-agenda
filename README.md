@@ -1,6 +1,6 @@
 # Arena Fácil — gestão e agendamento de ginásios
 
-Aplicação web para gerenciamento e agendamento de ginásios esportivos públicos, desenvolvida conforme o artigo *Arena Fácil* (IFPR — Campus Umuarama). Usuários criam conta, consultam horários livres e gerenciam as próprias reservas; administradores gerenciam ginásios, funcionamento, bloqueios, reservas e usuários.
+Aplicação web para gerenciamento e agendamento de ginásios esportivos públicos, desenvolvida conforme o artigo *Arena Fácil* (IFPR — Campus Umuarama). Usuários criam conta, consultam horários livres e gerenciam as próprias reservas; administradores gerenciam ginásios, funcionamento, bloqueios, reservas e usuários, e podem cadastrar outros administradores.
 
 ## Tecnologias
 
@@ -132,7 +132,7 @@ Tabelas: `users`, `sessions`, `gyms`, `weekly_hours`, `date_exceptions`, `reserv
 - Horários em intervalos de 30 minutos. Intervalos são `[início, término)`: 18:00–19:00 não conflita com 19:00–20:00.
 - A reserva precisa caber em um período de funcionamento do dia. Uma exceção de data substitui a semana padrão (fechamento ou horário especial).
 - Antecedência mínima padrão de **um dia** (configurável por ginásio), além de antecedência máxima e prazo de cancelamento.
-- Usuários cancelam e remarcam as próprias reservas; administradores gerenciam todas e criam bloqueios.
+- Usuários cancelam e remarcam as próprias reservas, respeitando o prazo de cancelamento do ginásio; administradores gerenciam todas e criam bloqueios.
 - Alterações no ginásio que invalidariam reservas futuras são recusadas. Ginásios com histórico são inativados, não excluídos.
 - Datas e horários seguem o fuso `America/Sao_Paulo` (variável `TZ`).
 
@@ -142,6 +142,7 @@ Tabelas: `users`, `sessions`, `gyms`, `weekly_hours`, `date_exceptions`, `reserv
 - Token de acesso JWT (15 minutos) e refresh token JWT (7 dias), em cookies `HttpOnly`, `Secure` e `SameSite=Strict`. O refresh token é rotacionado a cada uso e armazenado no banco somente como hash; logout e troca de senha encerram as sessões.
 - Autorização verificada no servidor: rotas autenticadas, rotas de administrador e acesso às próprias reservas.
 - Validação das requisições com Zod; consultas pelo TypeORM, sem SQL concatenado.
+- Respostas da API com `Cache-Control: no-store`, para que dados pessoais não fiquem no cache do navegador.
 - Registro das operações em `audit_events`, sem senhas ou tokens.
 
 ## API
@@ -153,7 +154,7 @@ Prefixo `/api`. Exceto `health` e as rotas públicas de `auth`, todas exigem aut
 | `/auth/register`, `/auth/login`, `/auth/refresh`, `/auth/logout` | POST         | Público       |
 | `/auth/me`                                     | GET                           | Autenticado   |
 | `/users/me`, `/users/me/password`              | PATCH                         | Autenticado   |
-| `/users`, `/users/:id`, `/users/:id/access`    | GET, GET, PATCH               | Administrador |
+| `/users`, `/users/:id`, `/users/:id/access`    | GET e POST, GET, PATCH        | Administrador |
 | `/gyms`, `/gyms/:id`, `/gyms/:id/schedule`     | GET                           | Autenticado   |
 | `/gyms`, `/gyms/:id`                           | POST, PATCH, DELETE           | Administrador |
 | `/gyms/:id/hours`, `/gyms/:id/exceptions[/:exceptionId]` | PUT, DELETE         | Administrador |
