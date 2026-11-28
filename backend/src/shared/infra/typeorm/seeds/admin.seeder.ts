@@ -6,7 +6,7 @@ import { User } from "@/modules/users/infra/typeorm/entities/User";
 export const SEED_ADMIN = {
   name: "Administrador",
   email: "admin@example.com",
-  password: "Admin@123",
+  password: "123456",
 } as const;
 
 export async function adminSeeder(dataSource: DataSource): Promise<User> {

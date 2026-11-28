@@ -32,15 +32,11 @@ O banco e a API ficam acessíveis apenas na própria máquina (`127.0.0.1`); a i
 
 Na inicialização, a API aplica as migrações pendentes e executa os seeds. Os dados ficam no volume `postgres_data` e são mantidos quando os contêineres são recriados. Para recomeçar do zero: `docker compose down -v`.
 
-### Contas de demonstração
+### Acesso inicial
 
-| Perfil        | Email               | Senha       |
-| ------------- | ------------------- | ----------- |
-| Administrador | `admin@example.com` | `Admin@123` |
-| Usuário       | `joao@example.com`  | `Arena@123` |
-| Usuário       | `maria@example.com` | `Arena@123` |
+O seed cria apenas a conta de administrador: email `admin@example.com` e senha `123456`. Troque a senha em **Meu perfil** antes de usar dados reais.
 
-O seed de demonstração (`SEED_DEMO=true`) cria três ginásios em Perobal/PR com funcionamento, reservas, um bloqueio e um feriado. Ele roda uma única vez por banco. Troque as senhas antes de usar dados reais.
+O seed de demonstração (`SEED_DEMO=true`) cria três ginásios em Perobal/PR com funcionamento, reservas, um bloqueio e um feriado. Ele roda uma única vez por banco.
 
 ### Variáveis de ambiente
 
@@ -141,7 +137,7 @@ Tabelas: `users`, `sessions`, `gyms`, `weekly_hours`, `date_exceptions`, `reserv
 ## Segurança
 
 - Senhas com hash bcrypt e regras de senha forte (mínimo de 8 caracteres, maiúscula, minúscula e caractere especial).
-- Após 5 senhas incorretas para o mesmo email, o login fica bloqueado por 15 minutos.
+- Após 20 senhas incorretas para o mesmo email, o login fica bloqueado por 5 minutos.
 - Token de acesso JWT (15 minutos) e refresh token JWT (7 dias), em cookies `HttpOnly`, `Secure` e `SameSite=Strict`. O refresh token é rotacionado a cada uso e armazenado no banco somente como hash; logout e troca de senha encerram as sessões.
 - Autorização verificada no servidor: rotas autenticadas, rotas de administrador e acesso às próprias reservas.
 - Validação das requisições com Zod; consultas pelo TypeORM, sem SQL concatenado.

@@ -1,18 +1,10 @@
-import bcrypt from "bcrypt";
 import type { DataSource } from "typeorm";
 import { makeCreateGymService, makeSaveDateExceptionService, makeUpdateWeeklyHoursService } from "@/modules/gyms/infra/factories/makeGymServices";
 import { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
 import { makeCreateReservationService } from "@/modules/reservations/infra/factories/makeReservationServices";
-import { Role } from "@/modules/users/domain/enums/Role";
+import { Gym } from "@/modules/gyms/infra/typeorm/entities/Gym";
 import { User } from "@/modules/users/infra/typeorm/entities/User";
 import { addDays, today, weekday } from "@/shared/utils/time";
-
-export const DEMO_PASSWORD = "Arena@123";
-
-const DEMO_USERS = [
-  { name: "João Silva", email: "joao@example.com", phone: "(44) 98888-0001" },
-  { name: "Maria Souza", email: "maria@example.com", phone: "(44) 98888-0002" },
-];
 
 const WEEKDAYS = [1, 2, 3, 4, 5];
 
@@ -60,11 +52,7 @@ const DEMO_GYMS = [
 ];
 
 export async function demoSeeder(dataSource: DataSource, admin: User): Promise<void> {
-  const users = dataSource.getRepository(User);
-  if (await users.existsBy({ email: DEMO_USERS[0].email })) return;
-
-  const passwordHash = await bcrypt.hash(DEMO_PASSWORD, 10);
-  const [joao, maria] = await users.save(DEMO_USERS.map((user) => users.create({ ...user, passwordHash, role: Role.USER })));
+  if (await dataSource.getRepository(Gym).exists()) return;
 
   const gyms: { id: string; openDays: number[] }[] = [];
   for (const { gym, hours } of DEMO_GYMS) {
@@ -85,16 +73,16 @@ export async function demoSeeder(dataSource: DataSource, admin: User): Promise<v
     data: { gymId: gyms[1].id, date: addDays(today(), 14), closed: true, opens: null, closes: null, reason: "Feriado municipal (exemplo)" },
   });
 
-  const bookings: [User, number, number, string, number, string][] = [
-    [joao, 0, 2, "09:00", 90, "Treino de basquete"],
-    [maria, 0, 3, "10:00", 60, "Aula de vôlei"],
-    [joao, 1, 2, "20:00", 60, "Pelada de futsal"],
-    [maria, 1, 4, "18:30", 90, "Campeonato interno de handebol"],
-    [maria, 2, 5, "09:00", 120, "Torneio de vôlei de praia"],
+  const bookings: [number, number, string, number, string][] = [
+    [0, 2, "09:00", 90, "Treino de basquete"],
+    [0, 3, "10:00", 60, "Aula de vôlei"],
+    [1, 2, "20:00", 60, "Pelada de futsal"],
+    [1, 4, "18:30", 90, "Campeonato interno de handebol"],
+    [2, 5, "09:00", 120, "Torneio de vôlei de praia"],
   ];
-  for (const [user, gymIndex, offset, start, duration, title] of bookings) {
+  for (const [gymIndex, offset, start, duration, title] of bookings) {
     await makeCreateReservationService().execute({
-      userId: user.id,
+      userId: admin.id,
       kind: ReservationKind.BOOKING,
       data: { gymId: gyms[gymIndex].id, date: openDay(gymIndex, offset), start, duration, title, notes: "" },
     });

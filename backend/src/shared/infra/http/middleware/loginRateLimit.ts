@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 
-const MAXIMO_TENTATIVAS = 5;
-const JANELA_MS = 15 * 60_000;
+const MAXIMO_TENTATIVAS = 20;
+const JANELA_MS = 5 * 60_000;
 
 const tentativas = new Map<string, { falhas: number; liberaEm: number }>();
 
