@@ -1,4 +1,3 @@
-import type { ReservationStatus } from "../types";
 import { addDays, formatTime, isValidDate } from "./time";
 
 export function dateLabel(date: string, options?: Intl.DateTimeFormatOptions): string {
@@ -25,9 +24,3 @@ export function dateStrip(date: string): string[] {
 }
 
 export const weekdays = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
-
-export const statusLabel: Record<ReservationStatus, string> = {
-  CONFIRMED: "Confirmada",
-  CANCELLED: "Cancelada",
-  COMPLETED: "Concluída",
-};
