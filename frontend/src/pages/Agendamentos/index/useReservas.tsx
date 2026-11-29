@@ -4,19 +4,17 @@ import { useAuth } from "../../../contexts/AuthProvider";
 import { useAppMessage } from "../../../contexts/MessageProvider";
 import { findGyms } from "../../../services/gymService";
 import { cancelReservation, findReservations } from "../../../services/reservationService";
-import type { Gym, Paginated, Reservation, ReservationKind } from "../../../types";
+import type { Gym, Paginated, Reservation } from "../../../types";
 import { getApiErrorMessage } from "../../../utils/apiError";
 import { initialFilters, type ReservationListFilters } from "../shared/interface";
 
 const vazio: Paginated<Reservation> = { data: [], meta: { page: 1, limit: 10, total: 0 } };
 
-export function useReservas(kind: ReservationKind, fixedGymId?: string) {
+export function useReservas() {
   const { isAdmin } = useAuth();
   const message = useAppMessage();
   const navigate = useNavigate();
-  const blocks = kind === "BLOCK";
-  const [startFilters] = useState<ReservationListFilters>(() => ({ ...initialFilters, gymId: fixedGymId ?? "" }));
-  const [filters, setFilters] = useState(startFilters);
+  const [filters, setFilters] = useState<ReservationListFilters>(initialFilters);
   const [page, setPage] = useState(1);
   const [result, setResult] = useState(vazio);
   const [gyms, setGyms] = useState<Gym[]>([]);
@@ -28,11 +26,11 @@ export function useReservas(kind: ReservationKind, fixedGymId?: string) {
 
   const loadReservations = useCallback(() => {
     setLoading(true);
-    return findReservations(kind, { ...filters, page })
+    return findReservations("BOOKING", { ...filters, page })
       .then(setResult)
       .catch((error) => message.error(getApiErrorMessage(error, "Não foi possível carregar as reservas.")))
       .finally(() => setLoading(false));
-  }, [filters, kind, message, page]);
+  }, [filters, message, page]);
 
   useEffect(() => {
     void loadReservations();
@@ -45,8 +43,8 @@ export function useReservas(kind: ReservationKind, fixedGymId?: string) {
   const handleCancel = async () => {
     setBusy(true);
     try {
-      await cancelReservation(kind, canceling!.id);
-      message.success(blocks ? "Bloqueio liberado." : "Reserva cancelada.");
+      await cancelReservation("BOOKING", canceling!.id);
+      message.success("Reserva cancelada.");
       setCanceling(undefined);
       await loadReservations();
     } catch (error) {
@@ -62,9 +60,6 @@ export function useReservas(kind: ReservationKind, fixedGymId?: string) {
   };
 
   return {
-    kind,
-    blocks,
-    fixedGym: Boolean(fixedGymId),
     isAdmin,
     filters,
     result,
@@ -73,7 +68,7 @@ export function useReservas(kind: ReservationKind, fixedGymId?: string) {
     detail,
     canceling,
     busy,
-    canClearFilters: JSON.stringify(filters) !== JSON.stringify(startFilters),
+    canClearFilters: JSON.stringify(filters) !== JSON.stringify(initialFilters),
     isEditable: (reservation: Reservation) => reservation.status === "CONFIRMED" && reservation.startsAt > now,
     updateFilter,
     setPage,
@@ -82,11 +77,10 @@ export function useReservas(kind: ReservationKind, fixedGymId?: string) {
     handleCancel,
     handleClearFilters: () => {
       setPage(1);
-      setFilters(startFilters);
+      setFilters(initialFilters);
     },
-    handleCreate: () => navigate(blocks ? `/bloqueios/novo${fixedGymId ? `?ginasio=${fixedGymId}` : ""}` : "/agendamentos/novo"),
     handleEdit: (reservation: Reservation) =>
-      navigate(blocks ? `/bloqueios/${reservation.id}/editar` : `/agendamentos/${reservation.id}/editar`),
+      navigate(`/agendamentos/${reservation.id}/editar`),
   };
 }
 

@@ -22,6 +22,7 @@ export async function findReservations(kind: ReservationKind, filters: Reservati
     status: filters.status || undefined,
     mine: filters.mine || undefined,
     page: filters.page,
+    limit: filters.limit,
   };
   const { data } = await api.get<Paginated<Reservation>>(basePath(kind), { params });
   return data;

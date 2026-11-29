@@ -4,7 +4,6 @@ import { Loading } from "../../../components/Loading";
 import { PageHeader } from "../../../components/PageHeader";
 import { Panel } from "../../../components/Panel";
 import type { GymSchedule } from "../../../types";
-import { BloqueiosGinasio } from "../@components/BloqueiosGinasio";
 import { ExcecoesGinasio } from "../@components/ExcecoesGinasio";
 import { JornadaSemanal } from "../@components/JornadaSemanal";
 import { useJornadaSemanal } from "../@components/useJornadaSemanal";
@@ -16,8 +15,14 @@ function FuncionamentoContent({ schedule, ...props }: { schedule: GymSchedule } 
   return (
     <div className="flex flex-col gap-4">
       <JornadaSemanal state={jornada} busy={props.busy} onSave={() => void props.handleSaveHours(jornada.toWeeklyHours())} />
-      <ExcecoesGinasio exceptions={schedule.exceptions} busy={props.busy} onSave={props.handleSaveException} onDelete={props.handleDeleteException} />
-      <BloqueiosGinasio gymId={schedule.gym.id} />
+      <ExcecoesGinasio
+        exceptions={schedule.exceptions}
+        blocks={props.blocks}
+        busy={props.busy}
+        onSave={props.handleSaveException}
+        onDeleteException={props.handleDeleteException}
+        onReleaseBlock={props.handleReleaseBlock}
+      />
     </div>
   );
 }

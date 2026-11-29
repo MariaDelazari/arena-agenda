@@ -91,6 +91,7 @@ export interface ReservationFilters {
   status?: ReservationStatus | "";
   mine?: boolean;
   page?: number;
+  limit?: number;
 }
 
 export type SlotState = "available" | "occupied" | "blocked" | "unavailable";

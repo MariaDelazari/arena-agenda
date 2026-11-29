@@ -26,7 +26,7 @@ export function describeNotice(notice: DashboardNotice): NoticeView {
       tone: "info",
       title: notice.title,
       description: `${notice.gymName} · ${shortDate(notice.date)}, ${timeRange(notice.starts, notice.ends)}`,
-      link: "/bloqueios",
+      link: "/funcionamento",
     };
   }
   return notice.closed
