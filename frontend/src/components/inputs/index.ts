@@ -6,6 +6,7 @@ export { SearchInput } from "./SearchInput";
 export { Segmented } from "./Segmented";
 export { SelectInput } from "./SelectInput";
 export { SwitchInput } from "./SwitchInput";
+export { TagsInput } from "./TagsInput";
 export { TextAreaInput } from "./TextAreaInput";
 export { TextInput } from "./TextInput";
 export { TimeSelect } from "./TimeSelect";

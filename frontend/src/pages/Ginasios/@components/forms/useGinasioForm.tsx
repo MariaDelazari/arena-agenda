@@ -7,20 +7,14 @@ import type { Gym, GymPayload } from "../../../../types";
 import { getApiErrorMessage } from "../../../../utils/apiError";
 import type { GinasioFormValues } from "../../shared/interface";
 
-const toList = (text: string) =>
-  text
-    .split(",")
-    .map((value) => value.trim())
-    .filter(Boolean);
-
 function toFormValues(gym?: Gym): GinasioFormValues {
   return {
     name: gym?.name ?? "",
     address: gym?.address ?? "",
     description: gym?.description ?? "",
     capacity: gym?.capacity?.toString() ?? "",
-    sports: gym?.sports.join(", ") ?? "",
-    resources: gym?.resources.join(", ") ?? "",
+    sports: gym?.sports ?? [],
+    resources: gym?.resources ?? [],
     durations: (gym?.durations ?? [60, 90, 120]).map(String),
     minLeadMinutes: gym?.minLeadMinutes ?? 1440,
     maxLeadDays: gym?.maxLeadDays ?? 60,
@@ -36,8 +30,6 @@ function toPayload(values: GinasioFormValues): GymPayload {
     address: values.address.trim(),
     description: values.description.trim(),
     capacity: values.capacity ? Number(values.capacity) : null,
-    sports: toList(values.sports),
-    resources: toList(values.resources),
     durations: values.durations.map(Number).sort((a, b) => a - b),
   };
 }
