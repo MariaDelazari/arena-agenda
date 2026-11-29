@@ -14,6 +14,7 @@ export function useGinasios() {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState<GinasioStatusFilter>("");
   const [gyms, setGyms] = useState<Gym[]>([]);
+  const [allGyms, setAllGyms] = useState<Gym[]>([]);
   const [loading, setLoading] = useState(true);
   const [deleting, setDeleting] = useState<Gym>();
   const [busy, setBusy] = useState(false);
@@ -26,9 +27,15 @@ export function useGinasios() {
       .finally(() => setLoading(false));
   }, [message, search, status]);
 
+  const loadAllGyms = useCallback(() => findGyms().then(setAllGyms).catch(() => setAllGyms([])), []);
+
   useEffect(() => {
     void loadGyms();
   }, [loadGyms]);
+
+  useEffect(() => {
+    void loadAllGyms();
+  }, [loadAllGyms]);
 
   const handleDelete = async () => {
     setBusy(true);
@@ -36,7 +43,7 @@ export function useGinasios() {
       await deleteGym(deleting!.id);
       message.success("Ginásio excluído.");
       setDeleting(undefined);
-      await loadGyms();
+      await Promise.all([loadGyms(), loadAllGyms()]);
     } catch (error) {
       message.error(getApiErrorMessage(error, "Não foi possível excluir o ginásio."));
     } finally {
@@ -49,7 +56,13 @@ export function useGinasios() {
     search,
     status,
     gyms,
+    allGyms,
     loading,
+    canClearFilters: Boolean(search || status),
+    handleClearFilters: () => {
+      setSearch("");
+      setStatus("");
+    },
     deleting,
     busy,
     setSearch,
