@@ -14,7 +14,7 @@ export function hashToken(token: string): string {
 }
 
 function sign(userId: string, typ: TokenType, expiresIn: number): string {
-  return jwt.sign({ typ }, jwtConfig.secret, { subject: userId, expiresIn, jwtid: randomUUID() });
+  return jwt.sign({ typ, ims: Date.now() }, jwtConfig.secret, { subject: userId, expiresIn, jwtid: randomUUID() });
 }
 
 export function createTokens(userId: string): ITokens {
@@ -24,11 +24,11 @@ export function createTokens(userId: string): ITokens {
   };
 }
 
-export function verifyToken(token: string | undefined, typ: TokenType): string | null {
+export function verifyToken(token: string | undefined, typ: TokenType): { userId: string; issuedAt: number } | null {
   if (!token) return null;
   try {
     const payload = jwt.verify(token, jwtConfig.secret) as jwt.JwtPayload;
-    return payload.typ === typ && payload.sub ? payload.sub : null;
+    return payload.typ === typ && payload.sub ? { userId: payload.sub, issuedAt: Number(payload.ims ?? (payload.iat ?? 0) * 1000) } : null;
   } catch {
     return null;
   }

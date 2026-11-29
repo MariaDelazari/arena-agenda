@@ -18,7 +18,7 @@ export class RefreshSessionService {
     const { userRepository, sessionRepository, createSessionService } = this.deps;
     const expired = new AppError("Sessão expirada. Entre novamente.", 401);
 
-    const userId = verifyToken(refreshToken, "refresh");
+    const userId = verifyToken(refreshToken, "refresh")?.userId;
     if (!userId) throw expired;
 
     const tokenHash = hashToken(refreshToken!);

@@ -1,5 +1,3 @@
-import { hasPermission } from "@/modules/permission_groups/domain/utils/hasPermission";
-import { Permissions } from "@/modules/permission_groups/domain/enums/Permissions";
 import type { Request, Response } from "express";
 import { idParamsSchema } from "@/shared/infra/http/schemas/idParamsSchema";
 import type { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
@@ -57,7 +55,7 @@ export class ReservationController {
   async create(request: Request, response: Response): Promise<Response> {
     const kind = kindOf(response);
     const data = parseBody(kind, request.body);
-    const { reservation } = await makeCreateReservationService().execute({ userId: request.user.id, canBookOutsideHours: hasPermission(request.user, Permissions.AGENDAMENTOS_FORA_DO_HORARIO), kind, data });
+    const { reservation } = await makeCreateReservationService().execute({ actor: request.user, kind, data });
     return response.status(201).json(ReservationViewModel.toHTTP(reservation));
   }
 

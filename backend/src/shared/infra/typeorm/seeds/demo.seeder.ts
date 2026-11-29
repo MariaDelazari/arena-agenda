@@ -2,6 +2,7 @@ import type { DataSource } from "typeorm";
 import { makeCreateGymService, makeSaveDateExceptionService, makeUpdateWeeklyHoursService } from "@/modules/gyms/infra/factories/makeGymServices";
 import { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
 import { makeCreateReservationService } from "@/modules/reservations/infra/factories/makeReservationServices";
+import { ALL_PERMISSIONS } from "@/modules/permission_groups/domain/enums/Permissions";
 import { Gym } from "@/modules/gyms/infra/typeorm/entities/Gym";
 import { User } from "@/modules/users/infra/typeorm/entities/User";
 import { addDays, today, weekday } from "@/shared/utils/time";
@@ -54,6 +55,8 @@ const DEMO_GYMS = [
 export async function demoSeeder(dataSource: DataSource, admin: User): Promise<void> {
   if (await dataSource.getRepository(Gym).exists()) return;
 
+  const actor = { id: admin.id, personId: admin.personId, name: admin.person.name, email: admin.email, permissions: ALL_PERMISSIONS };
+
   const gyms: { id: string; openDays: number[] }[] = [];
   for (const { gym, hours } of DEMO_GYMS) {
     const data = { ...gym, active: true, minLeadMinutes: 1440, maxLeadDays: 60, cancelLeadMinutes: 120 };
@@ -82,16 +85,14 @@ export async function demoSeeder(dataSource: DataSource, admin: User): Promise<v
   ];
   for (const [gymIndex, offset, start, duration, title] of bookings) {
     await makeCreateReservationService().execute({
-      userId: admin.id,
-      canBookOutsideHours: true,
+      actor,
       kind: ReservationKind.BOOKING,
       data: { gymId: gyms[gymIndex].id, date: openDay(gymIndex, offset), start, duration, title, notes: "" },
     });
   }
 
   await makeCreateReservationService().execute({
-    userId: admin.id,
-    canBookOutsideHours: true,
+    actor,
     kind: ReservationKind.BLOCK,
     data: { gymId: gyms[0].id, date: openDay(0, 6), start: "14:00", end: "17:00", title: "Manutenção do piso", notes: "Bloqueio de exemplo." },
   });

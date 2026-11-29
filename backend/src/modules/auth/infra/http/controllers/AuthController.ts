@@ -9,8 +9,10 @@ import {
   makeCreateSessionService,
   makeLogoutService,
   makeRefreshSessionService,
+  makeRequestPasswordResetService,
+  makeResetPasswordService,
 } from "@/modules/auth/infra/factories/makeAuthServices";
-import { loginBodySchema, registerBodySchema } from "@/modules/auth/infra/schemas/authSchemas";
+import { esqueciSenhaBodySchema, loginBodySchema, redefinirSenhaBodySchema, registerBodySchema } from "@/modules/auth/infra/schemas/authSchemas";
 import { clearAuthCookies, REFRESH_COOKIE, setAuthCookies } from "../cookies";
 
 async function toSessionUser(user: User) {
@@ -46,6 +48,19 @@ export class AuthController {
 
   async logout(request: Request, response: Response): Promise<Response> {
     await makeLogoutService().execute({ refreshToken: request.cookies[REFRESH_COOKIE] });
+    clearAuthCookies(response);
+    return response.status(204).end();
+  }
+
+  async forgotPassword(request: Request, response: Response): Promise<Response> {
+    const { email } = esqueciSenhaBodySchema.parse(request.body);
+    await makeRequestPasswordResetService().execute({ email });
+    return response.status(204).end();
+  }
+
+  async resetPassword(request: Request, response: Response): Promise<Response> {
+    const { token, password } = redefinirSenhaBodySchema.parse(request.body);
+    await makeResetPasswordService().execute({ token, password });
     clearAuthCookies(response);
     return response.status(204).end();
   }

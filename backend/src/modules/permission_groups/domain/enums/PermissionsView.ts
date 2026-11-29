@@ -29,6 +29,11 @@ export const permissionsGroups = [
     permissions: [{ key: Permissions.FUNCIONAMENTO_CONFIGURAR, name: "Configurar jornada, exceções e bloqueios" }],
   },
   {
+    key: "pessoas",
+    name: "Pessoas",
+    permissions: [{ key: Permissions.PESSOAS_VISUALIZAR, name: "Ver o cadastro geral de pessoas" }],
+  },
+  {
     key: "funcionarios",
     name: "Funcionários",
     permissions: [

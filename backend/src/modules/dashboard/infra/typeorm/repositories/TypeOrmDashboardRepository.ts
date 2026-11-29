@@ -12,11 +12,13 @@ import type { IDashboardRepository } from "@/modules/dashboard/domain/repositori
 export class TypeOrmDashboardRepository implements IDashboardRepository {
   listReservationsOfDay(date: string): Promise<DayReservation[]> {
     return postgresConnection.query(
-      `SELECT r.id, r.kind, r.starts, r.ends, r.title, r.outside_hours AS "outsideHours", g.name AS "gymName", p.name AS "userName"
+      `SELECT r.id, r.kind, r.starts, r.ends, r.title, r.outside_hours AS "outsideHours", g.name AS "gymName", coalesce(cp.name, p.name) AS "userName"
          FROM reservations r
          JOIN gyms g ON g.id = r.gym_id
          JOIN users u ON u.id = r.user_id
          JOIN people p ON p.id = u.person_id
+         LEFT JOIN clients c ON c.id = r.client_id
+         LEFT JOIN people cp ON cp.id = c.person_id
         WHERE r.status = 'CONFIRMED' AND r.date = $1
         ORDER BY r.starts, g.name`,
       [date],

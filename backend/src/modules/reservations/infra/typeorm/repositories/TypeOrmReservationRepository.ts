@@ -20,7 +20,7 @@ export class TypeOrmReservationRepository implements IReservationRepository {
     return repository.save(repository.create(data));
   }
 
-  async findAll({ kind, userId, gymId, date, status, search, page, limit }: IFilterReservationsDto): Promise<IPaginatedResult<Reservation>> {
+  async findAll({ kind, owner, gymId, date, status, search, page, limit }: IFilterReservationsDto): Promise<IPaginatedResult<Reservation>> {
     const now = new Date();
     const statusFilter: FindOptionsWhere<Reservation> =
       status === ReservationStatus.CANCELLED
@@ -30,19 +30,17 @@ export class TypeOrmReservationRepository implements IReservationRepository {
           : status === ReservationStatus.COMPLETED
             ? { status: confirmed, endsAt: LessThanOrEqual(now) }
             : {};
-    const base: FindOptionsWhere<Reservation> = {
-      kind,
-      ...statusFilter,
-      ...(userId && { userId }),
-      ...(gymId && { gymId }),
-      ...(date && { date }),
-    };
+    const base: FindOptionsWhere<Reservation> = { kind, ...statusFilter, ...(gymId && { gymId }), ...(date && { date }) };
+    const owners: FindOptionsWhere<Reservation>[] = owner ? [{ userId: owner.userId }, { client: { personId: owner.personId } }] : [{}];
     const term = search ? ILike(`%${search}%`) : undefined;
-    const where = term ? [{ ...base, title: term }, { ...base, gym: { name: term } }, { ...base, user: { person: { name: term } } }] : base;
+    const matches: FindOptionsWhere<Reservation>[] = term
+      ? [{ title: term }, { gym: { name: term } }, { user: { person: { name: term } } }, { client: { person: { name: term } } }]
+      : [{}];
+    const where = owners.flatMap((ownerFilter) => matches.map((match) => ({ ...base, ...ownerFilter, ...match })));
 
     const [data, total] = await this.getRepository().findAndCount({
       where,
-      relations: { gym: true, user: true },
+      relations: { gym: true, user: true, client: true },
       order: { date: "DESC", starts: "DESC" },
       skip: (page - 1) * limit,
       take: limit,
@@ -51,7 +49,7 @@ export class TypeOrmReservationRepository implements IReservationRepository {
   }
 
   findById(id: string, manager?: EntityManager): Promise<Reservation | null> {
-    return this.getRepository(manager).findOne({ where: { id }, relations: { gym: true, user: true } });
+    return this.getRepository(manager).findOne({ where: { id }, relations: { gym: true, user: true, client: true } });
   }
 
   findConfirmedByGymBetween(gymId: string, from: string, to: string): Promise<Reservation[]> {

@@ -20,7 +20,8 @@ export class FindReservationByIdService {
 
     if (!reservation || reservation.kind !== kind) throw new AppError("Agendamento não encontrado.", 404);
 
-    if (!hasPermission(user, Permissions.AGENDAMENTOS_GERENCIAR) && reservation.userId !== user.id) {
+    const owner = reservation.userId === user.id || reservation.client?.personId === user.personId;
+    if (!hasPermission(user, Permissions.AGENDAMENTOS_GERENCIAR) && !owner) {
       throw new AppError("Você não tem acesso a este agendamento.", 403);
     }
 

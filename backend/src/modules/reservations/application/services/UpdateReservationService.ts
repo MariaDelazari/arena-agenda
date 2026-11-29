@@ -11,6 +11,7 @@ import { assertCanChangeReservation } from "@/modules/reservations/domain/utils/
 import type { IReservationRequestDto } from "../dto/IReservationDto";
 import type { FindReservationByIdService } from "./FindReservationByIdService";
 import type { PrepareReservationService } from "./PrepareReservationService";
+import type { ResolveReservationClientService } from "./ResolveReservationClientService";
 
 interface IDependencies {
   reservationRepository: IReservationRepository;
@@ -18,6 +19,7 @@ interface IDependencies {
   auditEventRepository: IAuditEventRepository;
   findReservationById: FindReservationByIdService;
   prepareReservation: PrepareReservationService;
+  resolveClient: ResolveReservationClientService;
 }
 
 interface IRequest {
@@ -31,7 +33,7 @@ export class UpdateReservationService {
   constructor(private readonly deps: IDependencies) {}
 
   async execute({ user, id, kind, data }: IRequest): Promise<{ reservation: Reservation }> {
-    const { reservationRepository, occupiedSlotRepository, auditEventRepository, findReservationById, prepareReservation } = this.deps;
+    const { reservationRepository, occupiedSlotRepository, auditEventRepository, findReservationById, prepareReservation, resolveClient } = this.deps;
 
     await reservationRepository.runInTransaction(async (manager) => {
       const { reservation } = await findReservationById.execute({ user, id, kind }, manager);
@@ -45,8 +47,9 @@ export class UpdateReservationService {
       await occupiedSlotRepository.release(id, manager);
       const interval = await prepareReservation.execute({ kind, data, canBookOutsideHours: hasPermission(user, Permissions.AGENDAMENTOS_FORA_DO_HORARIO), excludeId: id }, manager);
 
-      const { gym: _gym, user: _user, ...current } = reservation;
-      const updated = { ...current, ...interval, gymId: data.gymId, date: data.date, title: data.title, notes: data.notes, outsideHours: Boolean(data.outsideHours) };
+      const { gym: _gym, user: _user, client: _client, ...current } = reservation;
+      const clientId = data.clientId !== undefined && reservation.kind === "BOOKING" ? await resolveClient.execute({ actor: user, clientId: data.clientId }, manager) : reservation.clientId;
+      const updated = { ...current, ...interval, clientId, gymId: data.gymId, date: data.date, title: data.title, notes: data.notes, outsideHours: Boolean(data.outsideHours) };
       await reservationRepository.save(updated, manager);
       await occupiedSlotRepository.occupy(updated, manager);
       await auditEventRepository.create(

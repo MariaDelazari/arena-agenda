@@ -10,6 +10,8 @@ export enum Permissions {
 
   FUNCIONAMENTO_CONFIGURAR = "funcionamento.configurar",
 
+  PESSOAS_VISUALIZAR = "pessoas.visualizar",
+
   FUNCIONARIOS_VISUALIZAR = "funcionarios.visualizar",
   FUNCIONARIOS_CRIAR = "funcionarios.criar",
   FUNCIONARIOS_EDITAR = "funcionarios.editar",

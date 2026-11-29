@@ -3,6 +3,7 @@ import pg from "pg";
 import { DataSource } from "typeorm";
 import { env } from "@/config/envConfig";
 import { AuditEvent } from "@/modules/audit/infra/typeorm/entities/AuditEvent";
+import { PasswordReset } from "@/modules/auth/infra/typeorm/entities/PasswordReset";
 import { Session } from "@/modules/auth/infra/typeorm/entities/Session";
 import { Client } from "@/modules/clients/infra/typeorm/entities/Client";
 import { Employee } from "@/modules/employees/infra/typeorm/entities/Employee";
@@ -25,7 +26,7 @@ export const postgresConnection = new DataSource({
   username: env.POSTGRES_USER,
   password: env.POSTGRES_PASSWORD,
   database: env.POSTGRES_DB,
-  entities: [Person, User, PermissionGroup, Employee, Client, Sponsor, Session, Gym, WeeklyHour, DateException, Reservation, OccupiedSlot, AuditEvent],
+  entities: [Person, User, PermissionGroup, Employee, Client, Sponsor, Session, PasswordReset, Gym, WeeklyHour, DateException, Reservation, OccupiedSlot, AuditEvent],
   migrations: ["./src/shared/infra/typeorm/migrations/*.ts"],
   migrationsRun: true,
   extra: { options: `-c timezone=${env.TZ}` },

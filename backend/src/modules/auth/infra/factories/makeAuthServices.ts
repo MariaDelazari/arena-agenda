@@ -3,6 +3,10 @@ import { AuthenticateService } from "@/modules/auth/application/services/Authent
 import { CreateSessionService } from "@/modules/auth/application/services/CreateSessionService";
 import { LogoutService } from "@/modules/auth/application/services/LogoutService";
 import { RefreshSessionService } from "@/modules/auth/application/services/RefreshSessionService";
+import { RequestPasswordResetService } from "@/modules/auth/application/services/RequestPasswordResetService";
+import { ResetPasswordService } from "@/modules/auth/application/services/ResetPasswordService";
+import { makeAuditEventRepository } from "@/modules/audit/infra/factories/makeAuditEventRepository";
+import { makePasswordResetRepository } from "./makePasswordResetRepository";
 import { makeSessionRepository } from "./makeSessionRepository";
 
 export function makeCreateSessionService() {
@@ -23,4 +27,17 @@ export function makeRefreshSessionService() {
 
 export function makeLogoutService() {
   return new LogoutService(makeSessionRepository());
+}
+
+export function makeRequestPasswordResetService() {
+  return new RequestPasswordResetService(makeUserRepository(), makePasswordResetRepository());
+}
+
+export function makeResetPasswordService() {
+  return new ResetPasswordService({
+    userRepository: makeUserRepository(),
+    passwordResetRepository: makePasswordResetRepository(),
+    sessionRepository: makeSessionRepository(),
+    auditEventRepository: makeAuditEventRepository(),
+  });
 }

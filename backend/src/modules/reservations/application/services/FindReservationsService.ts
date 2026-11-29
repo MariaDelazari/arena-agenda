@@ -8,14 +8,14 @@ import type { IFilterReservationsDto } from "../dto/IFilterReservationsDto";
 interface IRequest {
   user: Express.Request["user"];
   onlyMine: boolean;
-  filter: Omit<IFilterReservationsDto, "userId">;
+  filter: Omit<IFilterReservationsDto, "owner">;
 }
 
 export class FindReservationsService {
   constructor(private readonly reservationRepository: IReservationRepository) {}
 
   async execute({ user, onlyMine, filter }: IRequest): Promise<IPaginatedResult<Reservation>> {
-    const userId = !hasPermission(user, Permissions.AGENDAMENTOS_GERENCIAR) || onlyMine ? user.id : undefined;
-    return this.reservationRepository.findAll({ ...filter, userId });
+    const restricted = !hasPermission(user, Permissions.AGENDAMENTOS_GERENCIAR) || onlyMine;
+    return this.reservationRepository.findAll({ ...filter, owner: restricted ? { userId: user.id, personId: user.personId } : undefined });
   }
 }

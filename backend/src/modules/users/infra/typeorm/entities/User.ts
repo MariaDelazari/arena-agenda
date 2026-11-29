@@ -20,6 +20,9 @@ export class User extends EntityDefault implements UserModel {
   @Column({ name: "password_hash", type: "varchar", length: 100 })
   passwordHash: string;
 
+  @Column({ name: "password_changed_at", type: "timestamptz", nullable: true })
+  passwordChangedAt: Date | null;
+
   @Column({ name: "active", type: "boolean", default: true })
   active: boolean;
 }

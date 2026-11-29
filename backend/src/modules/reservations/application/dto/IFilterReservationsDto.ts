@@ -4,7 +4,7 @@ import type { IPaginationDto } from "@/shared/dto/IPaginationDto";
 
 export interface IFilterReservationsDto extends IPaginationDto {
   kind: ReservationKind;
-  userId?: string;
+  owner?: { userId: string; personId: string };
   gymId?: string;
   date?: string;
   status?: ReservationStatus;

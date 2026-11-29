@@ -9,6 +9,7 @@ export interface IReservationRequestDto {
   title: string;
   notes: string;
   outsideHours?: boolean;
+  clientId?: string | null;
 }
 
 export interface IDaySummaryDto {
@@ -20,5 +21,5 @@ export interface IDaySummaryDto {
 
 export type IReservationIntervalDto = Pick<Reservation, "starts" | "ends" | "startsAt" | "endsAt">;
 
-export type ICreateReservationDto = Pick<Reservation, "gymId" | "userId" | "kind" | "date" | "title" | "notes" | "outsideHours"> &
+export type ICreateReservationDto = Pick<Reservation, "gymId" | "userId" | "clientId" | "kind" | "date" | "title" | "notes" | "outsideHours"> &
   IReservationIntervalDto;

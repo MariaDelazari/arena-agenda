@@ -29,6 +29,7 @@ export class ChangePasswordService {
 
     assertSenhaForte(newPassword);
     user.passwordHash = await bcrypt.hash(newPassword, 10);
+    user.passwordChangedAt = new Date();
 
     await this.userRepository.runInTransaction(async (manager) => {
       await this.userRepository.save(user, manager);

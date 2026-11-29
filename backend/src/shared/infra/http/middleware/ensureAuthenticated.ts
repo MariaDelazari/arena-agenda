@@ -4,11 +4,12 @@ import { ACCESS_COOKIE } from "@/modules/auth/infra/http/cookies";
 import { makeUserRepository } from "@/modules/users/infra/factories/makeUserRepository";
 
 export async function ensureAuthenticated(request: Request, response: Response, next: NextFunction) {
-  const userId = verifyToken(request.cookies[ACCESS_COOKIE], "access");
+  const token = verifyToken(request.cookies[ACCESS_COOKIE], "access");
   const repository = makeUserRepository();
-  const user = userId ? await repository.findById(userId) : null;
+  const user = token ? await repository.findById(token.userId) : null;
+  const revoked = user?.passwordChangedAt && token!.issuedAt < user.passwordChangedAt.getTime();
 
-  if (!user?.active) {
+  if (!user?.active || revoked) {
     return response.status(401).json({ status: "error", message: "Token inválido ou expirado." });
   }
 

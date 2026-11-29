@@ -6,6 +6,7 @@ export class User {
   person: Person;
   email: string;
   passwordHash: string;
+  passwordChangedAt: Date | null;
   active: boolean;
   createdAt: Date;
   updatedAt: Date;

@@ -18,6 +18,13 @@ const zodSchema = z.object({
   JWT_SECRET: z.union([z.literal(""), z.string().min(32, "Use um JWT_SECRET com pelo menos 32 caracteres.")]).default(""),
   CORS: z.string().default("http://localhost:5173"),
   COOKIE_SECURE: flag,
+  APP_URL: z.url().default("http://localhost:8081"),
+  SMTP_HOST: z.string().default(""),
+  SMTP_PORT: z.coerce.number().int().default(587),
+  SMTP_SECURE: z.enum(["true", "false"]).default("false").transform((value) => value === "true"),
+  SMTP_USER: z.string().default(""),
+  SMTP_PASSWORD: z.string().default(""),
+  SMTP_FROM: z.string().default("Arena Fácil <nao-responda@arenafacil.local>"),
 });
 
 const _env = zodSchema.safeParse(process.env);

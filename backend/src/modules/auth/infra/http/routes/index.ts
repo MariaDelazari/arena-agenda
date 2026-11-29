@@ -10,6 +10,8 @@ authRoutes.post("/register", authController.register);
 authRoutes.post("/login", loginRateLimit, authController.authenticate);
 authRoutes.post("/refresh", authController.refresh);
 authRoutes.post("/logout", authController.logout);
+authRoutes.post("/forgot-password", authController.forgotPassword);
+authRoutes.post("/reset-password", authController.resetPassword);
 authRoutes.get("/me", ensureAuthenticated, authController.me);
 
 export { authRoutes };

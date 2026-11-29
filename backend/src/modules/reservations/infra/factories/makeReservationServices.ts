@@ -1,3 +1,4 @@
+import { makeClientRepository } from "@/modules/clients/infra/factories/makeClientRepository";
 import { makeAuditEventRepository } from "@/modules/audit/infra/factories/makeAuditEventRepository";
 import { makeFindGymByIdService, makeFindGymsService, makeFindOperatingWindowsService } from "@/modules/gyms/infra/factories/makeGymServices";
 import { CancelReservationService } from "@/modules/reservations/application/services/CancelReservationService";
@@ -11,6 +12,7 @@ import { FindReservationHistoryService } from "@/modules/reservations/applicatio
 import { FindReservationsService } from "@/modules/reservations/application/services/FindReservationsService";
 import { FindWeekScheduleService } from "@/modules/reservations/application/services/FindWeekScheduleService";
 import { PrepareReservationService } from "@/modules/reservations/application/services/PrepareReservationService";
+import { ResolveReservationClientService } from "@/modules/reservations/application/services/ResolveReservationClientService";
 import { UpdateReservationService } from "@/modules/reservations/application/services/UpdateReservationService";
 import { makeOccupiedSlotRepository, makeReservationRepository } from "./makeReservationRepository";
 
@@ -39,7 +41,11 @@ export function makeFindReservationsService() {
 }
 
 export function makeCreateReservationService() {
-  return new CreateReservationService({ ...writeDependencies(), prepareReservation: makePrepareReservationService() });
+  return new CreateReservationService({
+    ...writeDependencies(),
+    prepareReservation: makePrepareReservationService(),
+    resolveClient: new ResolveReservationClientService(makeClientRepository()),
+  });
 }
 
 export function makeUpdateReservationService() {
@@ -47,6 +53,7 @@ export function makeUpdateReservationService() {
     ...writeDependencies(),
     findReservationById: makeFindReservationByIdService(),
     prepareReservation: makePrepareReservationService(),
+    resolveClient: new ResolveReservationClientService(makeClientRepository()),
   });
 }
 

@@ -1,6 +1,7 @@
 import { Check, Column, Entity, Index, JoinColumn, ManyToOne } from "typeorm";
 import { EntityDefault } from "@/shared/infra/typeorm/entities/EntityDefault";
 import { Gym } from "@/modules/gyms/infra/typeorm/entities/Gym";
+import { Client } from "@/modules/clients/infra/typeorm/entities/Client";
 import { User } from "@/modules/users/infra/typeorm/entities/User";
 import { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
 import { ReservationStatus } from "@/modules/reservations/domain/enums/ReservationStatus";
@@ -29,6 +30,13 @@ export class Reservation extends EntityDefault implements ReservationModel {
   @ManyToOne(() => User, { onDelete: "RESTRICT" })
   @JoinColumn({ name: "user_id" })
   user?: User;
+
+  @Column({ name: "client_id", type: "uuid", nullable: true })
+  clientId: string | null;
+
+  @ManyToOne(() => Client, { onDelete: "RESTRICT" })
+  @JoinColumn({ name: "client_id" })
+  client?: Client;
 
   @Column({ name: "kind", type: "varchar", length: 10 })
   kind: ReservationKind;
