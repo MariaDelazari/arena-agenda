@@ -1,6 +1,6 @@
 # Arena Fácil — gestão e agendamento de ginásios
 
-Aplicação web para gerenciamento e agendamento de ginásios esportivos públicos, desenvolvida conforme o artigo *Arena Fácil* (IFPR — Campus Umuarama). Clientes criam conta, consultam horários livres e gerenciam as próprias reservas. A equipe da prefeitura (funcionários) acessa o que o seu grupo de permissão libera: dashboard, agendamentos de todos, ginásios, funcionamento, pessoas (funcionários, clientes e patrocinadores) e grupos de permissão.
+Aplicação web para gerenciamento e agendamento de ginásios esportivos públicos, desenvolvida conforme o artigo *Arena Fácil* (IFPR — Campus Umuarama). Clientes criam conta pelo site (o acesso é liberado depois da aprovação da equipe), consultam horários livres e gerenciam as próprias reservas. A equipe da prefeitura (funcionários) acessa o que o seu grupo de permissão libera: dashboard, agendamentos de todos, ginásios, funcionamento, pessoas (funcionários, clientes e patrocinadores) e grupos de permissão.
 
 ## Tecnologias
 
@@ -47,6 +47,8 @@ O seed de demonstração (`SEED_DEMO=true`) cria três ginásios em Perobal/PR c
 | `JWT_SECRET`                                      | vazio                   | Assinatura dos tokens (mínimo de 32 caracteres). Vazio: a API gera um segredo temporário e as sessões caem a cada reinício |
 | `CORS`                                            | `http://localhost:8081` | Origens autorizadas a chamar a API diretamente             |
 | `COOKIE_SECURE`                                   | `true`                  | Cookies só por HTTPS (ou `localhost`)                      |
+| `APP_URL`                                         | `http://localhost:8081` | Endereço do site, usado no link de redefinição de senha    |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | vazio | Envio de email. Sem `SMTP_HOST`, o link de redefinição é escrito no log da API |
 | `SEED_DEMO`                                       | `true`                  | Cria os dados de demonstração                              |
 
 Os navegadores aceitam cookies `Secure` em `http://localhost`. Para acessar pelo IP da máquina sem HTTPS (ex.: `http://192.168.0.10:8081`), defina `COOKIE_SECURE=false`.
@@ -140,6 +142,8 @@ Tabelas: `people`, `employees`, `clients`, `sponsors`, `permission_groups`, `use
 
 - Senhas com hash bcrypt e regras de senha forte para novas senhas (mínimo de 8 caracteres, maiúscula, minúscula e caractere especial). A senha inicial do administrador do seed (`123456`) não segue essa regra e deve ser trocada.
 - Após 20 senhas incorretas para o mesmo email, o login fica bloqueado por 5 minutos.
+- Cadastros feitos pelo site ficam pendentes até um funcionário com a permissão `clientes.aprovar` aprovar. O login só informa a pendência quando a senha está correta.
+- Esqueci minha senha: link de uso único, válido por 30 minutos e guardado no banco apenas como hash; a resposta é a mesma para emails cadastrados ou não. Trocar ou redefinir a senha encerra as sessões e invalida os tokens de acesso já emitidos.
 - Token de acesso JWT (15 minutos) e refresh token JWT (7 dias), em cookies `HttpOnly`, `Secure` e `SameSite=Strict`. O refresh token é rotacionado a cada uso e armazenado no banco somente como hash; logout e troca de senha encerram as sessões.
 - Autorização verificada no servidor: cada rota exige a permissão correspondente do grupo do funcionário, e clientes acessam só as próprias reservas. O sistema não permite ficar sem um funcionário ativo que gerencie grupos de permissão.
 - CPF e CNPJ validados pelo dígito verificador.
@@ -157,11 +161,12 @@ Prefixo `/api`. Exceto `health` e as rotas públicas de `auth`, todas exigem aut
 
 | Rota                                           | Métodos                       | Acesso        |
 | ---------------------------------------------- | ----------------------------- | ------------- |
-| `/auth/register`, `/auth/login`, `/auth/refresh`, `/auth/logout` | POST         | Público       |
+| `/auth/register`, `/auth/login`, `/auth/refresh`, `/auth/logout`, `/auth/forgot-password`, `/auth/reset-password` | POST | Público |
 | `/auth/me`                                     | GET                           | Autenticado   |
 | `/users/me`, `/users/me/password`              | PATCH                         | Autenticado   |
 | `/employees`, `/employees/:id`                 | GET, POST, PUT                | `funcionarios.*` |
-| `/clients`, `/clients/:id`                     | GET, POST, PUT                | `clientes.*` |
+| `/clients`, `/clients/:id`, `/clients/:id/approve`, `/clients/:id/reject` | GET, POST, PUT, PATCH | `clientes.*` |
+| `/people`                                      | GET                           | `pessoas.visualizar` |
 | `/sponsors`, `/sponsors/:id`                   | GET, POST, PUT, DELETE        | `patrocinadores.*` |
 | `/permission-groups`, `/permission-groups/permissions`, `/permission-groups/:id` | GET, POST, PUT, DELETE | `grupos_permissao.*` |
 | `/gyms`, `/gyms/:id`, `/gyms/:id/schedule`     | GET                           | Autenticado   |
@@ -175,5 +180,4 @@ Prefixo `/api`. Exceto `health` e as rotas públicas de `auth`, todas exigem aut
 
 ## Limitações
 
-- Recuperação de senha por email não está implementada (exige um provedor de email).
 - Recorrência de reservas, pagamentos e listas de espera não fazem parte desta versão.
