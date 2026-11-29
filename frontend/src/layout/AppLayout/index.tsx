@@ -1,15 +1,19 @@
 import {
+  BriefcaseBusiness,
   CalendarDays,
   Clock3,
+  Contact,
+  HandHeart,
   LayoutDashboard,
   LogOut,
   type LucideIcon,
   Menu,
-  Users,
+  ShieldCheck,
   Warehouse,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
+import { PERMISSOES, type Permissao } from "../../constants/permissions";
 import { useAuth } from "../../contexts/AuthProvider";
 import { useAppMessage } from "../../contexts/MessageProvider";
 import { getApiErrorMessage } from "../../utils/apiError";
@@ -18,18 +22,32 @@ interface ItemMenu {
   to: string;
   label: string;
   icon: LucideIcon;
+  permission?: Permissao;
 }
 
-const DASHBOARD: ItemMenu = { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard };
-
-const MENU_PRINCIPAL: ItemMenu[] = [
-  { to: "/agendamentos", label: "Agendamentos", icon: CalendarDays },
-  { to: "/ginasios", label: "Ginásios", icon: Warehouse },
-];
-
-const MENU_ADMINISTRACAO: ItemMenu[] = [
-  { to: "/funcionamento", label: "Funcionamento", icon: Clock3 },
-  { to: "/usuarios", label: "Usuários", icon: Users },
+const MENU: { title?: string; items: ItemMenu[] }[] = [
+  {
+    items: [
+      { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard, permission: PERMISSOES.DASHBOARD_VISUALIZAR },
+      { to: "/agendamentos", label: "Agendamentos", icon: CalendarDays },
+      { to: "/ginasios", label: "Ginásios", icon: Warehouse },
+    ],
+  },
+  {
+    title: "Pessoas",
+    items: [
+      { to: "/funcionarios", label: "Funcionários", icon: BriefcaseBusiness, permission: PERMISSOES.FUNCIONARIOS_VISUALIZAR },
+      { to: "/clientes", label: "Clientes", icon: Contact, permission: PERMISSOES.CLIENTES_VISUALIZAR },
+      { to: "/patrocinadores", label: "Patrocinadores", icon: HandHeart, permission: PERMISSOES.PATROCINADORES_VISUALIZAR },
+    ],
+  },
+  {
+    title: "Administração",
+    items: [
+      { to: "/funcionamento", label: "Funcionamento", icon: Clock3, permission: PERMISSOES.FUNCIONAMENTO_CONFIGURAR },
+      { to: "/grupos-permissao", label: "Grupos de permissão", icon: ShieldCheck, permission: PERMISSOES.GRUPOS_PERMISSAO_VISUALIZAR },
+    ],
+  },
 ];
 
 function initials(name: string) {
@@ -38,7 +56,10 @@ function initials(name: string) {
 }
 
 export function AppLayout() {
-  const { user, isAdmin, signOut } = useAuth();
+  const { user, can, signOut } = useAuth();
+  const sections = MENU.map((section) => ({ ...section, items: section.items.filter((item) => !item.permission || can(item.permission)) })).filter(
+    (section) => section.items.length,
+  );
   const message = useAppMessage();
   const [menuAberto, setMenuAberto] = useState(false);
 
@@ -80,14 +101,12 @@ export function AppLayout() {
           </span>
         </Link>
         <nav aria-label="Menu" className="flex flex-1 flex-col gap-1 overflow-y-auto p-3">
-          {isAdmin && renderItem(DASHBOARD)}
-          {MENU_PRINCIPAL.map(renderItem)}
-          {isAdmin && (
-            <>
-              <span className="mt-5 mb-1 px-3 text-xs font-semibold tracking-wide text-white/50 uppercase">Administração</span>
-              {MENU_ADMINISTRACAO.map(renderItem)}
-            </>
-          )}
+          {sections.map((section) => (
+            <div key={section.title ?? "principal"} className="flex flex-col gap-1">
+              {section.title && <span className="mt-5 mb-1 px-3 text-xs font-semibold tracking-wide text-white/50 uppercase">{section.title}</span>}
+              {section.items.map(renderItem)}
+            </div>
+          ))}
         </nav>
         <div className="flex items-center gap-2 border-t border-white/10 p-3">
           <NavLink
@@ -98,7 +117,7 @@ export function AppLayout() {
             <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-sm font-semibold">{initials(user!.name)}</span>
             <span className="min-w-0 leading-tight">
               <span className="block truncate font-medium">{user!.name}</span>
-              <span className="block text-xs text-white/60">{isAdmin ? "Administrador" : "Usuário"}</span>
+              <span className="block truncate text-xs text-white/60">{user!.email}</span>
             </span>
           </NavLink>
           <button aria-label="Sair" title="Sair" className="flex size-9 shrink-0 items-center justify-center rounded-md text-white/75 hover:bg-white/10 hover:text-white" onClick={handleSignOut}>

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { PERMISSOES } from "../../../constants/permissions";
 import { useAuth } from "../../../contexts/AuthProvider";
 import { useAppMessage } from "../../../contexts/MessageProvider";
 import { deleteGym, findGyms } from "../../../services/gymService";
@@ -8,7 +9,8 @@ import { getApiErrorMessage } from "../../../utils/apiError";
 import type { GinasioStatusFilter } from "../shared/interface";
 
 export function useGinasios() {
-  const { isAdmin } = useAuth();
+  const { can } = useAuth();
+  const canManage = can(PERMISSOES.GINASIOS_EDITAR);
   const message = useAppMessage();
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
@@ -52,7 +54,10 @@ export function useGinasios() {
   };
 
   return {
-    isAdmin,
+    canManage,
+    canCreate: can(PERMISSOES.GINASIOS_CRIAR),
+    canDelete: can(PERMISSOES.GINASIOS_EXCLUIR),
+    canConfigure: can(PERMISSOES.FUNCIONAMENTO_CONFIGURAR),
     search,
     status,
     gyms,

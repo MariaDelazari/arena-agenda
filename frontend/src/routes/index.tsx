@@ -1,27 +1,37 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { PERMISSOES } from "../constants/permissions";
 import { useAuth } from "../contexts/AuthProvider";
 import { AppLayout } from "../layout/AppLayout";
 import { CreateReserva } from "../pages/Agendamentos/create";
 import { EditReserva } from "../pages/Agendamentos/edit";
 import { Agendamentos } from "../pages/Agendamentos/index";
 import { Cadastro } from "../pages/Cadastro";
+import { CreateCliente } from "../pages/Clientes/create";
+import { EditCliente } from "../pages/Clientes/edit";
+import { Clientes } from "../pages/Clientes/index";
+import { Dashboard } from "../pages/Dashboard/index";
 import { Funcionamento } from "../pages/Funcionamento/index";
+import { CreateFuncionario } from "../pages/Funcionarios/create";
+import { EditFuncionario } from "../pages/Funcionarios/edit";
+import { Funcionarios } from "../pages/Funcionarios/index";
 import { CreateGinasio } from "../pages/Ginasios/create";
 import { EditGinasio } from "../pages/Ginasios/edit";
 import { Ginasios } from "../pages/Ginasios/index";
+import { CreateGrupoPermissao } from "../pages/GruposPermissao/create";
+import { EditGrupoPermissao } from "../pages/GruposPermissao/edit";
+import { GruposPermissao } from "../pages/GruposPermissao/index";
 import { Login } from "../pages/Login";
+import { CreatePatrocinador } from "../pages/Patrocinadores/create";
+import { EditPatrocinador } from "../pages/Patrocinadores/edit";
+import { Patrocinadores } from "../pages/Patrocinadores/index";
 import { Perfil } from "../pages/Perfil";
-import { CreateUsuario } from "../pages/Usuarios/create";
-import { EditUsuario } from "../pages/Usuarios/edit";
-import { Usuarios } from "../pages/Usuarios/index";
-import { Dashboard } from "../pages/Dashboard/index";
-import { AdminRoute } from "./AdminRoute";
 import { PrivateRoute } from "./PrivateRoute";
 import { PublicRoute } from "./PublicRoute";
+import { RequirePermission } from "./RequirePermission";
 
 function Home() {
-  const { isAdmin } = useAuth();
-  return <Navigate to={isAdmin ? "/dashboard" : "/agendamentos"} replace />;
+  const { can } = useAuth();
+  return <Navigate to={can(PERMISSOES.DASHBOARD_VISUALIZAR) ? "/dashboard" : "/agendamentos"} replace />;
 }
 
 export function Rotas() {
@@ -42,14 +52,55 @@ export function Rotas() {
             <Route path="/ginasios" element={<Ginasios />} />
             <Route path="/perfil" element={<Perfil />} />
 
-            <Route element={<AdminRoute />}>
+            <Route element={<RequirePermission permission={PERMISSOES.DASHBOARD_VISUALIZAR} />}>
               <Route path="/dashboard" element={<Dashboard />} />
+            </Route>
+            <Route element={<RequirePermission permission={PERMISSOES.GINASIOS_CRIAR} />}>
               <Route path="/ginasios/novo" element={<CreateGinasio />} />
+            </Route>
+            <Route element={<RequirePermission permission={PERMISSOES.GINASIOS_EDITAR} />}>
               <Route path="/ginasios/:id/editar" element={<EditGinasio />} />
+            </Route>
+            <Route element={<RequirePermission permission={PERMISSOES.FUNCIONAMENTO_CONFIGURAR} />}>
               <Route path="/funcionamento" element={<Funcionamento />} />
-              <Route path="/usuarios" element={<Usuarios />} />
-              <Route path="/usuarios/novo" element={<CreateUsuario />} />
-              <Route path="/usuarios/:id/editar" element={<EditUsuario />} />
+            </Route>
+
+            <Route element={<RequirePermission permission={PERMISSOES.FUNCIONARIOS_VISUALIZAR} />}>
+              <Route path="/funcionarios" element={<Funcionarios />} />
+            </Route>
+            <Route element={<RequirePermission permission={PERMISSOES.FUNCIONARIOS_CRIAR} />}>
+              <Route path="/funcionarios/novo" element={<CreateFuncionario />} />
+            </Route>
+            <Route element={<RequirePermission permission={PERMISSOES.FUNCIONARIOS_EDITAR} />}>
+              <Route path="/funcionarios/:id/editar" element={<EditFuncionario />} />
+            </Route>
+
+            <Route element={<RequirePermission permission={PERMISSOES.CLIENTES_VISUALIZAR} />}>
+              <Route path="/clientes" element={<Clientes />} />
+            </Route>
+            <Route element={<RequirePermission permission={PERMISSOES.CLIENTES_CRIAR} />}>
+              <Route path="/clientes/novo" element={<CreateCliente />} />
+            </Route>
+            <Route element={<RequirePermission permission={PERMISSOES.CLIENTES_EDITAR} />}>
+              <Route path="/clientes/:id/editar" element={<EditCliente />} />
+            </Route>
+
+            <Route element={<RequirePermission permission={PERMISSOES.PATROCINADORES_VISUALIZAR} />}>
+              <Route path="/patrocinadores" element={<Patrocinadores />} />
+            </Route>
+            <Route element={<RequirePermission permission={PERMISSOES.PATROCINADORES_CRIAR} />}>
+              <Route path="/patrocinadores/novo" element={<CreatePatrocinador />} />
+            </Route>
+            <Route element={<RequirePermission permission={PERMISSOES.PATROCINADORES_EDITAR} />}>
+              <Route path="/patrocinadores/:id/editar" element={<EditPatrocinador />} />
+            </Route>
+
+            <Route element={<RequirePermission permission={PERMISSOES.GRUPOS_PERMISSAO_VISUALIZAR} />}>
+              <Route path="/grupos-permissao" element={<GruposPermissao />} />
+            </Route>
+            <Route element={<RequirePermission permission={PERMISSOES.GRUPOS_PERMISSAO_GERENCIAR} />}>
+              <Route path="/grupos-permissao/novo" element={<CreateGrupoPermissao />} />
+              <Route path="/grupos-permissao/:id/editar" element={<EditGrupoPermissao />} />
             </Route>
           </Route>
         </Route>

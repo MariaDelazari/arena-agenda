@@ -1,8 +1,8 @@
 import { Save, Warehouse } from "lucide-react";
-import type { ReactNode } from "react";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { PrimaryButton, SecondaryButton } from "../../../../components/buttons";
 import { ChoiceChip, SelectInput, SwitchInput, TagsInput, TextAreaInput, TextInput } from "../../../../components/inputs";
+import { FormSection } from "../../../../components/FormSection";
 import { Loading } from "../../../../components/Loading";
 import { PageHeader } from "../../../../components/PageHeader";
 import { Panel } from "../../../../components/Panel";
@@ -37,17 +37,6 @@ function leadLabel(minutes: number): string {
   return durationLabel(minutes);
 }
 
-function Section({ title, description, children }: { title: string; description: string; children: ReactNode }) {
-  return (
-    <section className="grid gap-x-8 gap-y-4 border-b border-line-soft px-5 py-6 lg:grid-cols-[260px_minmax(0,1fr)]">
-      <div>
-        <h2>{title}</h2>
-        <p className="mt-1 text-muted">{description}</p>
-      </div>
-      <div className="flex flex-col gap-4">{children}</div>
-    </section>
-  );
-}
 
 export function GinasioFormPage({ title, subtitle, submitLabel, form, loadingPage = false, onCancel, onSubmit }: GinasioFormPageProps) {
   const { register, control, formState, watch } = form;
@@ -73,7 +62,7 @@ export function GinasioFormPage({ title, subtitle, submitLabel, form, loadingPag
           <Loading />
         ) : (
           <form id="ginasio-form" onSubmit={onSubmit} noValidate>
-            <Section title="Identificação" description="Como o ginásio aparece para quem vai reservar.">
+            <FormSection title="Identificação" description="Como o ginásio aparece para quem vai reservar.">
               <div className="grid gap-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
                 <TextInput
                   label="Nome do ginásio"
@@ -90,9 +79,9 @@ export function GinasioFormPage({ title, subtitle, submitLabel, form, loadingPag
                 {...register("address", { required: "Informe o endereço.", minLength: { value: 3, message: "Use ao menos 3 caracteres." } })}
               />
               <TextAreaInput label="Descrição" optional maxLength={2000} rows={3} placeholder="Tipo de piso, cobertura, observações" {...register("description")} />
-            </Section>
+            </FormSection>
 
-            <Section title="Estrutura" description="Modalidades praticadas e equipamentos disponíveis no local.">
+            <FormSection title="Estrutura" description="Modalidades praticadas e equipamentos disponíveis no local.">
               <Controller
                 control={control}
                 name="sports"
@@ -107,9 +96,9 @@ export function GinasioFormPage({ title, subtitle, submitLabel, form, loadingPag
                   <TagsInput label="Equipamentos" value={field.value} onChange={field.onChange} placeholder="Ex.: Vestiários" suggestions={resourceSuggestions} />
                 )}
               />
-            </Section>
+            </FormSection>
 
-            <Section title="Regras de agendamento" description="Definem como as reservas podem ser feitas. Mudanças que invalidem reservas futuras são impedidas.">
+            <FormSection title="Regras de agendamento" description="Definem como as reservas podem ser feitas. Mudanças que invalidem reservas futuras são impedidas.">
               <fieldset className="flex flex-col gap-2">
                 <legend className="mb-2 font-medium">Durações permitidas</legend>
                 <div className="flex flex-wrap gap-2">
@@ -141,11 +130,11 @@ export function GinasioFormPage({ title, subtitle, submitLabel, form, loadingPag
                   {...register("cancelLeadMinutes", number)}
                 />
               </div>
-            </Section>
+            </FormSection>
 
-            <Section title="Situação" description="Ginásios inativos deixam de aparecer para reserva.">
+            <FormSection title="Situação" description="Ginásios inativos deixam de aparecer para reserva.">
               <SwitchInput label="Ginásio ativo" description="Disponível na agenda e para novas reservas." {...register("active")} />
-            </Section>
+            </FormSection>
 
             <div className="flex justify-end gap-2 px-5 py-4">{actions}</div>
           </form>

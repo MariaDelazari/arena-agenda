@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
+import { PERMISSOES } from "../../../constants/permissions";
 import { useAuth } from "../../../contexts/AuthProvider";
 import { useAppMessage } from "../../../contexts/MessageProvider";
 import { createReservation, findAvailability, findAvailableDays, updateReservation } from "../../../services/reservationService";
@@ -24,7 +25,8 @@ interface UseBookingFlowParams {
 const DAYS_AHEAD = 14;
 
 export function useBookingFlow({ gyms, initial, editing, onDone }: UseBookingFlowParams) {
-  const { isAdmin } = useAuth();
+  const { can } = useAuth();
+  const canBookOutsideHours = can(PERMISSOES.AGENDAMENTOS_FORA_DO_HORARIO);
   const message = useAppMessage();
   const [gymId, setGymId] = useState(editing?.gymId ?? initial.gymId ?? gyms[0].id);
   const gym = gyms.find((item) => item.id === gymId) ?? gyms[0];
@@ -91,7 +93,7 @@ export function useBookingFlow({ gyms, initial, editing, onDone }: UseBookingFlo
   });
 
   return {
-    isAdmin,
+    canBookOutsideHours,
     gym,
     date,
     duration,

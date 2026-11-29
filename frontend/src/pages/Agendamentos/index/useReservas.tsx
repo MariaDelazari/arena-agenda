@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { PERMISSOES } from "../../../constants/permissions";
 import { useAuth } from "../../../contexts/AuthProvider";
 import { useAppMessage } from "../../../contexts/MessageProvider";
 import { findGyms } from "../../../services/gymService";
@@ -11,7 +12,8 @@ import { initialFilters, type ReservationListFilters } from "../shared/interface
 const vazio: Paginated<Reservation> = { data: [], meta: { page: 1, limit: 10, total: 0 } };
 
 export function useReservas() {
-  const { isAdmin } = useAuth();
+  const { can } = useAuth();
+  const canManage = can(PERMISSOES.AGENDAMENTOS_GERENCIAR);
   const message = useAppMessage();
   const navigate = useNavigate();
   const [filters, setFilters] = useState<ReservationListFilters>(initialFilters);
@@ -60,7 +62,7 @@ export function useReservas() {
   };
 
   return {
-    isAdmin,
+    canManage,
     filters,
     result,
     gyms,

@@ -15,7 +15,7 @@ import { CancelReservationModal } from "./CancelReservationModal";
 import { ReservationDetailsModal } from "./ReservationDetailsModal";
 
 export function ReservationList(props: UseReservas) {
-  const { isAdmin, filters, result, gyms, loading, detail, canceling, busy, canClearFilters } = props;
+  const { canManage, filters, result, gyms, loading, detail, canceling, busy, canClearFilters } = props;
   const { isEditable, updateFilter, setPage, setDetail, setCanceling, handleCancel, handleClearFilters, handleEdit } = props;
   const labels = statusLabels.BOOKING;
 
@@ -49,7 +49,7 @@ export function ReservationList(props: UseReservas) {
               <option value="COMPLETED">{labels.COMPLETED}</option>
             </select>
           </FilterField>
-          {isAdmin && (
+          {canManage && (
             <CheckboxInput className="h-9" label="Somente as minhas" checked={filters.mine} onChange={(event) => updateFilter("mine", event.target.checked)} />
           )}
           {canClearFilters && (
@@ -70,7 +70,7 @@ export function ReservationList(props: UseReservas) {
                 { title: "Horário", render: (reservation) => timeRange(reservation.starts, reservation.ends), className: "whitespace-nowrap" },
                 { title: "Ginásio", render: (reservation) => reservation.gymName },
                 { title: "Atividade", render: (reservation) => reservation.title },
-                ...(isAdmin ? [{ title: "Responsável", render: (reservation: Reservation) => reservation.userName }] : []),
+                ...(canManage ? [{ title: "Responsável", render: (reservation: Reservation) => reservation.userName }] : []),
                 { title: "Situação", render: (reservation) => <Badge tone={statusTone[reservation.status]}>{labels[reservation.status]}</Badge> },
                 {
                   title: <span className="sr-only">Ações</span>,

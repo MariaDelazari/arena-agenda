@@ -1,11 +1,12 @@
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { SESSION_EXPIRED_EVENT } from "../services/api";
 import * as authService from "../services/authService";
+import type { Permissao } from "../constants/permissions";
 import type { User } from "../types";
 
 interface AuthContextData {
   user: User | null | undefined;
-  isAdmin: boolean;
+  can: (...permissions: Permissao[]) => boolean;
   signIn: (data: { email: string; password: string }) => Promise<void>;
   signUp: (data: { name: string; email: string; password: string }) => Promise<void>;
   signOut: () => Promise<void>;
@@ -38,7 +39,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ user, isAdmin: user?.role === "ADMIN", signIn, signUp, signOut, setUser }),
+    () => ({
+      user,
+      can: (...permissions: Permissao[]) => permissions.every((permission) => user?.permissions.includes(permission) ?? false),
+      signIn,
+      signUp,
+      signOut,
+      setUser,
+    }),
     [user, signIn, signUp, signOut],
   );
 

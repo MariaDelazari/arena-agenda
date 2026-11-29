@@ -1,12 +1,11 @@
-export type Role = "ADMIN" | "USER";
+import type { Permissao } from "../constants/permissions";
 
 export interface User {
   id: string;
   name: string;
   email: string;
   phone: string;
-  role: Role;
-  active: boolean;
+  permissions: Permissao[];
 }
 
 export interface Gym {
@@ -167,4 +166,69 @@ export interface WeekDay {
   date: string;
   hours: Window[];
   occupied: OccupiedSlot[];
+}
+
+export type PersonKind = "FISICA" | "JURIDICA";
+
+export interface Person {
+  id: string;
+  kind: PersonKind;
+  name: string;
+  tradeName: string;
+  document: string | null;
+  email: string;
+  phone: string;
+  notes: string;
+}
+
+export type PersonPayload = Omit<Person, "id" | "document"> & { document: string };
+
+export interface Login {
+  email: string;
+  active: boolean;
+}
+
+export interface Employee {
+  id: string;
+  person: Person;
+  permissionGroup: { id: string; name: string };
+  hiredOn: string | null;
+  active: boolean;
+  login: Login | null;
+}
+
+export interface Client {
+  id: string;
+  person: Person;
+  team: string;
+  active: boolean;
+  login: Login | null;
+}
+
+export interface Sponsor {
+  id: string;
+  person: Person;
+  contribution: string;
+  active: boolean;
+}
+
+export interface PermissionGroup {
+  id: string;
+  name: string;
+  description: string;
+  active: boolean;
+  permissions: Permissao[];
+  employees?: number;
+}
+
+export interface PermissionCatalogGroup {
+  key: string;
+  name: string;
+  permissions: { key: Permissao; name: string }[];
+}
+
+export interface PeopleFilters {
+  search?: string;
+  active?: boolean;
+  page?: number;
 }

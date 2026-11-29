@@ -42,7 +42,7 @@ function dayStatus(open: boolean, free: number) {
 
 export function BookingFlow({ title, subtitle, gyms, initial, editing, onDone, onBack }: BookingFlowProps) {
   const flow = useBookingFlow({ gyms, initial, editing, onDone });
-  const { isAdmin, gym, date, duration, selected, outsideHours, days, hours, groups, freeCount, loading, canConfirm, form, onSubmit } = flow;
+  const { canBookOutsideHours, gym, date, duration, selected, outsideHours, days, hours, groups, freeCount, loading, canConfirm, form, onSubmit } = flow;
   const { register, formState } = form;
   const busy = formState.isSubmitting;
 
@@ -113,7 +113,7 @@ export function BookingFlow({ title, subtitle, gyms, initial, editing, onDone, o
                 })}
               </div>
             )}
-            {isAdmin && (
+            {canBookOutsideHours && (
               <>
                 <SwitchInput
                   label="Reservar fora do horário de funcionamento"
@@ -148,7 +148,7 @@ export function BookingFlow({ title, subtitle, gyms, initial, editing, onDone, o
             ) : loading ? (
               <Loading text="Carregando horários…" />
             ) : !hours.length ? (
-              <Empty title="O ginásio não funciona nesta data." description={isAdmin ? "Escolha outra data ou reserve fora do horário de funcionamento." : "Escolha outra data."} />
+              <Empty title="O ginásio não funciona nesta data." description={canBookOutsideHours ? "Escolha outra data ou reserve fora do horário de funcionamento." : "Escolha outra data."} />
             ) : !freeCount ? (
               <Empty title="Nenhum horário livre nesta data." description="Os horários já passaram, não atendem à antecedência mínima ou estão ocupados." />
             ) : (
