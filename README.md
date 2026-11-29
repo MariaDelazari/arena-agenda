@@ -2,58 +2,38 @@
 
 Aplicação web para gerenciamento e agendamento de ginásios esportivos públicos, desenvolvida conforme o artigo *Arena Fácil* (IFPR — Campus Umuarama). Clientes criam conta pelo site (o acesso é liberado depois da aprovação da equipe), consultam horários livres e gerenciam as próprias reservas. A equipe da prefeitura (funcionários) acessa o que o seu grupo de permissão libera: dashboard, agendamentos de todos, ginásios, funcionamento, pessoas (funcionários, clientes e patrocinadores) e grupos de permissão.
 
-## Como instalar
+## Como rodar
 
-São só quatro passos. Não é preciso instalar banco de dados nem configurar nada.
-
-### 1. Instale o Git e o Docker
-
-**Windows**
-
-1. Baixe e instale o Git: <https://git-scm.com/download/win>. Clique em **Next** em todas as telas.
-2. Baixe e instale o Docker Desktop: <https://www.docker.com/products/docker-desktop/>. Clique em **Next** em todas as telas e reinicie o computador se ele pedir.
-3. Abra o **Docker Desktop** e deixe-o aberto.
-
-**Linux (Ubuntu)**
-
-```sh
-sudo apt install -y git curl
-curl -fsSL https://get.docker.com | sudo sh
-```
-
-### 2. Baixe o projeto
-
-Abra o terminal (no Windows, procure por **Git Bash** no menu Iniciar) e rode:
+### 1. Baixe o projeto
 
 ```sh
 git clone https://github.com/MariaDelazari/arena-agenda.git
 cd arena-agenda
 ```
 
-O link vem do botão verde **Code** na página do projeto no GitHub.
-
-### 3. Ligue o sistema
+### 2. Ligue o sistema
 
 ```sh
 docker compose up -d --build
 ```
 
-No Linux, coloque `sudo` na frente: `sudo docker compose up -d --build`.
-
 A primeira vez leva alguns minutos.
 
-### 4. Abra no navegador
+### 3. Abra no navegador
 
-Acesse <http://localhost:8081> e entre com:
+Para ver a senha do administrador, rode:
 
-- **Email:** `admin@gmail.com`
-- **Senha:** `123456`
+```sh
+docker compose logs backend | grep Senha
+```
 
-Troque a senha em **Meu perfil** depois de entrar.
+Acesse <http://localhost:8081> e entre com o email `admin@gmail.com` e a senha que apareceu. Troque a senha em **Meu perfil** depois de entrar.
+
+Se preferir escolher a senha, crie um arquivo `.env` com `ADMIN_PASSWORD=sua-senha` antes do passo 2.
 
 ## Uso no dia a dia
 
-Dentro da pasta `arena-agenda` (no Windows, com o Docker Desktop aberto):
+Dentro da pasta `arena-agenda`:
 
 | Para | Rode |
 | ---- | ---- |
@@ -74,6 +54,7 @@ No servidor, dentro da pasta do projeto, crie um `.env` com:
 ```env
 DOMINIO=seu-dominio.com.br
 POSTGRES_PASSWORD=uma-senha-forte
+ADMIN_PASSWORD=senha-do-administrador
 JWT_SECRET=resultado-de-openssl-rand-hex-32
 ```
 
@@ -102,6 +83,7 @@ Para apagar todos os dados e recomeçar do zero: `docker compose down -v`.
 | `COOKIE_SECURE`                                   | `true`                  | Cookies só por HTTPS (ou `localhost`)                      |
 | `APP_URL`                                         | `http://localhost:8081` | Endereço do site, usado no link de redefinição de senha    |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | vazio | Envio de email. Sem `SMTP_HOST`, o link de redefinição é escrito no log da API |
+| `ADMIN_PASSWORD` | vazio | Senha inicial do administrador. Vazio: gera uma aleatória e mostra no log da API |
 | `SEED_DEMO`                                       | `true`                  | Cria os dados de demonstração                              |
 
 Os navegadores aceitam cookies `Secure` em `http://localhost`. Para acessar pelo IP da máquina sem HTTPS (ex.: `http://192.168.0.10:8081`), defina `COOKIE_SECURE=false`.
@@ -204,7 +186,7 @@ Tabelas: `people`, `employees`, `clients`, `sponsors`, `permission_groups`, `use
 
 ## Segurança
 
-- Senhas com hash bcrypt e regras de senha forte para novas senhas (mínimo de 8 caracteres, maiúscula, minúscula e caractere especial). A senha inicial do administrador do seed (`123456`) não segue essa regra e deve ser trocada.
+- Senhas com hash bcrypt e regras de senha forte para novas senhas (mínimo de 8 caracteres, maiúscula, minúscula e caractere especial). A senha inicial do administrador vem de `ADMIN_PASSWORD`; sem ela, é gerada uma senha aleatória, mostrada uma única vez no log da API. Ela deve ser trocada no primeiro acesso.
 - Após 20 senhas incorretas para o mesmo email, o login fica bloqueado por 5 minutos.
 - Cadastros feitos pelo site ficam pendentes até um funcionário com a permissão `clientes.aprovar` aprovar. O login só informa a pendência quando a senha está correta.
 - Esqueci minha senha: link de uso único, válido por 30 minutos e guardado no banco apenas como hash; a resposta é a mesma para emails cadastrados ou não. Trocar ou redefinir a senha encerra as sessões e invalida os tokens de acesso já emitidos.
