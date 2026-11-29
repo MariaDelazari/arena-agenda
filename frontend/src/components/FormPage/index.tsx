@@ -12,17 +12,18 @@ interface FormPageProps {
   formId: string;
   submitLabel: string;
   busy: boolean;
+  canSubmit?: boolean;
   loading?: boolean;
   onCancel: () => void;
   onSubmit: () => void;
   children: ReactNode;
 }
 
-export function FormPage({ icon, title, subtitle, formId, submitLabel, busy, loading = false, onCancel, onSubmit, children }: FormPageProps) {
+export function FormPage({ icon, title, subtitle, formId, submitLabel, busy, canSubmit = true, loading = false, onCancel, onSubmit, children }: FormPageProps) {
   const actions = (
     <>
       <SecondaryButton onClick={onCancel}>Cancelar</SecondaryButton>
-      <PrimaryButton type="submit" form={formId} disabled={busy || loading}>
+      <PrimaryButton type="submit" form={formId} disabled={busy || loading || !canSubmit}>
         <Save size={16} />
         {busy ? "Salvando…" : submitLabel}
       </PrimaryButton>

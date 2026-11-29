@@ -70,6 +70,8 @@ export interface Reservation {
   title: string;
   notes: string;
   outsideHours: boolean;
+  clientId: string | null;
+  createdByName: string;
 }
 
 export interface ReservationPayload {
@@ -81,6 +83,7 @@ export interface ReservationPayload {
   title: string;
   notes: string;
   outsideHours?: boolean;
+  clientId?: string | null;
 }
 
 export interface ReservationFilters {

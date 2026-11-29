@@ -3,11 +3,12 @@ import { useForm } from "react-hook-form";
 import { PERMISSOES } from "../../../constants/permissions";
 import { useAuth } from "../../../contexts/AuthProvider";
 import { useAppMessage } from "../../../contexts/MessageProvider";
+import { clientService } from "../../../services/peopleService";
 import { createReservation, findAvailability, findAvailableDays, updateReservation } from "../../../services/reservationService";
-import type { Availability, AvailableDay, Gym, Reservation } from "../../../types";
+import type { Availability, AvailableDay, Client, Gym, Reservation } from "../../../types";
 import { getApiErrorMessage } from "../../../utils/apiError";
 import { formatTime, isValidDate, today } from "../../../utils/time";
-import { type ReservaFormValues, slotPeriods } from "../shared/interface";
+import type { ReservaFormValues } from "../shared/interface";
 
 export interface BookingInitialValues {
   gymId?: string;
@@ -22,23 +23,31 @@ interface UseBookingFlowParams {
   onDone: (reservation: Reservation) => void;
 }
 
-const DAYS_AHEAD = 14;
+const DAYS_AHEAD = 31;
+const ALL_DAY = Array.from({ length: 48 }, (_, index) => index * 30);
 
 export function useBookingFlow({ gyms, initial, editing, onDone }: UseBookingFlowParams) {
   const { can } = useAuth();
   const canBookOutsideHours = can(PERMISSOES.AGENDAMENTOS_FORA_DO_HORARIO);
+  const canChooseClient = can(PERMISSOES.AGENDAMENTOS_GERENCIAR);
+  const canCreateClient = can(PERMISSOES.CLIENTES_CRIAR);
   const message = useAppMessage();
   const [gymId, setGymId] = useState(editing?.gymId ?? initial.gymId ?? gyms[0].id);
   const gym = gyms.find((item) => item.id === gymId) ?? gyms[0];
   const [date, setDate] = useState(editing?.date ?? initial.date ?? today());
   const [duration, setDuration] = useState(editing ? editing.ends - editing.starts : gym.durations[0]);
-  const [selected, setSelected] = useState<number | null>(editing?.starts ?? initial.start ?? null);
+  const [start, setStart] = useState<number | null>(editing?.starts ?? initial.start ?? null);
   const [outsideHours, setOutsideHours] = useState(editing?.outsideHours ?? false);
+  const [client, setClient] = useState<Client | null>(null);
   const [availability, setAvailability] = useState<Availability>();
   const [days, setDays] = useState<AvailableDay[]>([]);
   const [loading, setLoading] = useState(false);
   const pickFirstFreeDay = useRef(!editing && !initial.date);
   const form = useForm<ReservaFormValues>({ defaultValues: { title: editing?.title ?? "", notes: editing?.notes ?? "" } });
+
+  useEffect(() => {
+    if (editing?.clientId && canChooseClient) clientService.findById(editing.clientId).then(setClient).catch(() => setClient(null));
+  }, [canChooseClient, editing?.clientId]);
 
   useEffect(() => {
     findAvailableDays({ gymId: gym.id, from: today(), days: DAYS_AHEAD, duration, excludeId: editing?.id, outsideHours })
@@ -62,7 +71,7 @@ export function useBookingFlow({ gyms, initial, editing, onDone }: UseBookingFlo
     findAvailability({ gymId: gym.id, date, duration, excludeId: editing?.id, outsideHours })
       .then((found) => {
         setAvailability(found);
-        setSelected((current) => (found.slots.some((slot) => slot.minute === current && slot.state === "available") ? current : null));
+        setStart((current) => (found.slots.some((slot) => slot.minute === current && slot.state === "available") ? current : null));
       })
       .catch((error) => message.error(getApiErrorMessage(error, "Não foi possível consultar os horários.")))
       .finally(() => setLoading(false));
@@ -73,17 +82,22 @@ export function useBookingFlow({ gyms, initial, editing, onDone }: UseBookingFlo
   }, [loadAvailability]);
 
   const hours = availability?.hours ?? [];
-  const firstMinute = hours.length ? Math.min(...hours.map((window) => window.opens)) : 0;
-  const lastMinute = hours.length ? Math.max(...hours.map((window) => window.closes)) : 0;
-  const slots = availability?.slots.filter((slot) => slot.minute >= firstMinute && slot.minute < lastMinute) ?? [];
-  const groups = slotPeriods
-    .map((period) => ({ ...period, slots: slots.filter((slot) => slot.minute >= period.from && slot.minute < period.to) }))
-    .filter((group) => group.slots.length);
-  const freeCount = slots.filter((slot) => slot.state === "available").length;
-  const canConfirm = selected !== null && !loading;
+  const freeStarts = (availability?.slots ?? []).filter((slot) => slot.state === "available").map((slot) => slot.minute);
+  const startOptions = outsideHours ? ALL_DAY.filter((minute) => minute + duration <= 1440) : freeStarts;
+  const nextFreeDay = days.find((day) => day.date > date && day.free > 0);
+  const canConfirm = start !== null && !loading && (outsideHours || freeStarts.includes(start));
 
   const onSubmit = form.handleSubmit(async ({ title, notes }) => {
-    const payload = { gymId: gym.id, date, start: formatTime(selected!), duration, title, notes, outsideHours };
+    const payload = {
+      gymId: gym.id,
+      date,
+      start: formatTime(start!),
+      duration,
+      title,
+      notes,
+      outsideHours,
+      ...(canChooseClient && { clientId: client?.id ?? null }),
+    };
     try {
       onDone(editing ? await updateReservation("BOOKING", editing.id, payload) : await createReservation("BOOKING", payload));
     } catch (error) {
@@ -94,20 +108,24 @@ export function useBookingFlow({ gyms, initial, editing, onDone }: UseBookingFlo
 
   return {
     canBookOutsideHours,
+    canChooseClient,
+    canCreateClient,
     gym,
     date,
     duration,
-    selected,
+    start,
     outsideHours,
-    days,
+    client,
     hours,
-    groups,
-    freeCount,
+    freeCount: freeStarts.length,
+    startOptions,
+    nextFreeDay,
     loading,
     canConfirm,
     form,
     onSubmit,
-    setSelected,
+    setStart,
+    setClient,
     handleGymChange: (id: string) => {
       const next = gyms.find((item) => item.id === id)!;
       setGymId(next.id);
