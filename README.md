@@ -1,6 +1,6 @@
 # Arena Fácil — gestão e agendamento de ginásios
 
-Aplicação web para gerenciamento e agendamento de ginásios esportivos públicos, desenvolvida conforme o artigo *Arena Fácil* (IFPR — Campus Umuarama). Usuários criam conta, consultam horários livres e gerenciam as próprias reservas; administradores gerenciam ginásios, funcionamento, bloqueios, reservas e usuários, e podem cadastrar outros administradores.
+Aplicação web para gerenciamento e agendamento de ginásios esportivos públicos, desenvolvida conforme o artigo *Arena Fácil* (IFPR — Campus Umuarama). Clientes criam conta, consultam horários livres e gerenciam as próprias reservas. A equipe da prefeitura (funcionários) acessa o que o seu grupo de permissão libera: dashboard, agendamentos de todos, ginásios, funcionamento, pessoas (funcionários, clientes e patrocinadores) e grupos de permissão.
 
 ## Tecnologias
 
@@ -34,7 +34,7 @@ Na inicialização, a API aplica as migrações pendentes e executa os seeds. Os
 
 ### Acesso inicial
 
-O seed cria apenas a conta de administrador: email `admin@example.com` e senha `123456`. Troque a senha em **Meu perfil** antes de usar dados reais.
+O seed cria o grupo de permissão **Administrador** (todas as permissões) e um funcionário desse grupo: email `admin@example.com` e senha `123456`. Troque a senha em **Meu perfil** antes de usar dados reais.
 
 O seed de demonstração (`SEED_DEMO=true`) cria três ginásios em Perobal/PR com funcionamento, reservas, um bloqueio e um feriado. Ele roda uma única vez por banco.
 
@@ -90,7 +90,7 @@ shared/
   errors/                AppError
   utils/                 datas e horários
   infra/database/        conexão TypeORM (migrações na inicialização)
-  infra/http/            rotas, middlewares (autenticação, administrador, erros)
+  infra/http/            rotas, middlewares (autenticação, permissões, erros)
   infra/typeorm/         EntityDefault, migrações e seeds
 modules/<módulo>/
   application/dto        dados de entrada dos casos de uso
@@ -104,12 +104,12 @@ modules/<módulo>/
   infra/typeorm          entidades e repositórios TypeORM
 ```
 
-Módulos: `auth` (login, refresh, logout e sessões), `users` (cadastro, perfil, senha e acesso), `gyms` (ginásios, funcionamento e exceções), `reservations` (reservas, bloqueios e disponibilidade), `dashboard` (visão geral) e `audit` (registro das operações).
+Módulos: `auth` (login, refresh, logout e sessões), `users` (login, perfil e senha), `people` (cadastro base de pessoas), `employees`, `clients` e `sponsors` (papéis da pessoa), `permission_groups` (grupos e permissões), `gyms` (ginásios, funcionamento e exceções), `reservations` (reservas, bloqueios e disponibilidade), `dashboard` (visão geral) e `audit` (registro das operações).
 
 ### Front-end (`frontend/src`)
 
 ```text
-routes/            rotas pública, privada e de administrador
+routes/            rotas pública, privada e por permissão (RequirePermission)
 contexts/          AuthProvider (sessão) e MessageProvider (mensagens)
 services/          cliente axios e um service por recurso da API
 layout/            menu lateral, conteúdo e rodapé
@@ -124,23 +124,25 @@ types/, utils/     tipos compartilhados e formatação
 
 ### Banco de dados
 
-Tabelas: `users`, `sessions`, `gyms`, `weekly_hours`, `date_exceptions`, `reservations`, `occupied_slots` e `audit_events` (além de `migrations`, do TypeORM). Reservas e bloqueios ficam em `reservations`, identificados pelo campo `kind` (`BOOKING` ou `BLOCK`). Cada bloco de 30 minutos ocupado é gravado em `occupied_slots`, cuja chave primária (ginásio, data, minuto) impede duas ocupações do mesmo horário, inclusive em requisições simultâneas.
+Tabelas: `people`, `employees`, `clients`, `sponsors`, `permission_groups`, `users`, `sessions`, `gyms`, `weekly_hours`, `date_exceptions`, `reservations`, `occupied_slots` e `audit_events` (além de `migrations`, do TypeORM). Reservas e bloqueios ficam em `reservations`, identificados pelo campo `kind` (`BOOKING` ou `BLOCK`). Cada bloco de 30 minutos ocupado é gravado em `occupied_slots`, cuja chave primária (ginásio, data, minuto) impede duas ocupações do mesmo horário, inclusive em requisições simultâneas.
 
 ## Regras de agendamento
 
 - Horários em intervalos de 30 minutos. Intervalos são `[início, término)`: 18:00–19:00 não conflita com 19:00–20:00.
 - A reserva precisa caber em um período de funcionamento do dia. Uma exceção de data substitui a semana padrão (fechamento ou horário especial).
 - Antecedência mínima padrão de **um dia** (configurável por ginásio), além de antecedência máxima e prazo de cancelamento.
-- Usuários cancelam e remarcam as próprias reservas, respeitando o prazo de cancelamento do ginásio; administradores gerenciam todas e criam bloqueios.
+- Clientes cancelam e remarcam as próprias reservas, respeitando o prazo de cancelamento do ginásio; funcionários com permissão gerenciam todas, configuram o funcionamento e criam bloqueios.
+- Com a permissão própria, é possível reservar fora do horário de funcionamento (a reserva fica marcada como exceção).
 - Alterações no ginásio que invalidariam reservas futuras são recusadas. Ginásios com histórico são inativados, não excluídos.
 - Datas e horários seguem o fuso `America/Sao_Paulo` (variável `TZ`).
 
 ## Segurança
 
-- Senhas com hash bcrypt e regras de senha forte para novas senhas (mínimo de 8 caracteres, maiúscula, minúscula e caractere especial). A senha inicial do administrador (`123456`) não segue essa regra e deve ser trocada.
+- Senhas com hash bcrypt e regras de senha forte para novas senhas (mínimo de 8 caracteres, maiúscula, minúscula e caractere especial). A senha inicial do administrador do seed (`123456`) não segue essa regra e deve ser trocada.
 - Após 20 senhas incorretas para o mesmo email, o login fica bloqueado por 5 minutos.
 - Token de acesso JWT (15 minutos) e refresh token JWT (7 dias), em cookies `HttpOnly`, `Secure` e `SameSite=Strict`. O refresh token é rotacionado a cada uso e armazenado no banco somente como hash; logout e troca de senha encerram as sessões.
-- Autorização verificada no servidor: rotas autenticadas, rotas de administrador e acesso às próprias reservas.
+- Autorização verificada no servidor: cada rota exige a permissão correspondente do grupo do funcionário, e clientes acessam só as próprias reservas. O sistema não permite ficar sem um funcionário ativo que gerencie grupos de permissão.
+- CPF e CNPJ validados pelo dígito verificador.
 - Validação das requisições com Zod; consultas pelo TypeORM, sem SQL concatenado.
 - Respostas da API com `Cache-Control: no-store`, para que dados pessoais não fiquem no cache do navegador.
 - O nginx envia Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy e Permissions-Policy.
@@ -149,7 +151,7 @@ Tabelas: `users`, `sessions`, `gyms`, `weekly_hours`, `date_exceptions`, `reserv
 
 ## API
 
-As listagens de reservas, bloqueios e usuários são paginadas: aceitam `page` e `limit` (até 100) e respondem `{ data, meta: { page, limit, total } }`. A rota `/bookings/week?gymId=&start=` devolve o funcionamento e as ocupações de 7 dias, usada na agenda semanal.
+As listagens de reservas, bloqueios, funcionários, clientes e patrocinadores são paginadas: aceitam `page` e `limit` (até 100) e respondem `{ data, meta: { page, limit, total } }`. A rota `/bookings/week?gymId=&start=` devolve o funcionamento e as ocupações de 7 dias, usada na agenda semanal.
 
 Prefixo `/api`. Exceto `health` e as rotas públicas de `auth`, todas exigem autenticação.
 
@@ -158,15 +160,18 @@ Prefixo `/api`. Exceto `health` e as rotas públicas de `auth`, todas exigem aut
 | `/auth/register`, `/auth/login`, `/auth/refresh`, `/auth/logout` | POST         | Público       |
 | `/auth/me`                                     | GET                           | Autenticado   |
 | `/users/me`, `/users/me/password`              | PATCH                         | Autenticado   |
-| `/users`, `/users/:id`, `/users/:id/access`    | GET e POST, GET, PATCH        | Administrador |
+| `/employees`, `/employees/:id`                 | GET, POST, PUT                | `funcionarios.*` |
+| `/clients`, `/clients/:id`                     | GET, POST, PUT                | `clientes.*` |
+| `/sponsors`, `/sponsors/:id`                   | GET, POST, PUT, DELETE        | `patrocinadores.*` |
+| `/permission-groups`, `/permission-groups/permissions`, `/permission-groups/:id` | GET, POST, PUT, DELETE | `grupos_permissao.*` |
 | `/gyms`, `/gyms/:id`, `/gyms/:id/schedule`     | GET                           | Autenticado   |
-| `/gyms`, `/gyms/:id`                           | POST, PATCH, DELETE           | Administrador |
-| `/gyms/:id/hours`, `/gyms/:id/exceptions[/:exceptionId]` | PUT, DELETE         | Administrador |
-| `/bookings/availability`, `/bookings/week`     | GET                           | Autenticado   |
-| `/bookings`, `/bookings/:id`                   | GET, POST, PUT                | Autenticado (próprias; administrador vê todas) |
+| `/gyms`, `/gyms/:id`                           | POST, PATCH, DELETE           | `ginasios.criar`, `ginasios.editar`, `ginasios.excluir` |
+| `/gyms/:id/hours`, `/gyms/:id/exceptions[/:exceptionId]` | PUT, DELETE         | `funcionamento.configurar` |
+| `/bookings/availability`, `/bookings/availability/days`, `/bookings/week`, `/bookings/day`, `/bookings/calendar` | GET | Autenticado |
+| `/bookings`, `/bookings/:id`                   | GET, POST, PUT                | Autenticado (próprias; `agendamentos.gerenciar` vê todas) |
 | `/bookings/:id/cancel`, `/bookings/:id/history` | PATCH, GET                   | Autenticado   |
-| `/blocks` (mesmas rotas de `/bookings`)        | GET, POST, PUT, PATCH         | Administrador |
-| `/dashboard`                                   | GET                           | Administrador |
+| `/blocks` (mesmas rotas de `/bookings`)        | GET, POST, PUT, PATCH         | `funcionamento.configurar` |
+| `/dashboard`                                   | GET                           | `dashboard.visualizar` |
 
 ## Limitações
 
