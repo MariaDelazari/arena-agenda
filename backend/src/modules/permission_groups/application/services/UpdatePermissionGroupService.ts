@@ -14,6 +14,7 @@ export class UpdatePermissionGroupService {
     const { permissionGroupRepository, auditEventRepository } = this;
 
     const group = await permissionGroupRepository.runInTransaction(async (manager) => {
+      await permissionGroupRepository.lockManagers(manager);
       const current = await permissionGroupRepository.findById(id, manager);
       if (!current) throw new AppError("Grupo de permissão não encontrado.", 404);
 

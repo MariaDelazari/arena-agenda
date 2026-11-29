@@ -14,7 +14,7 @@ interface FuncionarioFormPageProps {
 }
 
 export function FuncionarioFormPage({ id, title, subtitle }: FuncionarioFormPageProps) {
-  const { form, groups, employee, loadingPage, handleCancel, onSubmit } = useFuncionarioForm(id);
+  const { form, groups, employee, editingSelf, loadingPage, handleCancel, onSubmit } = useFuncionarioForm(id);
   const { register, formState } = form;
   const editing = Boolean(id);
 
@@ -37,6 +37,8 @@ export function FuncionarioFormPage({ id, title, subtitle }: FuncionarioFormPage
         <FormSection title="Acesso ao sistema" description="O grupo de permissão define o que o funcionário pode ver e fazer.">
           <SelectInput
             label="Grupo de permissão"
+            disabled={editingSelf}
+            help={editingSelf ? "Você não pode alterar o próprio grupo de permissão." : "Só aparecem os grupos com permissões que você também possui."}
             error={formState.errors.permissionGroupId?.message}
             options={[{ value: "", label: "Selecione" }, ...groups.map((group) => ({ value: group.id, label: group.active ? group.name : `${group.name} (inativo)` }))]}
             {...register("permissionGroupId", { required: "Escolha o grupo de permissão." })}

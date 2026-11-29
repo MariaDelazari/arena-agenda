@@ -53,11 +53,11 @@ export class TypeOrmReservationRepository implements IReservationRepository {
   }
 
   findConfirmedByGymBetween(gymId: string, from: string, to: string): Promise<Reservation[]> {
-    return this.getRepository().find({ where: { gymId, date: Between(from, to), status: confirmed }, order: { starts: "ASC" } });
+    return this.getRepository().find({ where: { gymId, date: Between(from, to), status: confirmed }, relations: { client: true }, order: { starts: "ASC" } });
   }
 
   findConfirmedByDate(date: string): Promise<Reservation[]> {
-    return this.getRepository().find({ where: { date, status: confirmed }, order: { starts: "ASC" } });
+    return this.getRepository().find({ where: { date, status: confirmed }, relations: { client: true }, order: { starts: "ASC" } });
   }
 
   summarizeByDate(from: string, to: string, gymId?: string): Promise<IDaySummaryDto[]> {

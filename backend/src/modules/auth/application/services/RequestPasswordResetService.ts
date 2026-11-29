@@ -19,6 +19,7 @@ export class RequestPasswordResetService {
     if (!user?.active) return;
     if (await this.passwordResetRepository.existsCreatedAfter(user.id, new Date(Date.now() - RESEND_INTERVAL_MS))) return;
 
+    await this.passwordResetRepository.deleteByUserId(user.id);
     const token = randomBytes(32).toString("hex");
     await this.passwordResetRepository.create({
       tokenHash: hashToken(token),

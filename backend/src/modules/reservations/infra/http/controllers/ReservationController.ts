@@ -81,12 +81,12 @@ export class ReservationController {
 
   async week(request: Request, response: Response): Promise<Response> {
     const { gymId, start } = semanaQuerySchema.parse(request.query);
-    return response.json(await makeFindWeekScheduleService().execute({ userId: request.user.id, gymId, start }));
+    return response.json(await makeFindWeekScheduleService().execute({ viewer: request.user, gymId, start }));
   }
 
   async day(request: Request, response: Response): Promise<Response> {
     const { date } = diaQuerySchema.parse(request.query);
-    return response.json(await makeFindDayScheduleService().execute({ userId: request.user.id, date }));
+    return response.json(await makeFindDayScheduleService().execute({ viewer: request.user, date }));
   }
 
   async calendar(request: Request, response: Response): Promise<Response> {

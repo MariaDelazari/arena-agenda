@@ -13,6 +13,7 @@ import { Table, type TableColumn } from "../Table";
 import type { ActiveFilter, usePaginatedSearch } from "../../hooks/usePaginatedSearch";
 import type { Person } from "../../types";
 import { formatDocument } from "../../utils/document";
+import { initials } from "../../utils/format";
 
 interface PeopleListPageProps<T> {
   icon: LucideIcon;
@@ -34,10 +35,6 @@ interface PeopleListPageProps<T> {
   onClearExtra?: () => void;
 }
 
-const initials = (name: string) => {
-  const parts = name.trim().split(/\s+/);
-  return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
-};
 
 function PersonCell({ person }: { person: Person }) {
   const detail = formatDocument(person.document) || person.email || person.phone;

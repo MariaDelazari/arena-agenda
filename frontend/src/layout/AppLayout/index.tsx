@@ -18,6 +18,7 @@ import { PERMISSOES, type Permissao } from "../../constants/permissions";
 import { useAuth } from "../../contexts/AuthProvider";
 import { useAppMessage } from "../../contexts/MessageProvider";
 import { getApiErrorMessage } from "../../utils/apiError";
+import { initials } from "../../utils/format";
 
 interface ItemMenu {
   to: string;
@@ -52,10 +53,6 @@ const MENU: { title?: string; items: ItemMenu[] }[] = [
   },
 ];
 
-function initials(name: string) {
-  const parts = name.trim().split(/\s+/);
-  return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
-}
 
 export function AppLayout() {
   const { user, can, signOut } = useAuth();

@@ -6,6 +6,7 @@ import type { SavePersonService } from "@/modules/people/application/services/Sa
 import type { IPermissionGroupRepository } from "@/modules/permission_groups/domain/repositories/IPermissionGroupRepository";
 import type { CreateLoginService } from "@/modules/users/application/services/CreateLoginService";
 import type { IUserRepository } from "@/modules/users/domain/repositories/IUserRepository";
+import { canAssignGroup } from "@/modules/permission_groups/domain/utils/hasPermission";
 import type { ICreateEmployeeDto } from "../dto/IEmployeeDto";
 
 interface IDependencies {
@@ -20,14 +21,15 @@ interface IDependencies {
 export class CreateEmployeeService {
   constructor(private readonly deps: IDependencies) {}
 
-  async execute({ actorId, data }: { actorId: string; data: ICreateEmployeeDto }): Promise<{ employee: Employee }> {
+  async execute({ actor, data }: { actor: Express.Request["user"]; data: ICreateEmployeeDto }): Promise<{ employee: Employee }> {
     const { employeeRepository, permissionGroupRepository, userRepository, savePerson, createLogin, auditEventRepository } = this.deps;
 
     const employee = await employeeRepository.runInTransaction(async (manager) => {
       const group = await permissionGroupRepository.findById(data.permissionGroupId, manager);
       if (!group?.active) throw new AppError("Escolha um grupo de permissão ativo.", 400);
+      if (!canAssignGroup(actor, group)) throw new AppError("Você só pode atribuir grupos com permissões que você também possui.", 403);
 
-      const person = await savePerson.execute({ data: data.person }, manager);
+      const person = await savePerson.execute({ actor, data: data.person }, manager);
       if (await employeeRepository.findByPersonId(person.id, manager)) {
         throw new AppError("Esta pessoa já está cadastrada como funcionário.", 409);
       }
@@ -38,7 +40,7 @@ export class CreateEmployeeService {
       }
 
       const created = await employeeRepository.create({ personId: person.id, permissionGroupId: group.id, hiredOn: data.hiredOn }, manager);
-      await auditEventRepository.create({ actorId, entityType: "person", entityId: person.id, action: "EMPLOYEE_CREATED" }, manager);
+      await auditEventRepository.create({ actorId: actor.id, entityType: "person", entityId: person.id, action: "EMPLOYEE_CREATED" }, manager);
       return created;
     });
 

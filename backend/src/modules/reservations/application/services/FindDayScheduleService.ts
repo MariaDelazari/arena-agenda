@@ -11,7 +11,7 @@ interface IDependencies {
 }
 
 interface IRequest {
-  userId: string;
+  viewer: { id: string; personId: string };
   date: string;
 }
 
@@ -27,7 +27,7 @@ interface IGymDay {
 export class FindDayScheduleService {
   constructor(private readonly deps: IDependencies) {}
 
-  async execute({ userId, date }: IRequest): Promise<{ date: string; gyms: IGymDay[] }> {
+  async execute({ viewer, date }: IRequest): Promise<{ date: string; gyms: IGymDay[] }> {
     const { reservationRepository, findGyms, findOperatingWindows } = this.deps;
     const [{ gyms }, reservations] = await Promise.all([
       findGyms.execute({ includeInactive: false, search: "" }),
@@ -41,7 +41,7 @@ export class FindDayScheduleService {
         minLeadMinutes: gym.minLeadMinutes,
         maxLeadDays: gym.maxLeadDays,
         hours: await findOperatingWindows.execute({ gymId: gym.id, date }),
-        occupied: reservations.filter((reservation) => reservation.gymId === gym.id).map((reservation) => toOccupiedSlot(reservation, userId)),
+        occupied: reservations.filter((reservation) => reservation.gymId === gym.id).map((reservation) => toOccupiedSlot(reservation, viewer)),
       })),
     );
 

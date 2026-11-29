@@ -56,6 +56,10 @@ export class TypeOrmPermissionGroupRepository implements IPermissionGroupReposit
     return exists;
   }
 
+  async lockManagers(manager: EntityManager): Promise<void> {
+    await manager.query(`SELECT pg_advisory_xact_lock(hashtext('permission_group_managers'))`);
+  }
+
   save(group: PermissionGroup, manager?: EntityManager): Promise<PermissionGroup> {
     return this.getRepository(manager).save(group);
   }

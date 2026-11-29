@@ -6,7 +6,6 @@ import { makeUserRepository } from "@/modules/users/infra/factories/makeUserRepo
 import { UserViewModel } from "@/modules/users/infra/http/viewModels/UserViewModel";
 import {
   makeAuthenticateService,
-  makeCreateSessionService,
   makeLogoutService,
   makeRefreshSessionService,
   makeRequestPasswordResetService,

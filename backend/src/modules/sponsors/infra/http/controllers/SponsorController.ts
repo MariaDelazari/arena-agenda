@@ -25,14 +25,14 @@ export class SponsorController {
 
   async create(request: Request, response: Response): Promise<Response> {
     const data = patrocinadorBodySchema.parse(request.body);
-    const { sponsor } = await makeSaveSponsorService().execute({ actorId: request.user.id, data });
+    const { sponsor } = await makeSaveSponsorService().execute({ actor: request.user, data });
     return response.status(201).json(SponsorViewModel.toHTTP(sponsor));
   }
 
   async update(request: Request, response: Response): Promise<Response> {
     const { id } = idParamsSchema.parse(request.params);
     const data = patrocinadorBodySchema.parse(request.body);
-    const { sponsor } = await makeSaveSponsorService().execute({ actorId: request.user.id, id, data });
+    const { sponsor } = await makeSaveSponsorService().execute({ actor: request.user, id, data });
     return response.json(SponsorViewModel.toHTTP(sponsor));
   }
 

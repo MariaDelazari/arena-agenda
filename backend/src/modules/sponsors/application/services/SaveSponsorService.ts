@@ -12,12 +12,12 @@ export class SaveSponsorService {
     private readonly auditEventRepository: IAuditEventRepository,
   ) {}
 
-  async execute({ actorId, id, data }: { actorId: string; id?: string; data: ISponsorDto }): Promise<{ sponsor: Sponsor }> {
+  async execute({ actor, id, data }: { actor: Express.Request["user"]; id?: string; data: ISponsorDto }): Promise<{ sponsor: Sponsor }> {
     const sponsor = await this.sponsorRepository.runInTransaction(async (manager) => {
       const current = id ? await this.sponsorRepository.findById(id, manager) : null;
       if (id && !current) throw new AppError("Patrocinador não encontrado.", 404);
 
-      const person = await this.savePerson.execute({ data: data.person, personId: current?.personId }, manager);
+      const person = await this.savePerson.execute({ actor, data: data.person, personId: current?.personId }, manager);
       const existing = await this.sponsorRepository.findByPersonId(person.id, manager);
       if (existing && existing.id !== id) throw new AppError("Esta pessoa já está cadastrada como patrocinador.", 409);
 
@@ -26,7 +26,7 @@ export class SaveSponsorService {
         : await this.sponsorRepository.create({ personId: person.id, contribution: data.contribution, active: data.active }, manager);
 
       await this.auditEventRepository.create(
-        { actorId, entityType: "person", entityId: person.id, action: current ? "SPONSOR_UPDATED" : "SPONSOR_CREATED" },
+        { actorId: actor.id, entityType: "person", entityId: person.id, action: current ? "SPONSOR_UPDATED" : "SPONSOR_CREATED" },
         manager,
       );
       return saved;

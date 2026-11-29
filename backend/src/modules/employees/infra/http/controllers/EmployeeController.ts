@@ -25,7 +25,7 @@ export class EmployeeController {
 
   async create(request: Request, response: Response): Promise<Response> {
     const data = criarFuncionarioBodySchema.parse(request.body);
-    const { employee } = await makeCreateEmployeeService().execute({ actorId: request.user.id, data });
+    const { employee } = await makeCreateEmployeeService().execute({ actor: request.user, data });
     return response.status(201).json(EmployeeViewModel.toHTTP(employee));
   }
 

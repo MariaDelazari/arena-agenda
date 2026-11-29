@@ -2,7 +2,6 @@ import type { EntityManager } from "typeorm";
 import type { IPaginatedResult } from "@/shared/dto/IPaginationDto";
 import type { IFilterReservationsDto } from "@/modules/reservations/application/dto/IFilterReservationsDto";
 import type { ICreateReservationDto, IDaySummaryDto } from "@/modules/reservations/application/dto/IReservationDto";
-import type { ReservationKind } from "../enums/ReservationKind";
 import type { Reservation } from "../models/Reservation";
 
 export interface IReservationRepository {

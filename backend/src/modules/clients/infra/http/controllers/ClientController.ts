@@ -45,7 +45,7 @@ export class ClientController {
   async update(request: Request, response: Response): Promise<Response> {
     const { id } = idParamsSchema.parse(request.params);
     const data = atualizarClienteBodySchema.parse(request.body);
-    const { client } = await makeUpdateClientService().execute({ actorId: request.user.id, id, data });
+    const { client } = await makeUpdateClientService().execute({ actor: request.user, id, data });
     return response.json(ClientViewModel.toHTTP(client));
   }
 }

@@ -9,7 +9,7 @@ export interface OccupiedSlot {
   title: string | null;
 }
 
-export function toOccupiedSlot({ starts, ends, kind, title, userId }: Reservation, viewerId: string): OccupiedSlot {
-  const mine = userId === viewerId;
+export function toOccupiedSlot({ starts, ends, kind, title, userId, client }: Reservation, viewer: { id: string; personId: string }): OccupiedSlot {
+  const mine = userId === viewer.id || client?.personId === viewer.personId;
   return { starts, ends, kind, mine, title: mine || kind === ReservationKind.BLOCK ? title : null };
 }

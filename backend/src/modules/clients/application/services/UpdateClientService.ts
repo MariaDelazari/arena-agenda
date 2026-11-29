@@ -23,7 +23,7 @@ interface IDependencies {
 export class UpdateClientService {
   constructor(private readonly deps: IDependencies) {}
 
-  async execute({ actorId, id, data }: { actorId: string; id: string; data: IUpdateClientDto }): Promise<{ client: Client }> {
+  async execute({ actor, id, data }: { actor: Express.Request["user"]; id: string; data: IUpdateClientDto }): Promise<{ client: Client }> {
     const { clientRepository, employeeRepository, userRepository, sessionRepository, reservationRepository, savePerson, auditEventRepository } = this.deps;
 
     const client = await clientRepository.runInTransaction(async (manager) => {
@@ -36,7 +36,7 @@ export class UpdateClientService {
       }
 
       const active = current.status === ClientStatus.APPROVED ? data.active : current.active;
-      await savePerson.execute({ data: data.person, personId: current.personId }, manager);
+      await savePerson.execute({ actor, data: data.person, personId: current.personId }, manager);
       await clientRepository.save(Object.assign(current, { team: data.team, active }), manager);
 
       const employee = await employeeRepository.findByPersonId(current.personId, manager);
@@ -46,7 +46,7 @@ export class UpdateClientService {
         if (!active) await sessionRepository.deleteByUserId(user.id, manager);
       }
 
-      await auditEventRepository.create({ actorId, entityType: "person", entityId: current.personId, action: "CLIENT_UPDATED" }, manager);
+      await auditEventRepository.create({ actorId: actor.id, entityType: "person", entityId: current.personId, action: "CLIENT_UPDATED" }, manager);
       return (await clientRepository.findById(id, manager))!;
     });
 

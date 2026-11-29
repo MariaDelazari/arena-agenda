@@ -40,6 +40,16 @@ export class TypeOrmPersonRepository implements IPersonRepository {
     return this.getRepository(manager).findOneBy({ id });
   }
 
+  async findRoles(id: string, manager: EntityManager): Promise<PersonRole[]> {
+    const [row]: { employee: boolean; client: boolean; sponsor: boolean }[] = await manager.query(
+      `SELECT EXISTS (SELECT 1 FROM employees WHERE person_id = $1) AS employee,
+              EXISTS (SELECT 1 FROM clients WHERE person_id = $1) AS client,
+              EXISTS (SELECT 1 FROM sponsors WHERE person_id = $1) AS sponsor`,
+      [id],
+    );
+    return (["employee", "client", "sponsor"] as const).filter((role) => row[role]);
+  }
+
   findByDocument(document: string, manager?: EntityManager): Promise<Person | null> {
     return this.getRepository(manager).findOneBy({ document });
   }

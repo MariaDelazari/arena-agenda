@@ -12,7 +12,7 @@ interface IDependencies {
 }
 
 interface IRequest {
-  userId: string;
+  viewer: { id: string; personId: string };
   gymId: string;
   start: string;
 }
@@ -26,7 +26,7 @@ interface IDaySchedule {
 export class FindWeekScheduleService {
   constructor(private readonly deps: IDependencies) {}
 
-  async execute({ userId, gymId, start }: IRequest): Promise<{ days: IDaySchedule[] }> {
+  async execute({ viewer, gymId, start }: IRequest): Promise<{ days: IDaySchedule[] }> {
     const { reservationRepository, findGymById, findOperatingWindows } = this.deps;
     await findGymById.execute({ id: gymId });
 
@@ -39,7 +39,7 @@ export class FindWeekScheduleService {
       hours: windowsOn(date),
       occupied: reservations
         .filter((reservation) => reservation.date === date)
-        .map((reservation) => toOccupiedSlot(reservation, userId)),
+        .map((reservation) => toOccupiedSlot(reservation, viewer)),
     }));
 
     return { days };

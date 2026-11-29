@@ -34,3 +34,8 @@ export const weekdays = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-fei
 export function plural(count: number, singular: string, pluralForm: string): string {
   return `${count} ${count === 1 ? singular : pluralForm}`;
 }
+
+export function initials(name: string): string {
+  const parts = name.trim().split(/\s+/);
+  return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
+}
