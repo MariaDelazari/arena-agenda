@@ -2,154 +2,76 @@
 
 Aplicação web para gerenciamento e agendamento de ginásios esportivos públicos, desenvolvida conforme o artigo *Arena Fácil* (IFPR — Campus Umuarama). Clientes criam conta pelo site (o acesso é liberado depois da aprovação da equipe), consultam horários livres e gerenciam as próprias reservas. A equipe da prefeitura (funcionários) acessa o que o seu grupo de permissão libera: dashboard, agendamentos de todos, ginásios, funcionamento, pessoas (funcionários, clientes e patrocinadores) e grupos de permissão.
 
-## Tecnologias
+## Como instalar
 
-| Camada    | Tecnologias                                                                                     |
-| --------- | ----------------------------------------------------------------------------------------------- |
-| Front-end | React, TypeScript, Vite, React Router, React Hook Form, Tailwind CSS, Lucide, axios              |
-| Back-end  | Node.js, TypeScript (executado com tsx), Express, Zod, bcrypt, JWT, cookie-parser, CORS, dotenv |
-| Dados     | PostgreSQL com TypeORM (entidades, repositórios e migrações)                                    |
-| Ambiente  | Docker e Docker Compose (contêineres separados para banco, API e interface; volume para o banco) |
+São só quatro passos. Não é preciso instalar banco de dados nem configurar nada.
 
-A organização do código segue o projeto de referência [LookOS](https://github.com/MariaDelazari/lookos-salon).
+### 1. Instale o Git e o Docker
 
-## Instalação passo a passo
+**Windows**
 
-O jeito recomendado de rodar o projeto é com Docker: banco, API e interface sobem juntos com um único comando, sem instalar Node.js nem PostgreSQL na máquina.
+1. Baixe e instale o Git: <https://git-scm.com/download/win>. Clique em **Next** em todas as telas.
+2. Baixe e instale o Docker Desktop: <https://www.docker.com/products/docker-desktop/>. Clique em **Next** em todas as telas e reinicie o computador se ele pedir.
+3. Abra o **Docker Desktop** e deixe-o aberto.
 
-### 1. Instale os programas necessários
-
-| Programa | Para quê | Como instalar |
-| -------- | -------- | ------------- |
-| Git | Baixar o código | Linux (Ubuntu/Debian): `sudo apt install git` · Windows e macOS: <https://git-scm.com/downloads> |
-| Docker com Docker Compose | Rodar banco, API e interface | Linux: <https://docs.docker.com/engine/install/> · Windows e macOS: Docker Desktop em <https://www.docker.com/products/docker-desktop/> |
-
-Confira se ficou tudo instalado (os dois comandos devem mostrar uma versão):
+**Linux (Ubuntu)**
 
 ```sh
-git --version
-docker compose version
+sudo apt install -y git curl
+curl -fsSL https://get.docker.com | sudo sh
 ```
 
-No Linux, para usar o Docker sem `sudo`, rode `sudo usermod -aG docker $USER` e entre de novo na sessão. No Windows e no macOS, deixe o Docker Desktop aberto enquanto usa o sistema.
+### 2. Baixe o projeto
 
-### 2. Pegue o link do repositório
-
-1. Abra a página do projeto no GitHub: <https://github.com/MariaDelazari/arena-agenda>.
-2. Clique no botão verde **Code**.
-3. Na aba **HTTPS**, copie o link: `https://github.com/MariaDelazari/arena-agenda.git`.
-
-### 3. Clone o projeto
-
-Abra um terminal (no Windows, o PowerShell ou o Git Bash), vá até a pasta onde quer guardar o projeto e rode:
+Abra o terminal (no Windows, procure por **Git Bash** no menu Iniciar) e rode:
 
 ```sh
 git clone https://github.com/MariaDelazari/arena-agenda.git
 cd arena-agenda
 ```
 
-Todos os comandos seguintes são executados dentro da pasta `arena-agenda`.
+O link vem do botão verde **Code** na página do projeto no GitHub.
 
-### 4. Crie o arquivo de configuração
-
-O arquivo `.env` guarda senhas e configurações locais e não vai para o GitHub. Crie-o a partir do modelo:
-
-```sh
-cp .env.example .env          # Linux, macOS e Git Bash
-copy .env.example .env        # PowerShell ou Prompt do Windows
-```
-
-Abra o `.env` em um editor e preencha `JWT_SECRET` com um texto longo e aleatório (32 caracteres ou mais). Para gerar um:
-
-```sh
-openssl rand -hex 32
-```
-
-Sem o `JWT_SECRET`, o sistema funciona, mas todos precisam entrar de novo sempre que a API reiniciar. As outras variáveis já vêm com valores que funcionam; a tabela [Variáveis de ambiente](#variáveis-de-ambiente) explica cada uma.
-
-### 5. Suba o sistema
+### 3. Ligue o sistema
 
 ```sh
 docker compose up -d --build
 ```
 
-Na primeira vez, o Docker baixa as imagens e instala as dependências, o que leva alguns minutos. Na inicialização, a API cria as tabelas e os dados iniciais. Para acompanhar até ficar pronto:
+No Linux, coloque `sudo` na frente: `sudo docker compose up -d --build`.
 
-```sh
-docker compose ps
-```
+A primeira vez leva alguns minutos.
 
-O sistema está pronto quando `arena-backend` aparecer como `healthy`.
+### 4. Abra no navegador
 
-### 6. Acesse
-
-| Serviço   | Endereço                      |
-| --------- | ----------------------------- |
-| Interface | <http://localhost:8081>       |
-| API       | <http://localhost:3333/api>   |
-| Banco     | `localhost:5435` (PostgreSQL) |
-
-Entre com o administrador criado pelo seed:
+Acesse <http://localhost:8081> e entre com:
 
 - **Email:** `admin@gmail.com`
 - **Senha:** `123456`
 
-Troque a senha em **Meu perfil** antes de usar dados reais. O administrador pertence ao grupo **Administrador**, que tem todas as permissões. Pelo menu **Pessoas** você cadastra funcionários (com o grupo de permissão de cada um), clientes e patrocinadores.
-
-O seed de demonstração (`SEED_DEMO=true`) também cria três ginásios em Perobal/PR, com funcionamento, reservas, um bloqueio e um feriado. Ele roda uma única vez por banco.
+Troque a senha em **Meu perfil** depois de entrar.
 
 ## Uso no dia a dia
 
-| Tarefa | Comando |
-| ------ | ------- |
-| Ligar o sistema | `docker compose up -d` |
-| Desligar o sistema (os dados são mantidos) | `docker compose down` |
-| Ver se está tudo rodando | `docker compose ps` |
-| Ver os logs da API (inclui o link de redefinição de senha, se não houver SMTP) | `docker compose logs -f backend` |
-| Reiniciar só a API | `docker compose restart backend` |
+Dentro da pasta `arena-agenda` (no Windows, com o Docker Desktop aberto):
 
-Depois de ligar o computador, basta abrir o Docker (no Windows e no macOS) e rodar `docker compose up -d` dentro da pasta do projeto.
+| Para | Rode |
+| ---- | ---- |
+| Ligar | `docker compose up -d` |
+| Desligar | `docker compose down` |
+| Atualizar para a versão nova | `git pull` e depois `docker compose up -d --build` |
 
-### Atualizar para a versão mais recente
+Desligar não apaga nada: os dados continuam lá na próxima vez que você ligar.
 
-```sh
-git pull
-docker compose up -d --build
-```
+Se a tela abrir mas o login der erro logo depois de ligar, espere um minuto: o sistema ainda está iniciando.
 
-As migrações novas são aplicadas automaticamente quando a API sobe, sem perder os dados.
+## Configurações opcionais
 
-### Backup e restauração do banco
+O sistema funciona sem configuração. Para mudar portas, senhas do banco ou ativar o envio de email, copie `.env.example` para `.env`, ajuste os valores e rode `docker compose up -d` de novo. Recomenda-se preencher `JWT_SECRET` com um texto aleatório longo (ex.: `openssl rand -hex 32`); sem ele, todos precisam entrar de novo sempre que o sistema reinicia.
 
-```sh
-docker compose exec -T postgres pg_dump -U arena arena > backup.sql      # gera o backup
-docker compose exec -T postgres psql -U arena arena < backup.sql         # restaura em um banco vazio
-```
+Para apagar todos os dados e recomeçar do zero: `docker compose down -v`.
 
-Troque `arena` pelos valores de `POSTGRES_USER` e `POSTGRES_DB` se você os alterou no `.env`.
-
-### Recomeçar do zero
-
-```sh
-docker compose down -v
-docker compose up -d --build
-```
-
-O `-v` apaga o volume `postgres_data` com **todos os dados**. Na subida seguinte, o banco é recriado com o administrador e os dados de demonstração.
-
-### Problemas comuns
-
-| Sintoma | Solução |
-| ------- | ------- |
-| `port is already allocated` ao subir | Outra aplicação usa a porta. Troque `FRONTEND_PORT`, `BACKEND_PORT` ou `POSTGRES_PORT_HOST` no `.env` e suba de novo. |
-| `permission denied` ao rodar `docker` no Linux | Rode `sudo usermod -aG docker $USER` e entre de novo na sessão. |
-| O login não funciona ao acessar pelo IP da máquina (ex.: `http://192.168.0.10:8081`) | Os cookies exigem HTTPS fora do `localhost`. Defina `COOKIE_SECURE=false` no `.env` e rode `docker compose up -d`. |
-| Todos são desconectados a cada reinício | Preencha `JWT_SECRET` no `.env`. |
-| A tela abre, mas mostra erro ao entrar logo depois de subir | A API ainda está iniciando. Espere `arena-backend` ficar `healthy` em `docker compose ps`. |
-
-O banco e a API ficam acessíveis apenas na própria máquina (`127.0.0.1`); a interface acessa a API pela rede interna do Docker.
-
-## Variáveis de ambiente
+### Variáveis de ambiente
 
 | Variável                                          | Padrão                  | Uso                                                        |
 | ------------------------------------------------- | ----------------------- | ---------------------------------------------------------- |
@@ -163,6 +85,17 @@ O banco e a API ficam acessíveis apenas na própria máquina (`127.0.0.1`); a i
 | `SEED_DEMO`                                       | `true`                  | Cria os dados de demonstração                              |
 
 Os navegadores aceitam cookies `Secure` em `http://localhost`. Para acessar pelo IP da máquina sem HTTPS (ex.: `http://192.168.0.10:8081`), defina `COOKIE_SECURE=false`.
+
+## Tecnologias
+
+| Camada    | Tecnologias                                                                                     |
+| --------- | ----------------------------------------------------------------------------------------------- |
+| Front-end | React, TypeScript, Vite, React Router, React Hook Form, Tailwind CSS, Lucide, axios              |
+| Back-end  | Node.js, TypeScript (executado com tsx), Express, Zod, bcrypt, JWT, cookie-parser, CORS, dotenv |
+| Dados     | PostgreSQL com TypeORM (entidades, repositórios e migrações)                                    |
+| Ambiente  | Docker e Docker Compose (contêineres separados para banco, API e interface; volume para o banco) |
+
+A organização do código segue o projeto de referência [LookOS](https://github.com/MariaDelazari/lookos-salon).
 
 ## Desenvolvimento sem Docker
 
