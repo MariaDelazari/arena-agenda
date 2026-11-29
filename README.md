@@ -45,27 +45,6 @@ Desligar não apaga nada: os dados continuam lá na próxima vez que você ligar
 
 Se a tela abrir mas o login der erro logo depois de ligar, espere um minuto: o sistema ainda está iniciando.
 
-## Publicar em um servidor
-
-Para um servidor com Traefik (rede externa `proxy`), use o `docker-compose.prod.yml`. Nele só a interface fica exposta, pelo domínio; a API e o banco ficam em uma rede interna, e os dados de demonstração não são criados.
-
-No servidor, dentro da pasta do projeto, crie um `.env` com:
-
-```env
-DOMINIO=seu-dominio.com.br
-POSTGRES_PASSWORD=uma-senha-forte
-ADMIN_PASSWORD=senha-do-administrador
-JWT_SECRET=resultado-de-openssl-rand-hex-32
-```
-
-E suba com:
-
-```sh
-docker compose -f docker-compose.prod.yml up -d --build
-```
-
-O login usa cookies que só funcionam em `https://`. Se o site for aberto em `http://`, acrescente `COOKIE_SECURE=false` ao `.env`. Troque a senha do administrador assim que entrar.
-
 ## Configurações opcionais
 
 O sistema funciona sem configuração. Para mudar portas, senhas do banco ou ativar o envio de email, copie `.env.example` para `.env`, ajuste os valores e rode `docker compose up -d` de novo. Recomenda-se preencher `JWT_SECRET` com um texto aleatório longo (ex.: `openssl rand -hex 32`); sem ele, todos precisam entrar de novo sempre que o sistema reinicia.
