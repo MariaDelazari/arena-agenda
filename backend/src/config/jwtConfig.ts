@@ -7,6 +7,6 @@ if (!env.JWT_SECRET) {
 
 export const jwtConfig = {
   secret: env.JWT_SECRET || randomBytes(48).toString("hex"),
-  accessExpiresInSeconds: 15 * 60,
+  accessExpiresInSeconds: 7 * 24 * 60 * 60,
   refreshExpiresInSeconds: 7 * 24 * 60 * 60,
 };

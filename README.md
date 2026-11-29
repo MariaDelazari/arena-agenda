@@ -13,32 +13,143 @@ Aplicação web para gerenciamento e agendamento de ginásios esportivos públic
 
 A organização do código segue o projeto de referência [LookOS](https://github.com/MariaDelazari/lookos-salon).
 
-## Como rodar com Docker
+## Instalação passo a passo
 
-Requisitos: Docker com Docker Compose.
+O jeito recomendado de rodar o projeto é com Docker: banco, API e interface sobem juntos com um único comando, sem instalar Node.js nem PostgreSQL na máquina.
+
+### 1. Instale os programas necessários
+
+| Programa | Para quê | Como instalar |
+| -------- | -------- | ------------- |
+| Git | Baixar o código | Linux (Ubuntu/Debian): `sudo apt install git` · Windows e macOS: <https://git-scm.com/downloads> |
+| Docker com Docker Compose | Rodar banco, API e interface | Linux: <https://docs.docker.com/engine/install/> · Windows e macOS: Docker Desktop em <https://www.docker.com/products/docker-desktop/> |
+
+Confira se ficou tudo instalado (os dois comandos devem mostrar uma versão):
 
 ```sh
-cp .env.example .env    # ajuste senhas e defina JWT_SECRET (ex.: openssl rand -hex 32)
+git --version
+docker compose version
+```
+
+No Linux, para usar o Docker sem `sudo`, rode `sudo usermod -aG docker $USER` e entre de novo na sessão. No Windows e no macOS, deixe o Docker Desktop aberto enquanto usa o sistema.
+
+### 2. Pegue o link do repositório
+
+1. Abra a página do projeto no GitHub: <https://github.com/MariaDelazari/arena-agenda>.
+2. Clique no botão verde **Code**.
+3. Na aba **HTTPS**, copie o link: `https://github.com/MariaDelazari/arena-agenda.git`.
+
+### 3. Clone o projeto
+
+Abra um terminal (no Windows, o PowerShell ou o Git Bash), vá até a pasta onde quer guardar o projeto e rode:
+
+```sh
+git clone https://github.com/MariaDelazari/arena-agenda.git
+cd arena-agenda
+```
+
+Todos os comandos seguintes são executados dentro da pasta `arena-agenda`.
+
+### 4. Crie o arquivo de configuração
+
+O arquivo `.env` guarda senhas e configurações locais e não vai para o GitHub. Crie-o a partir do modelo:
+
+```sh
+cp .env.example .env          # Linux, macOS e Git Bash
+copy .env.example .env        # PowerShell ou Prompt do Windows
+```
+
+Abra o `.env` em um editor e preencha `JWT_SECRET` com um texto longo e aleatório (32 caracteres ou mais). Para gerar um:
+
+```sh
+openssl rand -hex 32
+```
+
+Sem o `JWT_SECRET`, o sistema funciona, mas todos precisam entrar de novo sempre que a API reiniciar. As outras variáveis já vêm com valores que funcionam; a tabela [Variáveis de ambiente](#variáveis-de-ambiente) explica cada uma.
+
+### 5. Suba o sistema
+
+```sh
 docker compose up -d --build
 ```
 
-| Serviço   | Endereço                        |
-| --------- | ------------------------------- |
-| Interface | <http://localhost:8081>         |
-| API       | <http://localhost:3333/api>     |
-| Banco     | `localhost:5435` (PostgreSQL)   |
+Na primeira vez, o Docker baixa as imagens e instala as dependências, o que leva alguns minutos. Na inicialização, a API cria as tabelas e os dados iniciais. Para acompanhar até ficar pronto:
+
+```sh
+docker compose ps
+```
+
+O sistema está pronto quando `arena-backend` aparecer como `healthy`.
+
+### 6. Acesse
+
+| Serviço   | Endereço                      |
+| --------- | ----------------------------- |
+| Interface | <http://localhost:8081>       |
+| API       | <http://localhost:3333/api>   |
+| Banco     | `localhost:5435` (PostgreSQL) |
+
+Entre com o administrador criado pelo seed:
+
+- **Email:** `admin@gmail.com`
+- **Senha:** `123456`
+
+Troque a senha em **Meu perfil** antes de usar dados reais. O administrador pertence ao grupo **Administrador**, que tem todas as permissões. Pelo menu **Pessoas** você cadastra funcionários (com o grupo de permissão de cada um), clientes e patrocinadores.
+
+O seed de demonstração (`SEED_DEMO=true`) também cria três ginásios em Perobal/PR, com funcionamento, reservas, um bloqueio e um feriado. Ele roda uma única vez por banco.
+
+## Uso no dia a dia
+
+| Tarefa | Comando |
+| ------ | ------- |
+| Ligar o sistema | `docker compose up -d` |
+| Desligar o sistema (os dados são mantidos) | `docker compose down` |
+| Ver se está tudo rodando | `docker compose ps` |
+| Ver os logs da API (inclui o link de redefinição de senha, se não houver SMTP) | `docker compose logs -f backend` |
+| Reiniciar só a API | `docker compose restart backend` |
+
+Depois de ligar o computador, basta abrir o Docker (no Windows e no macOS) e rodar `docker compose up -d` dentro da pasta do projeto.
+
+### Atualizar para a versão mais recente
+
+```sh
+git pull
+docker compose up -d --build
+```
+
+As migrações novas são aplicadas automaticamente quando a API sobe, sem perder os dados.
+
+### Backup e restauração do banco
+
+```sh
+docker compose exec -T postgres pg_dump -U arena arena > backup.sql      # gera o backup
+docker compose exec -T postgres psql -U arena arena < backup.sql         # restaura em um banco vazio
+```
+
+Troque `arena` pelos valores de `POSTGRES_USER` e `POSTGRES_DB` se você os alterou no `.env`.
+
+### Recomeçar do zero
+
+```sh
+docker compose down -v
+docker compose up -d --build
+```
+
+O `-v` apaga o volume `postgres_data` com **todos os dados**. Na subida seguinte, o banco é recriado com o administrador e os dados de demonstração.
+
+### Problemas comuns
+
+| Sintoma | Solução |
+| ------- | ------- |
+| `port is already allocated` ao subir | Outra aplicação usa a porta. Troque `FRONTEND_PORT`, `BACKEND_PORT` ou `POSTGRES_PORT_HOST` no `.env` e suba de novo. |
+| `permission denied` ao rodar `docker` no Linux | Rode `sudo usermod -aG docker $USER` e entre de novo na sessão. |
+| O login não funciona ao acessar pelo IP da máquina (ex.: `http://192.168.0.10:8081`) | Os cookies exigem HTTPS fora do `localhost`. Defina `COOKIE_SECURE=false` no `.env` e rode `docker compose up -d`. |
+| Todos são desconectados a cada reinício | Preencha `JWT_SECRET` no `.env`. |
+| A tela abre, mas mostra erro ao entrar logo depois de subir | A API ainda está iniciando. Espere `arena-backend` ficar `healthy` em `docker compose ps`. |
 
 O banco e a API ficam acessíveis apenas na própria máquina (`127.0.0.1`); a interface acessa a API pela rede interna do Docker.
 
-Na inicialização, a API aplica as migrações pendentes e executa os seeds. Os dados ficam no volume `postgres_data` e são mantidos quando os contêineres são recriados. Para recomeçar do zero: `docker compose down -v`.
-
-### Acesso inicial
-
-O seed cria o grupo de permissão **Administrador** (todas as permissões) e um funcionário desse grupo: email `admin@example.com` e senha `123456`. Troque a senha em **Meu perfil** antes de usar dados reais.
-
-O seed de demonstração (`SEED_DEMO=true`) cria três ginásios em Perobal/PR com funcionamento, reservas, um bloqueio e um feriado. Ele roda uma única vez por banco.
-
-### Variáveis de ambiente
+## Variáveis de ambiente
 
 | Variável                                          | Padrão                  | Uso                                                        |
 | ------------------------------------------------- | ----------------------- | ---------------------------------------------------------- |
@@ -144,7 +255,7 @@ Tabelas: `people`, `employees`, `clients`, `sponsors`, `permission_groups`, `use
 - Após 20 senhas incorretas para o mesmo email, o login fica bloqueado por 5 minutos.
 - Cadastros feitos pelo site ficam pendentes até um funcionário com a permissão `clientes.aprovar` aprovar. O login só informa a pendência quando a senha está correta.
 - Esqueci minha senha: link de uso único, válido por 30 minutos e guardado no banco apenas como hash; a resposta é a mesma para emails cadastrados ou não. Trocar ou redefinir a senha encerra as sessões e invalida os tokens de acesso já emitidos.
-- Token de acesso JWT (15 minutos) e refresh token JWT (7 dias), em cookies `HttpOnly`, `Secure` e `SameSite=Strict`. O refresh token é rotacionado a cada uso e armazenado no banco somente como hash; logout e troca de senha encerram as sessões.
+- Token de acesso JWT e refresh token JWT, ambos válidos por 7 dias,, em cookies `HttpOnly`, `Secure` e `SameSite=Strict`. O refresh token é rotacionado a cada uso e armazenado no banco somente como hash; logout e troca de senha encerram as sessões.
 - Autorização verificada no servidor: cada rota exige a permissão correspondente do grupo do funcionário, e clientes acessam só as próprias reservas. O sistema não permite ficar sem um funcionário ativo que gerencie grupos de permissão.
 - CPF e CNPJ validados pelo dígito verificador.
 - Validação das requisições com Zod; consultas pelo TypeORM, sem SQL concatenado.

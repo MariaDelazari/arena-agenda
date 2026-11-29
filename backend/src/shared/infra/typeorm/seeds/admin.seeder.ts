@@ -8,7 +8,7 @@ import { User } from "@/modules/users/infra/typeorm/entities/User";
 
 export const SEED_ADMIN = {
   name: "Administrador",
-  email: "admin@example.com",
+  email: "admin@gmail.com",
   password: "123456",
 } as const;
 
