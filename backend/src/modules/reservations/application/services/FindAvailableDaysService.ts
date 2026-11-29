@@ -1,10 +1,11 @@
+import { hasPermission } from "@/modules/permission_groups/domain/utils/hasPermission";
+import { Permissions } from "@/modules/permission_groups/domain/enums/Permissions";
 import { AppError } from "@/shared/errors/AppError";
 import type { FindGymByIdService } from "@/modules/gyms/application/services/FindGymByIdService";
 import type { FindOperatingWindowsService } from "@/modules/gyms/application/services/FindOperatingWindowsService";
 import { FULL_DAY } from "@/modules/gyms/domain/utils/schedule";
 import type { IReservationRepository } from "@/modules/reservations/domain/repositories/IReservationRepository";
 import { computeSlots } from "@/modules/reservations/domain/utils/slots";
-import { Role } from "@/modules/users/domain/enums/Role";
 import { addDays } from "@/shared/utils/time";
 
 const MAX_DAYS = 31;
@@ -31,8 +32,8 @@ export class FindAvailableDaysService {
   async execute({ user, gymId, from, days, duration, excludeId, outsideHours = false }: IRequest) {
     const { reservationRepository, findGymById, findOperatingWindows } = this.deps;
     if (days < 1 || days > MAX_DAYS) throw new AppError(`Consulte de 1 a ${MAX_DAYS} dias.`, 400);
-    if (outsideHours && user.role !== Role.ADMIN) {
-      throw new AppError("Somente a administração pode reservar fora do horário de funcionamento.", 403);
+    if (outsideHours && !hasPermission(user, Permissions.AGENDAMENTOS_FORA_DO_HORARIO)) {
+      throw new AppError("Você não tem permissão para reservar fora do horário de funcionamento.", 403);
     }
 
     const { gym } = await findGymById.execute({ id: gymId });

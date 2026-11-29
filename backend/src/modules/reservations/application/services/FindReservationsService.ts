@@ -1,4 +1,5 @@
-import { Role } from "@/modules/users/domain/enums/Role";
+import { hasPermission } from "@/modules/permission_groups/domain/utils/hasPermission";
+import { Permissions } from "@/modules/permission_groups/domain/enums/Permissions";
 import type { Reservation } from "@/modules/reservations/domain/models/Reservation";
 import type { IPaginatedResult } from "@/shared/dto/IPaginationDto";
 import type { IReservationRepository } from "@/modules/reservations/domain/repositories/IReservationRepository";
@@ -14,7 +15,7 @@ export class FindReservationsService {
   constructor(private readonly reservationRepository: IReservationRepository) {}
 
   async execute({ user, onlyMine, filter }: IRequest): Promise<IPaginatedResult<Reservation>> {
-    const userId = user.role !== Role.ADMIN || onlyMine ? user.id : undefined;
+    const userId = !hasPermission(user, Permissions.AGENDAMENTOS_GERENCIAR) || onlyMine ? user.id : undefined;
     return this.reservationRepository.findAll({ ...filter, userId });
   }
 }

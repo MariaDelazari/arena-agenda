@@ -18,14 +18,14 @@ interface IDependencies {
 interface IRequest {
   kind: ReservationKind;
   data: IReservationRequestDto;
-  isAdmin: boolean;
+  canBookOutsideHours: boolean;
   excludeId?: string;
 }
 
 export class PrepareReservationService {
   constructor(private readonly deps: IDependencies) {}
 
-  async execute({ kind, data, isAdmin, excludeId }: IRequest, manager: EntityManager): Promise<IReservationIntervalDto> {
+  async execute({ kind, data, canBookOutsideHours, excludeId }: IRequest, manager: EntityManager): Promise<IReservationIntervalDto> {
     const { reservationRepository, findGymById, findOperatingWindows } = this.deps;
     const { gym } = await findGymById.execute({ id: data.gymId, forUpdate: true }, manager);
     const starts = parseTime(data.start);
@@ -34,8 +34,8 @@ export class PrepareReservationService {
     );
 
     if (kind === ReservationKind.BOOKING) {
-      if (data.outsideHours && !isAdmin) {
-        throw new AppError("Somente a administração pode reservar fora do horário de funcionamento.", 403);
+      if (data.outsideHours && !canBookOutsideHours) {
+        throw new AppError("Você não tem permissão para reservar fora do horário de funcionamento.", 403);
       }
       const windows = data.outsideHours ? FULL_DAY : await findOperatingWindows.execute({ gymId: gym.id, date: data.date }, manager);
       const { ends, startsAt, endsAt } = validateBooking(

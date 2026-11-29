@@ -8,7 +8,7 @@ export class ProfileController {
   async update(request: Request, response: Response): Promise<Response> {
     const { name, phone } = atualizarPerfilBodySchema.parse(request.body);
     const { user } = await makeUpdateProfileService().execute({ userId: request.user.id, name, phone });
-    return response.json(UserViewModel.toHTTP(user));
+    return response.json(UserViewModel.toHTTP(user, request.user.permissions));
   }
 
   async changePassword(request: Request, response: Response): Promise<Response> {

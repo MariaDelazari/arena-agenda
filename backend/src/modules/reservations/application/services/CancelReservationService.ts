@@ -1,5 +1,6 @@
+import { hasPermission } from "@/modules/permission_groups/domain/utils/hasPermission";
+import { Permissions } from "@/modules/permission_groups/domain/enums/Permissions";
 import type { IAuditEventRepository } from "@/modules/audit/domain/repositories/IAuditEventRepository";
-import { Role } from "@/modules/users/domain/enums/Role";
 import type { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
 import { ReservationStatus } from "@/modules/reservations/domain/enums/ReservationStatus";
 import type { Reservation } from "@/modules/reservations/domain/models/Reservation";
@@ -32,7 +33,7 @@ export class CancelReservationService {
 
       if (reservation.status === ReservationStatus.CANCELLED) return;
 
-      assertCanChangeReservation(reservation, user.role === Role.ADMIN);
+      assertCanChangeReservation(reservation, hasPermission(user, Permissions.AGENDAMENTOS_GERENCIAR));
 
       await occupiedSlotRepository.release(id, manager);
       const { gym: _gym, user: _user, ...current } = reservation;

@@ -83,7 +83,7 @@ export async function demoSeeder(dataSource: DataSource, admin: User): Promise<v
   for (const [gymIndex, offset, start, duration, title] of bookings) {
     await makeCreateReservationService().execute({
       userId: admin.id,
-      isAdmin: true,
+      canBookOutsideHours: true,
       kind: ReservationKind.BOOKING,
       data: { gymId: gyms[gymIndex].id, date: openDay(gymIndex, offset), start, duration, title, notes: "" },
     });
@@ -91,7 +91,7 @@ export async function demoSeeder(dataSource: DataSource, admin: User): Promise<v
 
   await makeCreateReservationService().execute({
     userId: admin.id,
-    isAdmin: true,
+    canBookOutsideHours: true,
     kind: ReservationKind.BLOCK,
     data: { gymId: gyms[0].id, date: openDay(0, 6), start: "14:00", end: "17:00", title: "Manutenção do piso", notes: "Bloqueio de exemplo." },
   });

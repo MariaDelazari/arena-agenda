@@ -11,7 +11,7 @@ export class ReservationViewModel {
       gymId: reservation.gymId,
       gymName: reservation.gym?.name ?? "",
       userId: reservation.userId,
-      userName: reservation.user?.name ?? "",
+      userName: reservation.user?.person?.name ?? "",
       date: reservation.date,
       starts: reservation.starts,
       ends: reservation.ends,
@@ -29,6 +29,6 @@ export class ReservationViewModel {
   }
 
   static toHTTPHistory(events: AuditEvent[]) {
-    return events.map(({ action, actor, createdAt }) => ({ action, actorName: actor?.name ?? "", createdAt }));
+    return events.map(({ action, actor, createdAt }) => ({ action, actorName: actor?.person?.name ?? "", createdAt }));
   }
 }

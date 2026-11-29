@@ -1,18 +1,14 @@
+import type { Permissions } from "@/modules/permission_groups/domain/enums/Permissions";
 import type { User } from "@/modules/users/domain/models/User";
 
 export class UserViewModel {
-  static toHTTP(user: User) {
+  static toHTTP(user: User, permissions: Permissions[]) {
     return {
       id: user.id,
-      name: user.name,
+      name: user.person.name,
       email: user.email,
-      phone: user.phone,
-      role: user.role,
-      active: user.active,
+      phone: user.person.phone,
+      permissions,
     };
-  }
-
-  static toHTTPList(users: User[], meta: { page: number; limit: number; total: number }) {
-    return { data: users.map(UserViewModel.toHTTP), meta };
   }
 }

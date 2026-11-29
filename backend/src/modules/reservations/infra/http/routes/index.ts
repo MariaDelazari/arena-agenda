@@ -1,5 +1,6 @@
 import { Router } from "express";
-import { ensureAdmin } from "@/shared/infra/http/middleware/ensureAdmin";
+import { ensurePermission } from "@/shared/infra/http/middleware/ensurePermission";
+import { Permissions } from "@/modules/permission_groups/domain/enums/Permissions";
 import { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
 import { ReservationController } from "../controllers/ReservationController";
 
@@ -12,7 +13,7 @@ function reservationRoutes(kind: ReservationKind) {
     response.locals.kind = kind;
     next();
   });
-  if (kind === ReservationKind.BLOCK) routes.use(ensureAdmin);
+  if (kind === ReservationKind.BLOCK) routes.use(ensurePermission(Permissions.FUNCIONAMENTO_CONFIGURAR));
   else {
     routes.get("/availability/days", reservationController.availableDays);
     routes.get("/availability", reservationController.availability);

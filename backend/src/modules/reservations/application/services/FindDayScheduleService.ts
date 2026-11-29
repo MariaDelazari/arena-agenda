@@ -3,7 +3,6 @@ import type { FindOperatingWindowsService } from "@/modules/gyms/application/ser
 import type { Window } from "@/modules/gyms/domain/utils/schedule";
 import type { IReservationRepository } from "@/modules/reservations/domain/repositories/IReservationRepository";
 import { type OccupiedSlot, toOccupiedSlot } from "@/modules/reservations/domain/utils/occupied";
-import { Role } from "@/modules/users/domain/enums/Role";
 
 interface IDependencies {
   reservationRepository: IReservationRepository;
@@ -31,7 +30,7 @@ export class FindDayScheduleService {
   async execute({ userId, date }: IRequest): Promise<{ date: string; gyms: IGymDay[] }> {
     const { reservationRepository, findGyms, findOperatingWindows } = this.deps;
     const [{ gyms }, reservations] = await Promise.all([
-      findGyms.execute({ role: Role.USER, search: "" }),
+      findGyms.execute({ includeInactive: false, search: "" }),
       reservationRepository.findConfirmedByDate(date),
     ]);
 

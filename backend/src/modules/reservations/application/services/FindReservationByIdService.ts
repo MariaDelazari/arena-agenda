@@ -1,6 +1,7 @@
+import { hasPermission } from "@/modules/permission_groups/domain/utils/hasPermission";
+import { Permissions } from "@/modules/permission_groups/domain/enums/Permissions";
 import type { EntityManager } from "typeorm";
 import { AppError } from "@/shared/errors/AppError";
-import { Role } from "@/modules/users/domain/enums/Role";
 import type { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
 import type { Reservation } from "@/modules/reservations/domain/models/Reservation";
 import type { IReservationRepository } from "@/modules/reservations/domain/repositories/IReservationRepository";
@@ -19,7 +20,7 @@ export class FindReservationByIdService {
 
     if (!reservation || reservation.kind !== kind) throw new AppError("Agendamento não encontrado.", 404);
 
-    if (user.role !== Role.ADMIN && reservation.userId !== user.id) {
+    if (!hasPermission(user, Permissions.AGENDAMENTOS_GERENCIAR) && reservation.userId !== user.id) {
       throw new AppError("Você não tem acesso a este agendamento.", 403);
     }
 

@@ -38,7 +38,7 @@ export class TypeOrmReservationRepository implements IReservationRepository {
       ...(date && { date }),
     };
     const term = search ? ILike(`%${search}%`) : undefined;
-    const where = term ? [{ ...base, title: term }, { ...base, gym: { name: term } }, { ...base, user: { name: term } }] : base;
+    const where = term ? [{ ...base, title: term }, { ...base, gym: { name: term } }, { ...base, user: { person: { name: term } } }] : base;
 
     const [data, total] = await this.getRepository().findAndCount({
       where,

@@ -1,12 +1,11 @@
-import type { Role } from "../enums/Role";
+import type { Person } from "@/modules/people/domain/models/Person";
 
 export class User {
   id: string;
-  name: string;
+  personId: string;
+  person: Person;
   email: string;
-  phone: string;
   passwordHash: string;
-  role: Role;
   active: boolean;
   createdAt: Date;
   updatedAt: Date;

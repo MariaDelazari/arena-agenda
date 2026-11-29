@@ -1,8 +1,7 @@
-import { type EntityManager, ILike, type Repository } from "typeorm";
-import type { IPaginatedResult, IPaginationDto } from "@/shared/dto/IPaginationDto";
+import type { EntityManager, Repository } from "typeorm";
 import { postgresConnection } from "@/shared/infra/database/connection";
+import type { Permissions } from "@/modules/permission_groups/domain/enums/Permissions";
 import type { ICreateUserDto } from "@/modules/users/application/dto/ICreateUserDto";
-import { Role } from "@/modules/users/domain/enums/Role";
 import type { IUserRepository } from "@/modules/users/domain/repositories/IUserRepository";
 import { User } from "../entities/User";
 
@@ -11,20 +10,10 @@ export class TypeOrmUserRepository implements IUserRepository {
     return (manager ?? postgresConnection.manager).getRepository(User);
   }
 
-  create(data: ICreateUserDto, manager?: EntityManager): Promise<User> {
+  async create(data: ICreateUserDto, manager?: EntityManager): Promise<User> {
     const repository = this.getRepository(manager);
-    return repository.save(repository.create(data));
-  }
-
-  async findAll({ search, page, limit }: IPaginationDto & { search: string }): Promise<IPaginatedResult<User>> {
-    const term = ILike(`%${search}%`);
-    const [data, total] = await this.getRepository().findAndCount({
-      where: [{ name: term }, { email: term }],
-      order: { name: "ASC" },
-      skip: (page - 1) * limit,
-      take: limit,
-    });
-    return { data, total };
+    const { id } = await repository.save(repository.create(data));
+    return (await this.findById(id, manager))!;
   }
 
   findById(id: string, manager?: EntityManager): Promise<User | null> {
@@ -35,12 +24,21 @@ export class TypeOrmUserRepository implements IUserRepository {
     return this.getRepository(manager).findOneBy({ email });
   }
 
-  save(user: User, manager?: EntityManager): Promise<User> {
-    return this.getRepository(manager).save(user);
+  findByPersonId(personId: string, manager?: EntityManager): Promise<User | null> {
+    return this.getRepository(manager).findOneBy({ personId });
   }
 
-  existsActiveAdmin(manager?: EntityManager): Promise<boolean> {
-    return this.getRepository(manager).existsBy({ role: Role.ADMIN, active: true });
+  async findPermissions(personId: string): Promise<Permissions[]> {
+    const rows: { permissions: Permissions[] }[] = await postgresConnection.query(
+      `SELECT g.permissions FROM employees e JOIN permission_groups g ON g.id = e.permission_group_id
+        WHERE e.person_id = $1 AND e.active AND g.active`,
+      [personId],
+    );
+    return rows[0]?.permissions ?? [];
+  }
+
+  save(user: User, manager?: EntityManager): Promise<User> {
+    return this.getRepository(manager).save(user);
   }
 
   runInTransaction<T>(operation: (manager: EntityManager) => Promise<T>): Promise<T> {

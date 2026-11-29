@@ -1,3 +1,5 @@
+import { hasPermission } from "@/modules/permission_groups/domain/utils/hasPermission";
+import { Permissions } from "@/modules/permission_groups/domain/enums/Permissions";
 import { AppError } from "@/shared/errors/AppError";
 import type { IAuditEventRepository } from "@/modules/audit/domain/repositories/IAuditEventRepository";
 import type { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
@@ -6,7 +8,6 @@ import type { Reservation } from "@/modules/reservations/domain/models/Reservati
 import type { IOccupiedSlotRepository } from "@/modules/reservations/domain/repositories/IOccupiedSlotRepository";
 import type { IReservationRepository } from "@/modules/reservations/domain/repositories/IReservationRepository";
 import { assertCanChangeReservation } from "@/modules/reservations/domain/utils/booking";
-import { Role } from "@/modules/users/domain/enums/Role";
 import type { IReservationRequestDto } from "../dto/IReservationDto";
 import type { FindReservationByIdService } from "./FindReservationByIdService";
 import type { PrepareReservationService } from "./PrepareReservationService";
@@ -38,11 +39,11 @@ export class UpdateReservationService {
       if (reservation.status !== ReservationStatus.CONFIRMED) {
         throw new AppError("Agendamentos cancelados não podem ser remarcados.", 409);
       }
-      assertCanChangeReservation(reservation, user.role === Role.ADMIN);
+      assertCanChangeReservation(reservation, hasPermission(user, Permissions.AGENDAMENTOS_GERENCIAR));
 
       const before = { gymId: reservation.gymId, date: reservation.date, starts: reservation.starts, ends: reservation.ends };
       await occupiedSlotRepository.release(id, manager);
-      const interval = await prepareReservation.execute({ kind, data, isAdmin: user.role === Role.ADMIN, excludeId: id }, manager);
+      const interval = await prepareReservation.execute({ kind, data, canBookOutsideHours: hasPermission(user, Permissions.AGENDAMENTOS_FORA_DO_HORARIO), excludeId: id }, manager);
 
       const { gym: _gym, user: _user, ...current } = reservation;
       const updated = { ...current, ...interval, gymId: data.gymId, date: data.date, title: data.title, notes: data.notes, outsideHours: Boolean(data.outsideHours) };

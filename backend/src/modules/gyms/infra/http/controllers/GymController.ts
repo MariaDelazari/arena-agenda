@@ -1,3 +1,5 @@
+import { hasPermission } from "@/modules/permission_groups/domain/utils/hasPermission";
+import { Permissions } from "@/modules/permission_groups/domain/enums/Permissions";
 import type { Request, Response } from "express";
 import { idParamsSchema } from "@/shared/infra/http/schemas/idParamsSchema";
 import {
@@ -13,7 +15,7 @@ import { GymViewModel } from "../viewModels/GymViewModel";
 export class GymController {
   async findAll(request: Request, response: Response): Promise<Response> {
     const { search, active } = listarGinasiosQuerySchema.parse(request.query);
-    const { gyms } = await makeFindGymsService().execute({ role: request.user.role, search, active });
+    const { gyms } = await makeFindGymsService().execute({ includeInactive: hasPermission(request.user, Permissions.GINASIOS_EDITAR), search, active });
     return response.json(gyms.map(GymViewModel.toHTTP));
   }
 

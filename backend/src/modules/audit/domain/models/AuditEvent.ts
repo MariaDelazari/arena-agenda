@@ -1,6 +1,6 @@
 import type { User } from "@/modules/users/domain/models/User";
 
-export type AuditEntityType = "user" | "gym" | "reservation";
+export type AuditEntityType = "user" | "gym" | "reservation" | "permission_group" | "person";
 
 export class AuditEvent {
   id: string;

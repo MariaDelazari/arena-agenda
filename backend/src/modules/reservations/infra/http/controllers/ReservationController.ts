@@ -1,3 +1,5 @@
+import { hasPermission } from "@/modules/permission_groups/domain/utils/hasPermission";
+import { Permissions } from "@/modules/permission_groups/domain/enums/Permissions";
 import type { Request, Response } from "express";
 import { idParamsSchema } from "@/shared/infra/http/schemas/idParamsSchema";
 import type { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
@@ -25,7 +27,6 @@ import {
   reservaBodySchema,
   semanaQuerySchema,
 } from "@/modules/reservations/infra/schemas/reservationSchemas";
-import { Role } from "@/modules/users/domain/enums/Role";
 import { ReservationViewModel } from "../viewModels/ReservationViewModel";
 
 function kindOf(response: Response): ReservationKind {
@@ -56,7 +57,7 @@ export class ReservationController {
   async create(request: Request, response: Response): Promise<Response> {
     const kind = kindOf(response);
     const data = parseBody(kind, request.body);
-    const { reservation } = await makeCreateReservationService().execute({ userId: request.user.id, isAdmin: request.user.role === Role.ADMIN, kind, data });
+    const { reservation } = await makeCreateReservationService().execute({ userId: request.user.id, canBookOutsideHours: hasPermission(request.user, Permissions.AGENDAMENTOS_FORA_DO_HORARIO), kind, data });
     return response.status(201).json(ReservationViewModel.toHTTP(reservation));
   }
 

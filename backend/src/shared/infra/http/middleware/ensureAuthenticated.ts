@@ -5,13 +5,20 @@ import { makeUserRepository } from "@/modules/users/infra/factories/makeUserRepo
 
 export async function ensureAuthenticated(request: Request, response: Response, next: NextFunction) {
   const userId = verifyToken(request.cookies[ACCESS_COOKIE], "access");
-  const user = userId ? await makeUserRepository().findById(userId) : null;
+  const repository = makeUserRepository();
+  const user = userId ? await repository.findById(userId) : null;
 
   if (!user?.active) {
     return response.status(401).json({ status: "error", message: "Token inválido ou expirado." });
   }
 
-  request.user = { id: user.id, name: user.name, email: user.email, role: user.role };
+  request.user = {
+    id: user.id,
+    personId: user.personId,
+    name: user.person.name,
+    email: user.email,
+    permissions: await repository.findPermissions(user.personId),
+  };
 
   return next();
 }
