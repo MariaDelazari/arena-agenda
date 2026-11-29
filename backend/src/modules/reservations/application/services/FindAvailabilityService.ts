@@ -5,10 +5,8 @@ import { FULL_DAY, type Window } from "@/modules/gyms/domain/utils/schedule";
 import { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
 import { Role } from "@/modules/users/domain/enums/Role";
 import type { IReservationRepository } from "@/modules/reservations/domain/repositories/IReservationRepository";
-import { validateBooking } from "@/modules/reservations/domain/utils/booking";
+import { computeSlots, type Slot } from "@/modules/reservations/domain/utils/slots";
 import type { FindReservationByIdService } from "./FindReservationByIdService";
-
-export type SlotState = "available" | "occupied" | "blocked" | "unavailable";
 
 interface IDependencies {
   reservationRepository: IReservationRepository;
@@ -30,7 +28,7 @@ interface IResponse {
   date: string;
   duration: number;
   hours: Window[];
-  slots: { minute: number; state: SlotState; reason: string }[];
+  slots: Slot[];
 }
 
 export class FindAvailabilityService {
@@ -49,19 +47,8 @@ export class FindAvailabilityService {
 
     const hours = outsideHours ? FULL_DAY : await findOperatingWindows.execute({ gymId, date });
     const occupied = (await reservationRepository.findConfirmedByGymAndDate(gymId, date)).filter((item) => item.id !== excludeId);
-    const now = new Date();
 
-    const slots = Array.from({ length: 48 }, (_, index) => {
-      const minute = index * 30;
-      try {
-        validateBooking({ date, starts: minute, duration }, gym, hours, occupied, now);
-        return { minute, state: "available" as SlotState, reason: "Disponível" };
-      } catch (error) {
-        if (!(error instanceof AppError)) throw error;
-        const state: SlotState = error.code === "BLOCKED" ? "blocked" : error.code === "SLOT_CONFLICT" ? "occupied" : "unavailable";
-        return { minute, state, reason: error.message };
-      }
-    });
+    const slots = computeSlots(date, duration, gym, hours, occupied, new Date());
 
     return { date, duration, hours, slots };
   }

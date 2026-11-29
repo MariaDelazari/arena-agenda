@@ -14,6 +14,7 @@ function reservationRoutes(kind: ReservationKind) {
   });
   if (kind === ReservationKind.BLOCK) routes.use(ensureAdmin);
   else {
+    routes.get("/availability/days", reservationController.availableDays);
     routes.get("/availability", reservationController.availability);
     routes.get("/week", reservationController.week);
     routes.get("/day", reservationController.day);

@@ -27,6 +27,15 @@ export const listarReservasQuerySchema = z.object({
 
 export const semanaQuerySchema = z.object({ gymId: z.uuid(), start: date });
 
+export const diasDisponiveisQuerySchema = z.object({
+  gymId: z.uuid(),
+  from: date,
+  days: z.coerce.number().int(),
+  duration: z.coerce.number().int(),
+  excludeId: z.uuid().optional(),
+  outsideHours: z.enum(["true", "false"]).default("false").transform((value) => value === "true"),
+});
+
 export const diaQuerySchema = z.object({ date });
 
 export const calendarioQuerySchema = z.object({ from: date, to: date, gymId: z.uuid().optional() });

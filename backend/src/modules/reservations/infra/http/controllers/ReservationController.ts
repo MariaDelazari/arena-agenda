@@ -6,6 +6,7 @@ import {
   makeCancelReservationService,
   makeCreateReservationService,
   makeFindAvailabilityService,
+  makeFindAvailableDaysService,
   makeFindCalendarService,
   makeFindDayScheduleService,
   makeFindReservationByIdService,
@@ -18,6 +19,7 @@ import {
   bloqueioBodySchema,
   calendarioQuerySchema,
   diaQuerySchema,
+  diasDisponiveisQuerySchema,
   disponibilidadeQuerySchema,
   listarReservasQuerySchema,
   reservaBodySchema,
@@ -91,6 +93,11 @@ export class ReservationController {
   async calendar(request: Request, response: Response): Promise<Response> {
     const query = calendarioQuerySchema.parse(request.query);
     return response.json(await makeFindCalendarService().execute(query));
+  }
+
+  async availableDays(request: Request, response: Response): Promise<Response> {
+    const query = diasDisponiveisQuerySchema.parse(request.query);
+    return response.json(await makeFindAvailableDaysService().execute({ user: request.user, ...query }));
   }
 
   async availability(request: Request, response: Response): Promise<Response> {

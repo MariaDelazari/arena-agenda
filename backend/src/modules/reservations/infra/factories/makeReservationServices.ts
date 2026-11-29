@@ -3,6 +3,7 @@ import { makeFindGymByIdService, makeFindGymsService, makeFindOperatingWindowsSe
 import { CancelReservationService } from "@/modules/reservations/application/services/CancelReservationService";
 import { CreateReservationService } from "@/modules/reservations/application/services/CreateReservationService";
 import { FindAvailabilityService } from "@/modules/reservations/application/services/FindAvailabilityService";
+import { FindAvailableDaysService } from "@/modules/reservations/application/services/FindAvailableDaysService";
 import { FindCalendarService } from "@/modules/reservations/application/services/FindCalendarService";
 import { FindDayScheduleService } from "@/modules/reservations/application/services/FindDayScheduleService";
 import { FindReservationByIdService } from "@/modules/reservations/application/services/FindReservationByIdService";
@@ -84,4 +85,12 @@ export function makeFindDayScheduleService() {
 
 export function makeFindCalendarService() {
   return new FindCalendarService(makeReservationRepository());
+}
+
+export function makeFindAvailableDaysService() {
+  return new FindAvailableDaysService({
+    reservationRepository: makeReservationRepository(),
+    findGymById: makeFindGymByIdService(),
+    findOperatingWindows: makeFindOperatingWindowsService(),
+  });
 }
