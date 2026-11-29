@@ -61,7 +61,8 @@ export interface UpcomingBlock {
 export type DashboardNotice =
   | ({ type: "EXCEPTION" } & UpcomingException)
   | ({ type: "BLOCK" } & UpcomingBlock)
-  | { type: "NO_HOURS"; gymName: string };
+  | { type: "NO_HOURS"; gymName: string }
+  | { type: "PENDING_CLIENTS"; count: number };
 
 export interface Dashboard {
   period: DashboardPeriod;

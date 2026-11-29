@@ -7,6 +7,7 @@ import type { CreateLoginService } from "@/modules/users/application/services/Cr
 import type { User } from "@/modules/users/domain/models/User";
 import type { IUserRepository } from "@/modules/users/domain/repositories/IUserRepository";
 import type { ICreateClientDto } from "../dto/IClientDto";
+import { ClientStatus } from "@/modules/clients/domain/enums/ClientStatus";
 
 interface IDependencies {
   clientRepository: IClientRepository;
@@ -26,10 +27,13 @@ export class CreateClientService {
       const person = await savePerson.execute({ data: data.person }, manager);
       if (await clientRepository.findByPersonId(person.id, manager)) throw new AppError("Esta pessoa já está cadastrada como cliente.", 409);
 
+      const selfRegistered = !actorId;
       let user = await userRepository.findByPersonId(person.id, manager);
       if (!user && data.login) user = await createLogin.execute({ personId: person.id, ...data.login }, manager);
+      if (user && selfRegistered) user = await userRepository.save(Object.assign(user, { active: false }), manager);
 
-      const created = await clientRepository.create({ personId: person.id, team: data.team }, manager);
+      const status = selfRegistered ? ClientStatus.PENDING : ClientStatus.APPROVED;
+      const created = await clientRepository.create({ personId: person.id, team: data.team, status, active: !selfRegistered }, manager);
       await auditEventRepository.create(
         { actorId: actorId ?? user!.id, entityType: "person", entityId: person.id, action: actorId ? "CLIENT_CREATED" : "REGISTER" },
         manager,

@@ -3,6 +3,7 @@ import { makeSessionRepository } from "@/modules/auth/infra/factories/makeSessio
 import { CreateClientService } from "@/modules/clients/application/services/CreateClientService";
 import { FindClientByIdService } from "@/modules/clients/application/services/FindClientByIdService";
 import { FindClientsService } from "@/modules/clients/application/services/FindClientsService";
+import { ReviewClientService } from "@/modules/clients/application/services/ReviewClientService";
 import { UpdateClientService } from "@/modules/clients/application/services/UpdateClientService";
 import { makeEmployeeRepository } from "@/modules/employees/infra/factories/makeEmployeeRepository";
 import { makeSavePersonService } from "@/modules/people/infra/factories/makePersonServices";
@@ -39,4 +40,8 @@ export function makeUpdateClientService() {
     savePerson: makeSavePersonService(),
     auditEventRepository: makeAuditEventRepository(),
   });
+}
+
+export function makeReviewClientService() {
+  return new ReviewClientService(makeClientRepository(), makeUserRepository(), makeAuditEventRepository());
 }

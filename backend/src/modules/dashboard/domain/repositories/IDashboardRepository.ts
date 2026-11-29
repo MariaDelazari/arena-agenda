@@ -9,4 +9,5 @@ export interface IDashboardRepository {
   listUpcomingExceptions(start: string, end: string): Promise<UpcomingException[]>;
   listUpcomingBlocks(start: string, end: string): Promise<UpcomingBlock[]>;
   countActiveUsers(): Promise<number>;
+  countPendingClients(): Promise<number>;
 }

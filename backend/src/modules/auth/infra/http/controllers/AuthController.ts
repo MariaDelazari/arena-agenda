@@ -23,9 +23,8 @@ export class AuthController {
   async register(request: Request, response: Response): Promise<Response> {
     const { name, email, password } = registerBodySchema.parse(request.body);
     const person = { kind: PersonKind.FISICA, name, tradeName: "", document: null, email: email.toLowerCase(), phone: "", notes: "" };
-    const { user } = await makeCreateClientService().execute({ data: { person, team: "", login: { email, password } } });
-    setAuthCookies(response, await makeCreateSessionService().execute({ userId: user!.id }));
-    return response.status(201).json(await toSessionUser(user!));
+    await makeCreateClientService().execute({ data: { person, team: "", login: { email, password } } });
+    return response.status(201).json({ status: "pending", message: "Cadastro recebido. Aguarde a aprovação da administração para entrar." });
   }
 
   async authenticate(request: Request, response: Response): Promise<Response> {

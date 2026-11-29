@@ -1,3 +1,4 @@
+import { makeClientRepository } from "@/modules/clients/infra/factories/makeClientRepository";
 import { makeUserRepository } from "@/modules/users/infra/factories/makeUserRepository";
 import { AuthenticateService } from "@/modules/auth/application/services/AuthenticateService";
 import { CreateSessionService } from "@/modules/auth/application/services/CreateSessionService";
@@ -14,7 +15,7 @@ export function makeCreateSessionService() {
 }
 
 export function makeAuthenticateService() {
-  return new AuthenticateService(makeUserRepository(), makeCreateSessionService());
+  return new AuthenticateService(makeUserRepository(), makeCreateSessionService(), makeClientRepository());
 }
 
 export function makeRefreshSessionService() {

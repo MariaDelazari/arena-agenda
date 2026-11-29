@@ -80,6 +80,11 @@ export class TypeOrmDashboardRepository implements IDashboardRepository {
     );
   }
 
+  async countPendingClients(): Promise<number> {
+    const [{ count }]: { count: number }[] = await postgresConnection.query(`SELECT count(*)::int AS count FROM clients WHERE status = 'PENDING'`);
+    return count;
+  }
+
   async countActiveUsers(): Promise<number> {
     const [{ count }]: { count: number }[] = await postgresConnection.query(`SELECT count(*)::int AS count FROM users WHERE active`);
     return count;

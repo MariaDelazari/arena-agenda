@@ -1,4 +1,6 @@
 import z from "zod";
+import { ClientStatus } from "@/modules/clients/domain/enums/ClientStatus";
+import { listarPessoasQuerySchema } from "@/modules/people/infra/schemas/paginatedPeopleQuerySchema";
 import { personFields, refineDocument } from "@/modules/people/infra/schemas/personSchema";
 import { senhaForteSchema } from "@/modules/users/infra/schemas/passwordSchema";
 
@@ -14,3 +16,5 @@ export const criarClienteBodySchema = z
   .strict();
 
 export const atualizarClienteBodySchema = z.object({ person, team, active: z.boolean() }).strict();
+
+export const listarClientesQuerySchema = listarPessoasQuerySchema.extend({ status: z.enum(ClientStatus).optional() });

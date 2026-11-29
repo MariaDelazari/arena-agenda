@@ -7,6 +7,7 @@ export class ClientViewModel {
       id: client.id,
       person: PersonViewModel.toHTTP(client.person),
       team: client.team,
+      status: client.status,
       active: client.active,
       login: client.user ? { email: client.user.email, active: client.user.active } : null,
     };

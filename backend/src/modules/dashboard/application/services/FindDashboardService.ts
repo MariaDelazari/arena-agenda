@@ -20,7 +20,7 @@ export class FindDashboardService {
     const { dashboardRepository: repo } = this.deps;
     const period = calculatePeriod(now);
 
-    const [today, weekCounts, previousCounts, booked, gyms, withoutHours, exceptions, blocks, activeUsers] = await Promise.all([
+    const [today, weekCounts, previousCounts, booked, gyms, withoutHours, exceptions, blocks, activeUsers, pendingClients] = await Promise.all([
       repo.listReservationsOfDay(period.today),
       repo.countBookingsPerDay(period.today, period.weekEnd),
       repo.countBookingsPerDay(period.previousStart, period.previousEnd),
@@ -30,6 +30,7 @@ export class FindDashboardService {
       repo.listUpcomingExceptions(period.today, period.noticesEnd),
       repo.listUpcomingBlocks(period.today, period.weekEnd),
       repo.countActiveUsers(),
+      repo.countPendingClients(),
     ]);
 
     const occupancy = await this.calculateOccupancy(gyms, booked, period.today, period.weekEnd);
@@ -37,6 +38,7 @@ export class FindDashboardService {
     const days = fillDays(period.today, period.weekEnd, weekCounts);
 
     const notices: DashboardNotice[] = [
+      ...(pendingClients ? [{ type: "PENDING_CLIENTS" as const, count: pendingClients }] : []),
       ...withoutHours.map((gymName) => ({ type: "NO_HOURS" as const, gymName })),
       ...exceptions.map((exception) => ({ type: "EXCEPTION" as const, ...exception })),
       ...blocks.map((block) => ({ type: "BLOCK" as const, ...block })),

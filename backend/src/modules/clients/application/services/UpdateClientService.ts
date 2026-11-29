@@ -8,6 +8,7 @@ import type { SavePersonService } from "@/modules/people/application/services/Sa
 import type { IReservationRepository } from "@/modules/reservations/domain/repositories/IReservationRepository";
 import type { IUserRepository } from "@/modules/users/domain/repositories/IUserRepository";
 import type { IUpdateClientDto } from "../dto/IClientDto";
+import { ClientStatus } from "@/modules/clients/domain/enums/ClientStatus";
 
 interface IDependencies {
   clientRepository: IClientRepository;
@@ -30,18 +31,19 @@ export class UpdateClientService {
       if (!current) throw new AppError("Cliente não encontrado.", 404);
 
       const user = await userRepository.findByPersonId(current.personId, manager);
-      if (current.active && !data.active && user && (await reservationRepository.existsFutureBookingByUser(user.id, manager))) {
+      if (current.active && !data.active && current.status === ClientStatus.APPROVED && user && (await reservationRepository.existsFutureBookingByUser(user.id, manager))) {
         throw new AppError("O cliente tem reservas futuras. Cancele-as antes de desativar.", 409);
       }
 
+      const active = current.status === ClientStatus.APPROVED ? data.active : current.active;
       await savePerson.execute({ data: data.person, personId: current.personId }, manager);
-      await clientRepository.save(Object.assign(current, { team: data.team, active: data.active }), manager);
+      await clientRepository.save(Object.assign(current, { team: data.team, active }), manager);
 
       const employee = await employeeRepository.findByPersonId(current.personId, manager);
-      if (user && !employee?.active && user.active !== data.active) {
-        user.active = data.active;
+      if (user && !employee?.active && user.active !== active) {
+        user.active = active;
         await userRepository.save(user, manager);
-        if (!data.active) await sessionRepository.deleteByUserId(user.id, manager);
+        if (!active) await sessionRepository.deleteByUserId(user.id, manager);
       }
 
       await auditEventRepository.create({ actorId, entityType: "person", entityId: current.personId, action: "CLIENT_UPDATED" }, manager);

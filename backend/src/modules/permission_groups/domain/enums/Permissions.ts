@@ -19,6 +19,7 @@ export enum Permissions {
   CLIENTES_VISUALIZAR = "clientes.visualizar",
   CLIENTES_CRIAR = "clientes.criar",
   CLIENTES_EDITAR = "clientes.editar",
+  CLIENTES_APROVAR = "clientes.aprovar",
 
   PATROCINADORES_VISUALIZAR = "patrocinadores.visualizar",
   PATROCINADORES_CRIAR = "patrocinadores.criar",

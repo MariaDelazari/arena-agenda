@@ -49,6 +49,7 @@ export const permissionsGroups = [
       { key: Permissions.CLIENTES_VISUALIZAR, name: "Listar clientes" },
       { key: Permissions.CLIENTES_CRIAR, name: "Cadastrar clientes" },
       { key: Permissions.CLIENTES_EDITAR, name: "Editar e desativar clientes" },
+      { key: Permissions.CLIENTES_APROVAR, name: "Aprovar cadastros feitos pelo site" },
     ],
   },
   {
