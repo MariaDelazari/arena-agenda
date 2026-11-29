@@ -150,6 +150,12 @@ export interface GymDay {
   occupied: OccupiedSlot[];
 }
 
+export interface AvailableDay {
+  date: string;
+  open: boolean;
+  free: number;
+}
+
 export interface DaySummary {
   date: string;
   bookings: number;

@@ -1,9 +1,11 @@
-import { CalendarCheck, Clock, MapPin, TriangleAlert } from "lucide-react";
+import { CalendarCheck, ClipboardList, Save, TriangleAlert } from "lucide-react";
+import type { ReactNode } from "react";
 import { PrimaryButton, SecondaryButton } from "../../../components/buttons";
 import { Empty } from "../../../components/Empty";
-import { ChoiceChip, SwitchInput, TextAreaInput, TextInput } from "../../../components/inputs";
+import { SwitchInput, TextAreaInput, TextInput } from "../../../components/inputs";
 import { Loading } from "../../../components/Loading";
-import { Panel, PanelBody, PanelHeading } from "../../../components/Panel";
+import { PageHeader } from "../../../components/PageHeader";
+import { Panel } from "../../../components/Panel";
 import type { Gym, Reservation } from "../../../types";
 import { durationLabel, formatDate, formatWeekday, plural, timeRange } from "../../../utils/format";
 import { addDays, formatTime, isValidDate, today } from "../../../utils/time";
@@ -11,6 +13,8 @@ import { slotLegend, slotStyles } from "../shared/interface";
 import { type BookingInitialValues, useBookingFlow } from "./useBookingFlow";
 
 interface BookingFlowProps {
+  title: string;
+  subtitle: string;
   gyms: Gym[];
   initial: BookingInitialValues;
   editing?: Reservation;
@@ -18,75 +22,127 @@ interface BookingFlowProps {
   onBack: () => void;
 }
 
-const NEXT_DAYS = 8;
+function Section({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
+  return (
+    <section className="flex flex-col gap-4 border-b border-line-soft px-5 py-5">
+      <div>
+        <h2>{title}</h2>
+        {hint && <p className="mt-0.5 text-muted">{hint}</p>}
+      </div>
+      {children}
+    </section>
+  );
+}
 
-export function BookingFlow({ gyms, initial, editing, onDone, onBack }: BookingFlowProps) {
+function dayStatus(open: boolean, free: number) {
+  if (!open) return "Fechado";
+  if (!free) return "Lotado";
+  return plural(free, "livre", "livres");
+}
+
+export function BookingFlow({ title, subtitle, gyms, initial, editing, onDone, onBack }: BookingFlowProps) {
   const flow = useBookingFlow({ gyms, initial, editing, onDone });
-  const { isAdmin, gym, date, duration, selected, outsideHours, hours, groups, freeCount, loading, canConfirm, form, onSubmit } = flow;
+  const { isAdmin, gym, date, duration, selected, outsideHours, days, hours, groups, freeCount, loading, canConfirm, form, onSubmit } = flow;
   const { register, formState } = form;
   const busy = formState.isSubmitting;
-  const nextDays = Array.from({ length: NEXT_DAYS }, (_, index) => addDays(today(), index));
+
+  const actions = (
+    <>
+      <SecondaryButton onClick={onBack}>Cancelar</SecondaryButton>
+      <PrimaryButton type="submit" form="reserva-form" disabled={!canConfirm || busy}>
+        <Save size={16} />
+        {busy ? "Salvando…" : editing ? "Salvar remarcação" : "Confirmar reserva"}
+      </PrimaryButton>
+    </>
+  );
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
-      <div className="flex min-w-0 flex-col gap-4">
-        <Panel>
-          <PanelHeading title="Ginásio e data" />
-          <PanelBody>
-            <label>
-              Ginásio
-              <select value={gym.id} onChange={(event) => flow.handleGymChange(event.target.value)}>
-                {gyms.map((item) => (
-                  <option key={item.id} value={item.id}>
-                    {item.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <fieldset>
-              <legend className="mb-2 font-medium">Data</legend>
-              <div className="flex flex-wrap items-center gap-2">
-                {nextDays.map((day) => (
-                  <ChoiceChip key={day} type="radio" name="data" checked={date === day} onChange={() => flow.handleDateChange(day)} className="gap-1.5 px-3">
-                    <span className="font-normal capitalize opacity-80">{day === today() ? "Hoje" : formatWeekday(day, "short")}</span>
-                    {formatDate(day).slice(0, 5)}
-                  </ChoiceChip>
-                ))}
-                <input type="date" aria-label="Outra data" className="w-auto!" value={date} onChange={(event) => flow.handleDateChange(event.target.value)} />
+    <>
+      <PageHeader icon={ClipboardList} title={title} subtitle={subtitle} actions={actions} />
+      <Panel>
+        <form id="reserva-form" onSubmit={onSubmit} noValidate>
+          <Section title="Ginásio e data">
+            <div className="grid gap-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
+              <label>
+                Ginásio
+                <select value={gym.id} onChange={(event) => flow.handleGymChange(event.target.value)}>
+                  {gyms.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Data
+                <input type="date" min={today()} value={date} onChange={(event) => flow.handleDateChange(event.target.value)} />
+              </label>
+              <label>
+                Duração
+                <select value={duration} onChange={(event) => flow.handleDurationChange(Number(event.target.value))}>
+                  {gym.durations.map((value) => (
+                    <option key={value} value={value}>
+                      {durationLabel(value)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            {days.length > 0 && (
+              <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+                {days.map((day) => {
+                  const active = day.date === date;
+                  const blocked = !day.open || !day.free;
+                  return (
+                    <button
+                      type="button"
+                      key={day.date}
+                      disabled={blocked && !active}
+                      onClick={() => flow.handleDateChange(day.date)}
+                      className={`flex min-w-20 shrink-0 flex-col items-center rounded-lg border px-3 py-2 leading-tight transition-colors disabled:opacity-50 ${
+                        active ? "border-primary bg-primary text-white" : "border-line bg-white hover:border-primary"
+                      }`}
+                    >
+                      <span className={`text-xs ${active ? "text-white/80" : "text-muted"}`}>
+                        {day.date === today() ? "Hoje" : day.date === addDays(today(), 1) ? "Amanhã" : formatWeekday(day.date, "short")}
+                      </span>
+                      <strong className="text-base">{formatDate(day.date).slice(0, 5)}</strong>
+                      <span className={`text-xs ${active ? "text-white/90" : blocked ? "text-muted" : "text-primary"}`}>{dayStatus(day.open, day.free)}</span>
+                    </button>
+                  );
+                })}
               </div>
-            </fieldset>
-            <fieldset>
-              <legend className="mb-2 font-medium">Duração</legend>
-              <div className="flex flex-wrap gap-2">
-                {gym.durations.map((value) => (
-                  <ChoiceChip key={value} type="radio" name="duracao" checked={duration === value} onChange={() => flow.handleDurationChange(value)}>
-                    {durationLabel(value)}
-                  </ChoiceChip>
-                ))}
-              </div>
-            </fieldset>
-            {isAdmin && (
-              <SwitchInput
-                label="Reservar fora do horário de funcionamento"
-                description="Libera horários fora do expediente do ginásio ou em datas fechadas. Outras reservas e bloqueios continuam impedindo."
-                checked={outsideHours}
-                onChange={(event) => flow.handleOutsideHoursChange(event.target.checked)}
-              />
             )}
-          </PanelBody>
-        </Panel>
+            {isAdmin && (
+              <>
+                <SwitchInput
+                  label="Reservar fora do horário de funcionamento"
+                  description="Libera horários fora do expediente do ginásio ou em datas fechadas. Outras reservas e bloqueios continuam impedindo."
+                  checked={outsideHours}
+                  onChange={(event) => flow.handleOutsideHoursChange(event.target.checked)}
+                />
+                {outsideHours && (
+                  <p className="flex items-center gap-2 rounded-lg border border-warning/25 bg-warning-soft px-3 py-2 text-warning">
+                    <TriangleAlert size={16} className="shrink-0" />
+                    Esta reserva ficará marcada como fora do horário de funcionamento.
+                  </p>
+                )}
+              </>
+            )}
+          </Section>
 
-        <Panel>
-          <PanelHeading title="Horário de início" action={!loading && hours.length > 0 && <span className="text-muted">{plural(freeCount, "horário livre", "horários livres")}</span>} />
-          <PanelBody>
-            <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
-              {slotLegend.map((item) => (
-                <li key={item.state} className="flex items-center gap-1.5">
-                  <span className={`size-3 rounded-sm border ${slotStyles[item.state]}`} />
-                  {item.label}
-                </li>
-              ))}
-            </ul>
+          <Section title="Horário de início" hint="Os horários oferecidos já respeitam o funcionamento, os bloqueios e as outras reservas do ginásio.">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
+                {slotLegend.map((item) => (
+                  <li key={item.state} className="flex items-center gap-1.5">
+                    <span className={`size-3 rounded-sm border ${slotStyles[item.state]}`} />
+                    {item.label}
+                  </li>
+                ))}
+              </ul>
+              {!loading && hours.length > 0 && <span className="text-muted">{plural(freeCount, "horário livre", "horários livres")}</span>}
+            </div>
             {!isValidDate(date) ? (
               <Empty title="Informe uma data válida." />
             ) : loading ? (
@@ -94,16 +150,12 @@ export function BookingFlow({ gyms, initial, editing, onDone, onBack }: BookingF
             ) : !hours.length ? (
               <Empty title="O ginásio não funciona nesta data." description={isAdmin ? "Escolha outra data ou reserve fora do horário de funcionamento." : "Escolha outra data."} />
             ) : !freeCount ? (
-              <Empty
-                title="Nenhum horário livre nesta data."
-                description="Os horários já passaram, não atendem à antecedência mínima ou estão ocupados."
-                action={<SecondaryButton onClick={() => flow.handleDateChange(addDays(date, 1))}>Ver próximo dia</SecondaryButton>}
-              />
+              <Empty title="Nenhum horário livre nesta data." description="Os horários já passaram, não atendem à antecedência mínima ou estão ocupados." />
             ) : (
               groups.map((group) => (
                 <div key={group.label}>
                   <h3 className="mb-2 text-xs font-semibold tracking-wide text-muted uppercase">{group.label}</h3>
-                  <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-6 xl:grid-cols-8">
+                  <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-5 lg:grid-cols-6 2xl:grid-cols-8">
                     {group.slots.map((slot) => {
                       const isSelected = selected === slot.minute;
                       return (
@@ -114,9 +166,10 @@ export function BookingFlow({ gyms, initial, editing, onDone, onBack }: BookingF
                           title={slot.reason}
                           aria-pressed={isSelected}
                           onClick={() => flow.setSelected(slot.minute)}
-                          className={`h-9 rounded border font-medium disabled:opacity-100 ${isSelected ? "border-primary bg-primary text-white" : slotStyles[slot.state]}`}
+                          className={`flex flex-col items-center rounded-lg border py-1.5 leading-tight disabled:opacity-100 ${isSelected ? "border-primary bg-primary text-white" : slotStyles[slot.state]}`}
                         >
-                          {formatTime(slot.minute)}
+                          <strong className="text-sm">{formatTime(slot.minute)}</strong>
+                          <span className={`text-[11px] ${isSelected ? "text-white/80" : "opacity-70"}`}>até {formatTime(slot.minute + duration)}</span>
                         </button>
                       );
                     })}
@@ -124,12 +177,28 @@ export function BookingFlow({ gyms, initial, editing, onDone, onBack }: BookingF
                 </div>
               ))
             )}
-          </PanelBody>
-        </Panel>
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-2 rounded-lg bg-page px-4 py-3">
+              <CalendarCheck size={18} className="text-primary" />
+              <div>
+                <span className="block text-xs text-muted">Horário</span>
+                <strong>
+                  {selected !== null && isValidDate(date)
+                    ? `${formatWeekday(date, "short")}, ${formatDate(date)} · ${timeRange(selected, selected + duration)}`
+                    : "Escolha um horário"}
+                </strong>
+              </div>
+              <div>
+                <span className="block text-xs text-muted">Duração</span>
+                <strong>{durationLabel(duration)}</strong>
+              </div>
+              <div>
+                <span className="block text-xs text-muted">Cancelamento</span>
+                <strong>até {durationLabel(gym.cancelLeadMinutes)} antes</strong>
+              </div>
+            </div>
+          </Section>
 
-        <Panel>
-          <PanelHeading title="Detalhes" />
-          <PanelBody>
+          <Section title="Detalhes">
             <TextInput
               label="Atividade"
               placeholder="Ex.: treino de basquete"
@@ -140,57 +209,12 @@ export function BookingFlow({ gyms, initial, editing, onDone, onBack }: BookingF
                 maxLength: { value: 120, message: "Use até 120 caracteres." },
               })}
             />
-            <TextAreaInput label="Observações" optional rows={3} maxLength={1000} {...register("notes")} />
-          </PanelBody>
-        </Panel>
-      </div>
+            <TextAreaInput label="Observações" optional rows={3} maxLength={1000} placeholder="Recados para a administração do ginásio" {...register("notes")} />
+          </Section>
 
-      <Panel className="lg:sticky lg:top-6">
-        <PanelHeading title="Resumo" />
-        <PanelBody>
-          <div>
-            <strong className="block text-base">{gym.name}</strong>
-            <span className="flex items-start gap-1.5 text-muted">
-              <MapPin size={14} className="mt-0.5 shrink-0" />
-              {gym.address}
-            </span>
-          </div>
-          <dl className="flex flex-col gap-3 rounded-md bg-page p-3">
-            <div className="flex items-center gap-3">
-              <CalendarCheck size={18} className="shrink-0 text-primary" />
-              <div>
-                <dt className="text-xs text-muted">Data</dt>
-                <dd className="font-medium first-letter:uppercase">{isValidDate(date) ? `${formatWeekday(date)}, ${formatDate(date)}` : "—"}</dd>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <Clock size={18} className="shrink-0 text-primary" />
-              <div>
-                <dt className="text-xs text-muted">Horário</dt>
-                <dd className="font-medium">{selected !== null && canConfirm ? `${timeRange(selected, selected + duration)} (${durationLabel(duration)})` : "Escolha um horário"}</dd>
-              </div>
-            </div>
-          </dl>
-          {outsideHours && (
-            <p className="flex items-start gap-2 rounded-md bg-warning-soft p-3 text-warning">
-              <TriangleAlert size={16} className="mt-0.5 shrink-0" />
-              Esta reserva ficará marcada como fora do horário de funcionamento.
-            </p>
-          )}
-          <ul className="flex flex-col gap-1 text-xs text-muted">
-            <li>Antecedência mínima: {durationLabel(gym.minLeadMinutes)}</li>
-            <li>Cancelamento ou remarcação: até {durationLabel(gym.cancelLeadMinutes)} antes</li>
-          </ul>
-          <div className="flex flex-col gap-2">
-            <PrimaryButton type="submit" full disabled={!canConfirm || busy}>
-              {busy ? "Salvando…" : editing ? "Salvar remarcação" : "Confirmar reserva"}
-            </PrimaryButton>
-            <SecondaryButton full onClick={onBack}>
-              Voltar
-            </SecondaryButton>
-          </div>
-        </PanelBody>
+          <div className="flex justify-end gap-2 px-5 py-4">{actions}</div>
+        </form>
       </Panel>
-    </form>
+    </>
   );
 }

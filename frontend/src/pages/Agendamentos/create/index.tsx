@@ -6,21 +6,23 @@ import { PageHeader } from "../../../components/PageHeader";
 import { BookingFlow } from "../@components/BookingFlow";
 import { useReservaPage } from "../@components/useReservaPage";
 
+const TITLE = "Novo agendamento";
+const SUBTITLE = "Escolha o ginásio, a data e um horário livre.";
+
 export function CreateReserva() {
   const { gyms, loading, initial, handleDone, handleBack } = useReservaPage();
 
+  if (!loading && gyms.length) {
+    return <BookingFlow title={TITLE} subtitle={SUBTITLE} gyms={gyms} initial={initial} onDone={handleDone} onBack={handleBack} />;
+  }
+
   return (
     <>
-      <PageHeader icon={ClipboardList} title="Nova reserva" subtitle="Escolha o ginásio, a data e o horário de início." />
+      <PageHeader icon={ClipboardList} title={TITLE} subtitle={SUBTITLE} />
       {loading ? (
         <Loading />
-      ) : gyms.length ? (
-        <BookingFlow gyms={gyms} initial={initial} onDone={handleDone} onBack={handleBack} />
       ) : (
-        <Empty
-          title="Nenhum ginásio disponível para reserva."
-          action={<SecondaryButton onClick={handleBack}>Voltar</SecondaryButton>}
-        />
+        <Empty title="Nenhum ginásio disponível para reserva." action={<SecondaryButton onClick={handleBack}>Voltar</SecondaryButton>} />
       )}
     </>
   );
