@@ -10,6 +10,7 @@ import { CreateCliente } from "../pages/Clientes/create";
 import { EditCliente } from "../pages/Clientes/edit";
 import { Clientes } from "../pages/Clientes/index";
 import { Dashboard } from "../pages/Dashboard/index";
+import { EsqueciSenha } from "../pages/EsqueciSenha";
 import { Funcionamento } from "../pages/Funcionamento/index";
 import { CreateFuncionario } from "../pages/Funcionarios/create";
 import { EditFuncionario } from "../pages/Funcionarios/edit";
@@ -25,6 +26,8 @@ import { CreatePatrocinador } from "../pages/Patrocinadores/create";
 import { EditPatrocinador } from "../pages/Patrocinadores/edit";
 import { Patrocinadores } from "../pages/Patrocinadores/index";
 import { Perfil } from "../pages/Perfil";
+import { Pessoas } from "../pages/Pessoas/index";
+import { RedefinirSenha } from "../pages/RedefinirSenha";
 import { PrivateRoute } from "./PrivateRoute";
 import { PublicRoute } from "./PublicRoute";
 import { RequirePermission } from "./RequirePermission";
@@ -41,6 +44,8 @@ export function Rotas() {
         <Route element={<PublicRoute />}>
           <Route path="/login" element={<Login />} />
           <Route path="/cadastro" element={<Cadastro />} />
+          <Route path="/esqueci-senha" element={<EsqueciSenha />} />
+          <Route path="/redefinir-senha" element={<RedefinirSenha />} />
         </Route>
 
         <Route element={<PrivateRoute />}>
@@ -65,6 +70,9 @@ export function Rotas() {
               <Route path="/funcionamento" element={<Funcionamento />} />
             </Route>
 
+            <Route element={<RequirePermission permission={PERMISSOES.PESSOAS_VISUALIZAR} />}>
+              <Route path="/pessoas" element={<Pessoas />} />
+            </Route>
             <Route element={<RequirePermission permission={PERMISSOES.FUNCIONARIOS_VISUALIZAR} />}>
               <Route path="/funcionarios" element={<Funcionarios />} />
             </Route>

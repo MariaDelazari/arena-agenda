@@ -13,6 +13,14 @@ export interface NoticeView {
 const shortDate = (date: string) => formatDate(date).slice(0, 5);
 
 export function describeNotice(notice: DashboardNotice): NoticeView {
+  if (notice.type === "PENDING_CLIENTS") {
+    return {
+      tone: "warning",
+      title: `${notice.count} ${notice.count === 1 ? "cadastro aguardando" : "cadastros aguardando"} aprovação`,
+      description: "Pessoas que criaram conta pelo site e ainda não podem entrar.",
+      link: "/clientes?situacao=pendente",
+    };
+  }
   if (notice.type === "NO_HOURS") {
     return {
       tone: "warning",

@@ -1,10 +1,10 @@
-import type { Client, Employee, Paginated, PeopleFilters, Sponsor } from "../types";
+import type { Client, ClientStatus, Employee, Paginated, PeopleFilters, PersonRole, PersonWithRoles, Sponsor } from "../types";
 import { api } from "./api";
 
-function resource<T>(path: string) {
+function resource<T, Extra extends object = object>(path: string) {
   return {
-    findAll: async (filters: PeopleFilters = {}): Promise<Paginated<T>> => {
-      const params = { search: filters.search?.trim() || undefined, active: filters.active, page: filters.page };
+    findAll: async (filters: PeopleFilters & Extra = {} as PeopleFilters & Extra): Promise<Paginated<T>> => {
+      const params = { ...filters, search: filters.search?.trim() || undefined };
       const { data } = await api.get<Paginated<T>>(path, { params });
       return data;
     },
@@ -18,5 +18,11 @@ function resource<T>(path: string) {
 }
 
 export const employeeService = resource<Employee>("/employees");
-export const clientService = resource<Client>("/clients");
+export const clientService = {
+  ...resource<Client, { status?: ClientStatus }>("/clients"),
+  approve: async (id: string): Promise<Client> => (await api.patch<Client>(`/clients/${id}/approve`)).data,
+  reject: async (id: string): Promise<Client> => (await api.patch<Client>(`/clients/${id}/reject`)).data,
+};
 export const sponsorService = resource<Sponsor>("/sponsors");
+
+export const personService = resource<PersonWithRoles, { role?: PersonRole }>("/people");

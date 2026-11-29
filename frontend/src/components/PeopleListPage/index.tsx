@@ -1,5 +1,6 @@
 import { type LucideIcon, Pencil, Plus, Trash2 } from "lucide-react";
-import { Badge } from "../Badge";
+import type { ReactNode } from "react";
+import { Badge, type BadgeTone } from "../Badge";
 import { IconButton, PrimaryButton } from "../buttons";
 import { Empty } from "../Empty";
 import { FilterPanel } from "../FilterPanel";
@@ -26,6 +27,11 @@ interface PeopleListPageProps<T> {
   onCreate?: () => void;
   onEdit?: (row: T) => void;
   onDelete?: (row: T) => void;
+  extraFilters?: ReactNode;
+  status?: (row: T) => { tone: BadgeTone; label: string };
+  rowActions?: (row: T) => ReactNode;
+  extraFiltersActive?: boolean;
+  onClearExtra?: () => void;
 }
 
 const initials = (name: string) => {
@@ -56,6 +62,8 @@ const activeOptions: { value: ActiveFilter; label: string }[] = [
 
 export function PeopleListPage<T extends { id: string }>(props: PeopleListPageProps<T>) {
   const { icon, title, subtitle, createLabel, emptyTitle, list, columns, person, active, onCreate, onEdit, onDelete } = props;
+  const { extraFilters, extraFiltersActive = false, onClearExtra, status, rowActions } = props;
+  const statusOf = status ?? ((row: T) => (active(row) ? { tone: "success" as const, label: "Ativo" } : { tone: "muted" as const, label: "Inativo" }));
 
   return (
     <>
@@ -72,7 +80,14 @@ export function PeopleListPage<T extends { id: string }>(props: PeopleListPagePr
           )
         }
       />
-      <FilterPanel hint="Busque por nome, documento ou email." canClear={list.canClear} onClear={list.handleClear}>
+      <FilterPanel
+        hint="Busque por nome, documento ou email."
+        canClear={list.canClear || extraFiltersActive}
+        onClear={() => {
+          list.handleClear();
+          onClearExtra?.();
+        }}
+      >
         <SearchInput value={list.search} onChange={list.handleSearch} placeholder="Buscar por nome, documento ou email" />
         <FilterField label="Situação">
           <select value={list.active} onChange={(event) => list.handleActive(event.target.value as ActiveFilter)}>
@@ -83,6 +98,7 @@ export function PeopleListPage<T extends { id: string }>(props: PeopleListPagePr
             ))}
           </select>
         </FilterField>
+        {extraFilters}
       </FilterPanel>
       <Panel>
         {list.loading ? (
@@ -95,12 +111,13 @@ export function PeopleListPage<T extends { id: string }>(props: PeopleListPagePr
               columns={[
                 { title: "Nome", render: (row) => <PersonCell person={person(row)} /> },
                 ...columns,
-                { title: "Situação", render: (row) => <Badge tone={active(row) ? "success" : "muted"}>{active(row) ? "Ativo" : "Inativo"}</Badge> },
+                { title: "Situação", render: (row) => <Badge tone={statusOf(row).tone}>{statusOf(row).label}</Badge> },
                 {
                   title: <span className="sr-only">Ações</span>,
                   className: "w-px",
                   render: (row) => (
-                    <div className="flex justify-end">
+                    <div className="flex items-center justify-end gap-1">
+                      {rowActions?.(row)}
                       {onEdit && (
                         <IconButton aria-label={`Editar ${person(row).name}`} onClick={() => onEdit(row)}>
                           <Pencil size={16} />

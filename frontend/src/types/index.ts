@@ -125,7 +125,8 @@ export interface DayReservation {
 export type DashboardNotice =
   | { type: "EXCEPTION"; date: string; gymName: string; closed: boolean; opens: number | null; closes: number | null; reason: string }
   | { type: "BLOCK"; date: string; gymName: string; starts: number; ends: number; title: string }
-  | { type: "NO_HOURS"; gymName: string };
+  | { type: "NO_HOURS"; gymName: string }
+  | { type: "PENDING_CLIENTS"; count: number };
 
 export interface Dashboard {
   period: { today: string; weekEnd: string };
@@ -200,10 +201,13 @@ export interface Employee {
   login: Login | null;
 }
 
+export type ClientStatus = "PENDING" | "APPROVED" | "REJECTED";
+
 export interface Client {
   id: string;
   person: Person;
   team: string;
+  status: ClientStatus;
   active: boolean;
   login: Login | null;
 }
@@ -234,4 +238,13 @@ export interface PeopleFilters {
   search?: string;
   active?: boolean;
   page?: number;
+}
+
+export type PersonRole = "employee" | "client" | "sponsor";
+
+export interface PersonWithRoles extends Person {
+  employeeId: string | null;
+  clientId: string | null;
+  sponsorId: string | null;
+  loginEmail: string | null;
 }

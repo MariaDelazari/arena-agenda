@@ -2,7 +2,7 @@ import axios, { type InternalAxiosRequestConfig } from "axios";
 
 export const SESSION_EXPIRED_EVENT = "arena:session-expired";
 
-const NO_REFRESH = ["/auth/login", "/auth/register", "/auth/refresh", "/auth/logout"];
+const NO_REFRESH = ["/auth/login", "/auth/register", "/auth/refresh", "/auth/logout", "/auth/forgot-password", "/auth/reset-password"];
 
 export const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || "/api",

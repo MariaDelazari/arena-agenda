@@ -64,6 +64,9 @@ export function Login() {
           error={errors.password?.message}
           {...register("password", { required: "Informe sua senha." })}
         />
+        <Link to="/esqueci-senha" className="-mt-2 self-end text-sm font-medium text-primary hover:underline">
+          Esqueci minha senha
+        </Link>
         <PrimaryButton type="submit" full disabled={isSubmitting}>
           <LogIn className="size-4" />
           {isSubmitting ? "Entrando…" : "Entrar"}

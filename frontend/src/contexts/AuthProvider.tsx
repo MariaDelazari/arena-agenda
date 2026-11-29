@@ -8,7 +8,7 @@ interface AuthContextData {
   user: User | null | undefined;
   can: (...permissions: Permissao[]) => boolean;
   signIn: (data: { email: string; password: string }) => Promise<void>;
-  signUp: (data: { name: string; email: string; password: string }) => Promise<void>;
+  signUp: (data: { name: string; email: string; password: string }) => Promise<string>;
   signOut: () => Promise<void>;
   setUser: (user: User | null) => void;
 }
@@ -29,9 +29,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(await authService.login(data));
   }, []);
 
-  const signUp = useCallback(async (data: { name: string; email: string; password: string }) => {
-    setUser(await authService.register(data));
-  }, []);
+  const signUp = useCallback((data: { name: string; email: string; password: string }) => authService.register(data), []);
 
   const signOut = useCallback(async () => {
     await authService.logout();

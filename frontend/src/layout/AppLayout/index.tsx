@@ -9,6 +9,7 @@ import {
   type LucideIcon,
   Menu,
   ShieldCheck,
+  UsersRound,
   Warehouse,
 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -36,6 +37,7 @@ const MENU: { title?: string; items: ItemMenu[] }[] = [
   {
     title: "Pessoas",
     items: [
+      { to: "/pessoas", label: "Todas as pessoas", icon: UsersRound, permission: PERMISSOES.PESSOAS_VISUALIZAR },
       { to: "/funcionarios", label: "Funcionários", icon: BriefcaseBusiness, permission: PERMISSOES.FUNCIONARIOS_VISUALIZAR },
       { to: "/clientes", label: "Clientes", icon: Contact, permission: PERMISSOES.CLIENTES_VISUALIZAR },
       { to: "/patrocinadores", label: "Patrocinadores", icon: HandHeart, permission: PERMISSOES.PATROCINADORES_VISUALIZAR },

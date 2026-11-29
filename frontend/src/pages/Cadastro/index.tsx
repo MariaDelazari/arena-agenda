@@ -1,6 +1,7 @@
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link } from "react-router-dom";
-import { Mail, User, UserPlus } from "lucide-react";
+import { CircleCheck, Mail, User, UserPlus } from "lucide-react";
 import { PrimaryButton } from "../../components/buttons";
 import { AuthLayout } from "../../components/AuthLayout";
 import { PasswordInput, TextInput } from "../../components/inputs";
@@ -20,14 +21,35 @@ export function Cadastro() {
   const message = useAppMessage();
   const { register, handleSubmit, formState } = useForm<CadastroFormValues>();
   const { errors, isSubmitting } = formState;
+  const [done, setDone] = useState<string>();
 
   const onSubmit = handleSubmit(async (values) => {
     try {
-      await signUp(values);
+      setDone(await signUp(values));
     } catch (error) {
       message.error(getApiErrorMessage(error, "Não foi possível criar a conta."));
     }
   });
+
+  if (done) {
+    return (
+      <AuthLayout
+        eyebrow="Cadastro recebido"
+        title="Aguarde a aprovação"
+        subtitle="Seu cadastro será analisado pela administração do ginásio."
+        footer={
+          <Link to="/login" className="font-medium text-primary hover:underline">
+            Voltar para o login
+          </Link>
+        }
+      >
+        <p className="flex items-start gap-3 rounded-lg border border-success/20 bg-success-soft p-4 text-success">
+          <CircleCheck className="mt-0.5 size-5 shrink-0" />
+          {done} Você poderá entrar com o email e a senha cadastrados assim que for aprovado.
+        </p>
+      </AuthLayout>
+    );
+  }
 
   return (
     <AuthLayout
