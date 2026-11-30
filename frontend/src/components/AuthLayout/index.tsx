@@ -11,7 +11,7 @@ interface AuthLayoutProps {
 function Brand() {
   return (
     <div className="flex items-center gap-3 text-white">
-      <img src="/favicon.svg" alt="" className="size-10" />
+      <img src="/arena-logo.svg" alt="" className="size-10" />
       <div className="leading-tight">
         <p className="text-base font-semibold">Arena Fácil</p>
         <p className="text-xs text-white/75">Ginásios públicos de Perobal</p>

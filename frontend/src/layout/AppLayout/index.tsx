@@ -93,7 +93,7 @@ export function AppLayout() {
         className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-primary-deep text-white transition-transform lg:translate-x-0 ${menuAberto ? "translate-x-0" : "-translate-x-full"}`}
       >
         <Link to="/" onClick={() => setMenuAberto(false)} className="flex items-center gap-3 border-b border-white/10 px-5 py-4">
-          <img src="/favicon.svg" alt="" className="size-9" />
+          <img src="/arena-logo.svg" alt="" className="size-9" />
           <span className="leading-tight">
             <span className="block text-base font-semibold">Arena Fácil</span>
             <span className="block text-xs text-white/60">Ginásios públicos de Perobal</span>
@@ -130,7 +130,7 @@ export function AppLayout() {
           <button aria-label="Abrir menu" onClick={() => setMenuAberto(true)}>
             <Menu size={22} />
           </button>
-          <img src="/favicon.svg" alt="" className="size-7" />
+          <img src="/arena-logo.svg" alt="" className="size-7" />
           <span className="font-semibold">Arena Fácil</span>
         </header>
         <main id="main-content" className="w-full flex-1 px-4 py-6 lg:px-7">
