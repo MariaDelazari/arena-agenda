@@ -12,10 +12,11 @@ import {
   UsersRound,
   Warehouse,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { PERMISSOES, type Permissao } from "../../constants/permissions";
 import { useAuth } from "../../contexts/AuthProvider";
+import { Loading } from "../../components/Loading";
 import { useAppMessage } from "../../contexts/MessageProvider";
 import { getApiErrorMessage } from "../../utils/apiError";
 import { initials } from "../../utils/format";
@@ -134,7 +135,9 @@ export function AppLayout() {
           <span className="font-semibold">Arena Fácil</span>
         </header>
         <main id="main-content" className="w-full flex-1 px-4 py-6 lg:px-7">
-          <Outlet />
+          <Suspense fallback={<Loading />}>
+            <Outlet />
+          </Suspense>
         </main>
         <footer className="border-t border-line bg-white">
           <div className="flex justify-between px-4 py-3 text-xs text-muted lg:px-7">

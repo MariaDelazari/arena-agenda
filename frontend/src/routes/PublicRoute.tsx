@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "../contexts/AuthProvider";
 
@@ -6,5 +7,11 @@ export function PublicRoute() {
 
   if (user === undefined) return null;
 
-  return user ? <Navigate to="/" replace /> : <Outlet />;
+  return user ? (
+    <Navigate to="/" replace />
+  ) : (
+    <Suspense fallback={null}>
+      <Outlet />
+    </Suspense>
+  );
 }
