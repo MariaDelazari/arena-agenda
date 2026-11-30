@@ -37,6 +37,7 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-arena}
       JWT_SECRET: ${JWT_SECRET:-}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      TRUST_PROXY: 2
       CORS: https://lookos.com.br
       APP_URL: https://lookos.com.br
       COOKIE_SECURE: "true"

@@ -28,6 +28,8 @@ export enum Permissions {
 
   GRUPOS_PERMISSAO_VISUALIZAR = "grupos_permissao.visualizar",
   GRUPOS_PERMISSAO_GERENCIAR = "grupos_permissao.gerenciar",
+
+  LOGS_VISUALIZAR = "logs.visualizar",
 }
 
 export const ALL_PERMISSIONS = Object.values(Permissions);

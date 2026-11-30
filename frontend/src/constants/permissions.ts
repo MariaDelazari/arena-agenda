@@ -20,6 +20,7 @@ export const PERMISSOES = {
   PATROCINADORES_EXCLUIR: "patrocinadores.excluir",
   GRUPOS_PERMISSAO_VISUALIZAR: "grupos_permissao.visualizar",
   GRUPOS_PERMISSAO_GERENCIAR: "grupos_permissao.gerenciar",
+  LOGS_VISUALIZAR: "logs.visualizar",
 } as const;
 
 export type Permissao = (typeof PERMISSOES)[keyof typeof PERMISSOES];

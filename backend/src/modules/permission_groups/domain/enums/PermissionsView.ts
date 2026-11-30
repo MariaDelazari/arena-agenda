@@ -70,4 +70,9 @@ export const permissionsGroups = [
       { key: Permissions.GRUPOS_PERMISSAO_GERENCIAR, name: "Cadastrar, editar e excluir grupos" },
     ],
   },
+  {
+    key: "logs",
+    name: "Logs",
+    permissions: [{ key: Permissions.LOGS_VISUALIZAR, name: "Ver os logs de requisições" }],
+  },
 ];

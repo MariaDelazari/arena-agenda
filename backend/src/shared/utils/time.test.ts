@@ -6,6 +6,7 @@ describe("time", () => {
   it("valida datas reais no formato AAAA-MM-DD", () => {
     assert.equal(isValidDate("2028-02-29"), true);
     assert.equal(isValidDate("2026-02-29"), false);
+    assert.equal(isValidDate("2026-13-01"), false);
     assert.equal(isValidDate("01/12/2026"), false);
   });
 

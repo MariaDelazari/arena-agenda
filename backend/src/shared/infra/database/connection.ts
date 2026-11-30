@@ -7,6 +7,7 @@ import { PasswordReset } from "@/modules/auth/infra/typeorm/entities/PasswordRes
 import { Session } from "@/modules/auth/infra/typeorm/entities/Session";
 import { Client } from "@/modules/clients/infra/typeorm/entities/Client";
 import { Employee } from "@/modules/employees/infra/typeorm/entities/Employee";
+import { RequestLog } from "@/modules/logs/infra/typeorm/entities/RequestLog";
 import { DateException } from "@/modules/gyms/infra/typeorm/entities/DateException";
 import { Gym } from "@/modules/gyms/infra/typeorm/entities/Gym";
 import { WeeklyHour } from "@/modules/gyms/infra/typeorm/entities/WeeklyHour";
@@ -26,7 +27,7 @@ export const postgresConnection = new DataSource({
   username: env.POSTGRES_USER,
   password: env.POSTGRES_PASSWORD,
   database: env.POSTGRES_DB,
-  entities: [Person, User, PermissionGroup, Employee, Client, Sponsor, Session, PasswordReset, Gym, WeeklyHour, DateException, Reservation, OccupiedSlot, AuditEvent],
+  entities: [Person, User, PermissionGroup, Employee, Client, Sponsor, Session, PasswordReset, Gym, WeeklyHour, DateException, Reservation, OccupiedSlot, AuditEvent, RequestLog],
   migrations: ["./src/shared/infra/typeorm/migrations/*.ts"],
   migrationsRun: true,
   extra: { options: `-c timezone=${env.TZ}` },

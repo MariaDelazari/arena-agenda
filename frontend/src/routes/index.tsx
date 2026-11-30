@@ -22,6 +22,7 @@ import { CreateGrupoPermissao } from "../pages/GruposPermissao/create";
 import { EditGrupoPermissao } from "../pages/GruposPermissao/edit";
 import { GruposPermissao } from "../pages/GruposPermissao/index";
 import { Login } from "../pages/Login";
+import { Logs } from "../pages/Logs/index";
 import { CreatePatrocinador } from "../pages/Patrocinadores/create";
 import { EditPatrocinador } from "../pages/Patrocinadores/edit";
 import { Patrocinadores } from "../pages/Patrocinadores/index";
@@ -109,6 +110,10 @@ export function Rotas() {
             <Route element={<RequirePermission permission={PERMISSOES.GRUPOS_PERMISSAO_GERENCIAR} />}>
               <Route path="/grupos-permissao/novo" element={<CreateGrupoPermissao />} />
               <Route path="/grupos-permissao/:id/editar" element={<EditGrupoPermissao />} />
+            </Route>
+
+            <Route element={<RequirePermission permission={PERMISSOES.LOGS_VISUALIZAR} />}>
+              <Route path="/logs" element={<Logs />} />
             </Route>
           </Route>
         </Route>

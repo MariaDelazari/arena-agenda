@@ -24,6 +24,7 @@ const zodSchema = z.object({
   SMTP_SECURE: z.enum(["true", "false"]).default("false").transform((value) => value === "true"),
   SMTP_USER: z.string().default(""),
   SMTP_PASSWORD: z.string().default(""),
+  TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(1),
   ADMIN_PASSWORD: z.string().default(""),
   SMTP_FROM: z.string().default("Arena Fácil <nao-responda@arenafacil.local>"),
 });

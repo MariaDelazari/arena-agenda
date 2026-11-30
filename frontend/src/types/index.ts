@@ -137,6 +137,41 @@ export interface Dashboard {
   notices: DashboardNotice[];
 }
 
+export interface RequestLog {
+  id: string;
+  requestId: string;
+  user: { id: string | null; name: string | null; email: string | null } | null;
+  method: string;
+  route: string;
+  module: string;
+  action: string;
+  statusCode: number;
+  success: boolean;
+  durationMs: number;
+  ip: string | null;
+  userAgent: string | null;
+  details: Record<string, unknown> | null;
+  createdAt: string;
+}
+
+export interface RequestLogSummary {
+  total: number;
+  successes: number;
+  failures: number;
+  today: number;
+  distinctUsers: number;
+}
+
+export interface RequestLogFilters {
+  page: number;
+  search: string;
+  module: string;
+  method: string;
+  success: "" | "true" | "false";
+  dateFrom: string;
+  dateTo: string;
+}
+
 export interface Paginated<T> {
   data: T[];
   meta: { page: number; limit: number; total: number };
