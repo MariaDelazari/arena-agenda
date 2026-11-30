@@ -46,7 +46,7 @@ export class TypeOrmRequestLogRepository implements IRequestLogRepository {
       .addSelect("COUNT(*) FILTER (WHERE log.success)::int", "successes")
       .addSelect("COUNT(*) FILTER (WHERE NOT log.success)::int", "failures")
       .addSelect(`COUNT(*) FILTER (WHERE ${LOCAL_DATE} = :today)::int`, "today")
-      .addSelect("COUNT(DISTINCT log.user_id)::int", "distinctUsers")
+      .addSelect("COUNT(DISTINCT log.user_email) FILTER (WHERE log.success)::int", "distinctUsers")
       .setParameter("today", today)
       .getRawOne<RequestLogSummary>();
     return row ?? { total: 0, successes: 0, failures: 0, today: 0, distinctUsers: 0 };

@@ -19,8 +19,8 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 export function LogDetailsModal({ log, onClose }: { log: RequestLog; onClose: () => void }) {
   const message = useAppMessage();
   const copy = () =>
-    navigator.clipboard
-      ?.writeText(log.requestId)
+    Promise.resolve()
+      .then(() => navigator.clipboard.writeText(log.requestId))
       .then(() => message.success("Request ID copiado."))
       .catch(() => message.error("Não foi possível copiar."));
 

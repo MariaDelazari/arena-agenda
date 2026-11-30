@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { NextFunction, Request, Response } from "express";
-import { actionOf, isKnownRoute, moduleOf, sanitize, truncate } from "@/modules/logs/domain/utils/describeRequest";
+import { actionOf, moduleOf, sanitize, truncate } from "@/modules/logs/domain/utils/describeRequest";
 import { makeRegisterRequestLogService } from "@/modules/logs/infra/factories/makeRequestLogServices";
 
 const LOGGED_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
@@ -15,14 +15,14 @@ function detailsOf(request: Request): Record<string, unknown> | null {
 
 export function requestLog(request: Request, response: Response, next: NextFunction) {
   const route = request.path;
-  if (!LOGGED_METHODS.has(request.method) || IGNORED_ROUTES.has(route) || !isKnownRoute(route)) return next();
+  if (!LOGGED_METHODS.has(request.method) || IGNORED_ROUTES.has(route)) return next();
 
   const started = process.hrtime.bigint();
   const requestId = randomUUID();
   response.setHeader("X-Request-Id", requestId);
 
   response.once("finish", () => {
-    if (response.locals.unknownRoute) return;
+    if (!request.route) return;
     const user = request.user as Request["user"] | undefined;
     const attemptedEmail = route.startsWith("/auth") && typeof request.body?.email === "string" ? request.body.email : null;
     const userAgent = request.get("user-agent");

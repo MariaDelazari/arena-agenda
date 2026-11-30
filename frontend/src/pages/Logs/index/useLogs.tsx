@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useAppMessage } from "../../../contexts/MessageProvider";
 import { findRequestLogs, findRequestLogSummary } from "../../../services/logService";
 import type { Paginated, RequestLog, RequestLogFilters, RequestLogSummary } from "../../../types";
@@ -16,20 +16,25 @@ export function useLogs() {
   const [modules, setModules] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState<RequestLog | null>(null);
+  const lastRequest = useRef(0);
 
   const fetchLogs = useCallback(
     (silent: boolean) => {
+      const request = ++lastRequest.current;
       if (!silent) setLoading(true);
       return Promise.all([findRequestLogs(filters), findRequestLogSummary()])
         .then(([logs, overview]) => {
+          if (request !== lastRequest.current) return;
           setResult(logs);
           setSummary(overview.summary);
           setModules(overview.modules);
         })
         .catch((error) => {
-          if (!silent) message.error(getApiErrorMessage(error, "Não foi possível carregar os logs."));
+          if (!silent && request === lastRequest.current) message.error(getApiErrorMessage(error, "Não foi possível carregar os logs."));
         })
-        .finally(() => setLoading(false));
+        .finally(() => {
+          if (request === lastRequest.current) setLoading(false);
+        });
     },
     [filters, message],
   );

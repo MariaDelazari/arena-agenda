@@ -33,7 +33,6 @@ routes.use("/permission-groups", permissionGroupRoutes);
 routes.use("/logs", requestLogRoutes);
 
 routes.use((_request, response) => {
-  response.locals.unknownRoute = true;
   response.status(404).json({ status: "error", message: "Endpoint não encontrado." });
 });
 

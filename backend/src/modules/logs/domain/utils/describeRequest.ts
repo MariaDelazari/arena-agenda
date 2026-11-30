@@ -14,7 +14,6 @@ const MODULES: Record<string, string> = {
   clients: "clientes",
   sponsors: "patrocinadores",
   "permission-groups": "grupos_permissao",
-  logs: "logs",
 };
 
 const AUTH_ACTIONS: Record<string, string> = {
@@ -49,11 +48,6 @@ export function sanitize(value: unknown, depth = 0): unknown {
     );
   }
   return String(value);
-}
-
-export function isKnownRoute(route: string): boolean {
-  const segment = route.split("/").filter(Boolean)[0];
-  return Boolean(segment && segment in MODULES);
 }
 
 export function moduleOf(route: string): string {
