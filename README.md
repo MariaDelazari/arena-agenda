@@ -23,6 +23,15 @@ Abra <http://localhost:8081> no navegador e entre com:
 - Email: `admin@gmail.com`
 - Senha: `leo2026`
 
+## Dados de exemplo
+
+Na primeira vez, o sistema já vem com ginásios, reservas e estes usuários de exemplo (senha `Arena@2026`):
+
+- `carla@exemplo.com`: funcionária da recepção
+- `joao@exemplo.com`: funcionário da manutenção
+- `ana@exemplo.com`: cliente
+- `pedro@exemplo.com`: cliente aguardando aprovação
+
 ## Como ligar e desligar
 
 Sempre dentro da pasta `arena-agenda`:

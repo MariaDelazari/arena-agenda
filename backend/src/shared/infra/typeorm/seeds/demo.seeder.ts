@@ -1,99 +1,128 @@
 import type { DataSource } from "typeorm";
+import { makeCreateClientService } from "@/modules/clients/infra/factories/makeClientServices";
+import { makeCreateEmployeeService } from "@/modules/employees/infra/factories/makeEmployeeServices";
 import { makeCreateGymService, makeSaveDateExceptionService, makeUpdateWeeklyHoursService } from "@/modules/gyms/infra/factories/makeGymServices";
+import { Gym } from "@/modules/gyms/infra/typeorm/entities/Gym";
+import type { IPersonDto } from "@/modules/people/application/dto/IPersonDto";
+import { PersonKind } from "@/modules/people/domain/enums/PersonKind";
+import { Person } from "@/modules/people/infra/typeorm/entities/Person";
+import { ALL_PERMISSIONS } from "@/modules/permission_groups/domain/enums/Permissions";
+import { makeCreatePermissionGroupService } from "@/modules/permission_groups/infra/factories/makePermissionGroupServices";
 import { ReservationKind } from "@/modules/reservations/domain/enums/ReservationKind";
 import { makeCreateReservationService } from "@/modules/reservations/infra/factories/makeReservationServices";
-import { ALL_PERMISSIONS } from "@/modules/permission_groups/domain/enums/Permissions";
-import { Gym } from "@/modules/gyms/infra/typeorm/entities/Gym";
-import { User } from "@/modules/users/infra/typeorm/entities/User";
+import { makeSaveSponsorService } from "@/modules/sponsors/infra/factories/makeSponsorServices";
+import type { User } from "@/modules/users/infra/typeorm/entities/User";
 import { addDays, today, weekday } from "@/shared/utils/time";
+import * as demo from "./demo.data";
 
-const WEEKDAYS = [1, 2, 3, 4, 5];
+type Actor = Express.Request["user"];
 
-const DEMO_GYMS = [
-  {
-    gym: {
-      name: "Ginásio Municipal de Esportes",
-      description: "Quadra coberta principal, piso de madeira e placar eletrônico.",
-      address: "Av. Brasil, 1000 — Perobal/PR",
-      capacity: 200,
-      sports: ["Basquete", "Vôlei", "Futsal"],
-      resources: ["Vestiários", "Arquibancada", "Placar eletrônico"],
-      durations: [60, 90, 120],
-    },
-    hours: [
-      ...WEEKDAYS.map((day) => ({ weekday: day, opens: 420, closes: 720 })),
-      ...WEEKDAYS.map((day) => ({ weekday: day, opens: 780, closes: 1320 })),
-      ...[0, 6].map((day) => ({ weekday: day, opens: 480, closes: 1080 })),
-    ],
-  },
-  {
-    gym: {
-      name: "Quadra Poliesportiva do Bairro",
-      description: "Quadra descoberta com iluminação noturna.",
-      address: "Rua das Palmeiras, 250 — Perobal/PR",
-      capacity: 80,
-      sports: ["Futsal", "Handebol"],
-      resources: ["Iluminação noturna", "Bebedouro"],
-      durations: [30, 60, 90],
-    },
-    hours: [0, 1, 2, 3, 4, 5, 6].map((day) => ({ weekday: day, opens: 480, closes: 1380 })),
-  },
-  {
-    gym: {
-      name: "Arena de Areia",
-      description: "Duas redes oficiais em areia tratada.",
-      address: "Av. das Flores, 50 — Perobal/PR",
-      capacity: 30,
-      sports: ["Vôlei de praia", "Futevôlei"],
-      resources: ["Duchas"],
-      durations: [60, 120],
-    },
-    hours: [2, 3, 4, 5, 6, 0].map((day) => ({ weekday: day, opens: 360, closes: 1140 })),
-  },
-];
+const person = (data: Partial<IPersonDto> & { name: string }): IPersonDto => ({
+  kind: PersonKind.FISICA,
+  tradeName: "",
+  document: null,
+  email: "",
+  phone: "",
+  notes: "",
+  ...data,
+});
 
-export async function demoSeeder(dataSource: DataSource, admin: User): Promise<void> {
-  if (await dataSource.getRepository(Gym).exists()) return;
-
-  const actor = { id: admin.id, personId: admin.personId, name: admin.person.name, email: admin.email, permissions: ALL_PERMISSIONS };
-
-  const gyms: { id: string; openDays: number[] }[] = [];
-  for (const { gym, hours } of DEMO_GYMS) {
-    const data = { ...gym, active: true, minLeadMinutes: 1440, maxLeadDays: 60, cancelLeadMinutes: 120 };
-    const { gym: created } = await makeCreateGymService().execute({ adminId: admin.id, data });
-    await makeUpdateWeeklyHoursService().execute({ adminId: admin.id, gymId: created.id, hours });
-    gyms.push({ id: created.id, openDays: hours.map((hour) => hour.weekday) });
+async function seedPeople(actor: Actor) {
+  const groupIds = new Map<string, string>();
+  for (const group of demo.groups) {
+    const { group: created } = await makeCreatePermissionGroupService().execute({ actorId: actor.id, data: { ...group, active: true } });
+    groupIds.set(group.name, created.id);
   }
 
-  const openDay = (gymIndex: number, offset: number) => {
-    let date = addDays(today(), offset);
-    while (!gyms[gymIndex].openDays.includes(weekday(date))) date = addDays(date, 1);
-    return date;
-  };
-
-  await makeSaveDateExceptionService().execute({
-    adminId: admin.id,
-    data: { gymId: gyms[1].id, date: addDays(today(), 14), closed: true, opens: null, closes: null, reason: "Feriado municipal (exemplo)" },
-  });
-
-  const bookings: [number, number, string, number, string][] = [
-    [0, 2, "09:00", 90, "Treino de basquete"],
-    [0, 3, "10:00", 60, "Aula de vôlei"],
-    [1, 2, "20:00", 60, "Pelada de futsal"],
-    [1, 4, "18:30", 90, "Campeonato interno de handebol"],
-    [2, 5, "09:00", 120, "Torneio de vôlei de praia"],
-  ];
-  for (const [gymIndex, offset, start, duration, title] of bookings) {
-    await makeCreateReservationService().execute({
+  for (const employee of demo.employees) {
+    await makeCreateEmployeeService().execute({
       actor,
-      kind: ReservationKind.BOOKING,
-      data: { gymId: gyms[gymIndex].id, date: openDay(gymIndex, offset), start, duration, title, notes: "" },
+      data: {
+        person: person({ name: employee.name, email: employee.email, phone: employee.phone }),
+        permissionGroupId: groupIds.get(employee.group)!,
+        hiredOn: null,
+        login: { email: employee.email, password: demo.DEMO_PASSWORD },
+      },
     });
   }
 
-  await makeCreateReservationService().execute({
-    actor,
-    kind: ReservationKind.BLOCK,
-    data: { gymId: gyms[0].id, date: openDay(0, 6), start: "14:00", end: "17:00", title: "Manutenção do piso", notes: "Bloqueio de exemplo." },
-  });
+  const clientIds = new Map<string, string>();
+  for (const client of demo.clients) {
+    const { client: created } = await makeCreateClientService().execute({
+      actorId: client.pending ? undefined : actor.id,
+      data: { person: person({ name: client.name, email: client.email, phone: client.phone }), team: client.team, login: client.login ? { email: client.email, password: demo.DEMO_PASSWORD } : null },
+    });
+    clientIds.set(client.name, created.id);
+  }
+
+  for (const sponsor of demo.sponsors) {
+    await makeSaveSponsorService().execute({
+      actor,
+      data: { person: person({ kind: PersonKind.JURIDICA, name: sponsor.name, email: sponsor.email }), contribution: sponsor.contribution, active: true },
+    });
+  }
+
+  return clientIds;
+}
+
+async function seedGyms(adminId: string) {
+  const gyms = new Map<string, { id: string; openDays: number[] }>();
+  for (const { hours, ...data } of demo.gyms) {
+    const { gym } = await makeCreateGymService().execute({
+      adminId,
+      data: { ...data, active: true, minLeadMinutes: 1440, maxLeadDays: 60, cancelLeadMinutes: 120 },
+    });
+    await makeUpdateWeeklyHoursService().execute({ adminId, gymId: gym.id, hours });
+    gyms.set(data.name, { id: gym.id, openDays: hours.map((item) => item.weekday) });
+  }
+  return gyms;
+}
+
+async function seedReservations(actor: Actor, gyms: Awaited<ReturnType<typeof seedGyms>>, clientIds: Map<string, string>) {
+  const nextOpenDay = (gymName: string, inDays: number) => {
+    let date = addDays(today(), inDays);
+    while (!gyms.get(gymName)!.openDays.includes(weekday(date))) date = addDays(date, 1);
+    return date;
+  };
+
+  for (const closure of demo.closures) {
+    await makeSaveDateExceptionService().execute({
+      adminId: actor.id,
+      data: { gymId: gyms.get(closure.gym)!.id, date: addDays(today(), closure.inDays), closed: true, opens: null, closes: null, reason: closure.reason },
+    });
+  }
+
+  for (const booking of demo.bookings) {
+    await makeCreateReservationService().execute({
+      actor,
+      kind: ReservationKind.BOOKING,
+      data: {
+        gymId: gyms.get(booking.gym)!.id,
+        date: nextOpenDay(booking.gym, booking.inDays),
+        start: booking.start,
+        duration: booking.duration,
+        title: booking.title,
+        notes: "",
+        clientId: booking.client ? clientIds.get(booking.client) : null,
+      },
+    });
+  }
+
+  for (const block of demo.blocks) {
+    await makeCreateReservationService().execute({
+      actor,
+      kind: ReservationKind.BLOCK,
+      data: { gymId: gyms.get(block.gym)!.id, date: nextOpenDay(block.gym, block.inDays), start: block.start, end: block.end, title: block.title, notes: "" },
+    });
+  }
+}
+
+export async function demoSeeder(dataSource: DataSource, admin: User): Promise<void> {
+  const hasData = (await dataSource.getRepository(Person).count()) > 1 || (await dataSource.getRepository(Gym).exists());
+  if (hasData) return;
+
+  const actor: Actor = { id: admin.id, personId: admin.personId, name: admin.person.name, email: admin.email, permissions: ALL_PERMISSIONS };
+  const clientIds = await seedPeople(actor);
+  const gyms = await seedGyms(admin.id);
+  await seedReservations(actor, gyms, clientIds);
 }
