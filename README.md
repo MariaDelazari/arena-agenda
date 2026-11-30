@@ -18,14 +18,10 @@ Espere alguns minutos na primeira vez.
 
 ## Como entrar
 
-1. Rode este comando para ver a senha:
+Abra <http://localhost:8081> no navegador e entre com:
 
-   ```sh
-   docker compose logs backend | grep Senha
-   ```
-
-2. Abra <http://localhost:8081> no navegador.
-3. Entre com o email `admin@gmail.com` e a senha que apareceu.
+- Email: `admin@gmail.com`
+- Senha: `leo2026`
 
 ## Como ligar e desligar
 
