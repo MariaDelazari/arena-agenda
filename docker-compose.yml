@@ -1,5 +1,5 @@
 services:
-  arena-postgres:
+  postgres:
     image: postgres:16-alpine
     container_name: arena-postgres
     restart: unless-stopped
@@ -8,78 +8,62 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-arena}
       POSTGRES_DB: ${POSTGRES_DB:-arena}
       TZ: America/Sao_Paulo
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT_HOST:-5435}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-    networks:
-      - interna
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 10
 
-  arena-backend:
+  backend:
     build: ./backend
-    image: arena-backend:latest
     container_name: arena-backend
     restart: unless-stopped
     depends_on:
-      arena-postgres:
+      postgres:
         condition: service_healthy
     environment:
       NODE_ENV: production
       PORT: 3333
       TZ: America/Sao_Paulo
-      POSTGRES_HOST: arena-postgres
+      POSTGRES_HOST: postgres
       POSTGRES_PORT: 5432
       POSTGRES_USER: ${POSTGRES_USER:-arena}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-arena}
       POSTGRES_DB: ${POSTGRES_DB:-arena}
       JWT_SECRET: ${JWT_SECRET:-}
+      CORS: ${CORS:-http://localhost:8081}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      SEED_DEMO: ${SEED_DEMO:-true}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
-      CORS: https://lookos.com.br
-      APP_URL: https://lookos.com.br
-      COOKIE_SECURE: "true"
-      SEED_DEMO: "false"
+      APP_URL: ${APP_URL:-http://localhost:8081}
       SMTP_HOST: ${SMTP_HOST:-}
       SMTP_PORT: ${SMTP_PORT:-587}
       SMTP_SECURE: ${SMTP_SECURE:-false}
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
-      SMTP_FROM: ${SMTP_FROM:-Arena Fácil <nao-responda@lookos.com.br>}
-    networks:
-      - interna
+      SMTP_FROM: ${SMTP_FROM:-Arena Fácil <nao-responda@arenafacil.local>}
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-3333}:3333"
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://localhost:3333/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
       interval: 5s
       timeout: 5s
       retries: 10
       start_period: 30s
-    init: true
 
-  arena-frontend:
+  frontend:
     build: ./frontend
-    image: arena-frontend:latest
     container_name: arena-frontend
     restart: unless-stopped
     depends_on:
-      arena-backend:
+      backend:
         condition: service_healthy
-    networks:
-      - proxy
-      - interna
-    labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=proxy"
-      - "traefik.http.routers.arenafacil.rule=Host(`lookos.com.br`)"
-      - "traefik.http.routers.arenafacil.entrypoints=web"
-      - "traefik.http.services.arenafacil.loadbalancer.server.port=80"
-    init: true
+    ports:
+      - "${FRONTEND_PORT:-8081}:80"
 
 volumes:
   postgres_data:
-
-networks:
-  interna:
-  proxy:
-    external: true

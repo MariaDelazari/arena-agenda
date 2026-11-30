@@ -1,30 +1,35 @@
 # Arena Fácil
 
-Gestão e agendamento de ginásios esportivos públicos.
+Sistema para agendar horários nos ginásios públicos.
 
-## Instalar
+Você só precisa ter o [Docker](https://docs.docker.com/get-docker/) instalado.
+
+## Como instalar
+
+Abra o terminal e rode:
 
 ```sh
 git clone https://github.com/MariaDelazari/arena-agenda.git
 cd arena-agenda
-docker compose -f docker-compose.local.yml up -d --build
+docker compose up -d
 ```
 
-A primeira vez leva alguns minutos.
+Espere alguns minutos na primeira vez.
 
-## Entrar
+## Como entrar
 
-Veja a senha do administrador:
+1. Rode este comando para ver a senha:
 
-```sh
-docker compose -f docker-compose.local.yml logs backend | grep Senha
-```
+   ```sh
+   docker compose logs backend | grep Senha
+   ```
 
-Abra <http://localhost:8081> e entre com o email `admin@gmail.com` e essa senha.
+2. Abra <http://localhost:8081> no navegador.
+3. Entre com o email `admin@gmail.com` e a senha que apareceu.
 
-## Executar no dia a dia
+## Como ligar e desligar
 
-```sh
-docker compose -f docker-compose.local.yml up -d     # ligar
-docker compose -f docker-compose.local.yml down      # desligar
-```
+Sempre dentro da pasta `arena-agenda`:
+
+- Ligar: `docker compose up -d`
+- Desligar: `docker compose down`
