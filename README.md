@@ -14,7 +14,7 @@ cd arena-agenda
 ### 2. Ligue o sistema
 
 ```sh
-docker compose up -d --build
+docker compose -f docker-compose.local.yml up -d --build
 ```
 
 A primeira vez leva alguns minutos.
@@ -24,7 +24,7 @@ A primeira vez leva alguns minutos.
 Para ver a senha do administrador, rode:
 
 ```sh
-docker compose logs backend | grep Senha
+docker compose -f docker-compose.local.yml logs backend | grep Senha
 ```
 
 Acesse <http://localhost:8081> e entre com o email `admin@gmail.com` e a senha que apareceu. Troque a senha em **Meu perfil** depois de entrar.
@@ -37,9 +37,9 @@ Dentro da pasta `arena-agenda`:
 
 | Para | Rode |
 | ---- | ---- |
-| Ligar | `docker compose up -d` |
-| Desligar | `docker compose down` |
-| Atualizar para a versão nova | `git pull` e depois `docker compose up -d --build` |
+| Ligar | `docker compose -f docker-compose.local.yml up -d` |
+| Desligar | `docker compose -f docker-compose.local.yml down` |
+| Atualizar para a versão nova | `git pull` e depois `docker compose -f docker-compose.local.yml up -d --build` |
 
 Desligar não apaga nada: os dados continuam lá na próxima vez que você ligar.
 
@@ -47,9 +47,9 @@ Se a tela abrir mas o login der erro logo depois de ligar, espere um minuto: o s
 
 ## Configurações opcionais
 
-O sistema funciona sem configuração. Para mudar portas, senhas do banco ou ativar o envio de email, copie `.env.example` para `.env`, ajuste os valores e rode `docker compose up -d` de novo. Recomenda-se preencher `JWT_SECRET` com um texto aleatório longo (ex.: `openssl rand -hex 32`); sem ele, todos precisam entrar de novo sempre que o sistema reinicia.
+O sistema funciona sem configuração. Para mudar portas, senhas do banco ou ativar o envio de email, copie `.env.example` para `.env`, ajuste os valores e rode `docker compose -f docker-compose.local.yml up -d` de novo. Recomenda-se preencher `JWT_SECRET` com um texto aleatório longo (ex.: `openssl rand -hex 32`); sem ele, todos precisam entrar de novo sempre que o sistema reinicia.
 
-Para apagar todos os dados e recomeçar do zero: `docker compose down -v`.
+Para apagar todos os dados e recomeçar do zero: `docker compose -f docker-compose.local.yml down -v`.
 
 ### Variáveis de ambiente
 
@@ -80,7 +80,7 @@ A organização do código segue o projeto de referência [LookOS](https://githu
 
 ## Desenvolvimento sem Docker
 
-Requisitos: Node.js 22+ e um PostgreSQL acessível (pode ser só o contêiner: `docker compose up -d postgres`).
+Requisitos: Node.js 22+ e um PostgreSQL acessível (pode ser só o contêiner: `docker compose -f docker-compose.local.yml up -d postgres`).
 
 ```sh
 cd backend
