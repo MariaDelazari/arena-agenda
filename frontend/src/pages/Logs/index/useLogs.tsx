@@ -4,6 +4,8 @@ import { findRequestLogs, findRequestLogSummary } from "../../../services/logSer
 import type { Paginated, RequestLog, RequestLogFilters, RequestLogSummary } from "../../../types";
 import { getApiErrorMessage } from "../../../utils/apiError";
 
+const REFRESH_MS = 10_000;
+
 const emptyFilters: RequestLogFilters = { page: 1, search: "", module: "", method: "", success: "", dateFrom: "", dateTo: "" };
 
 export function useLogs() {
@@ -15,21 +17,35 @@ export function useLogs() {
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState<RequestLog | null>(null);
 
-  const reload = useCallback(() => {
-    setLoading(true);
-    return Promise.all([findRequestLogs(filters), findRequestLogSummary()])
-      .then(([logs, overview]) => {
-        setResult(logs);
-        setSummary(overview.summary);
-        setModules(overview.modules);
-      })
-      .catch((error) => message.error(getApiErrorMessage(error, "Não foi possível carregar os logs.")))
-      .finally(() => setLoading(false));
-  }, [filters, message]);
+  const fetchLogs = useCallback(
+    (silent: boolean) => {
+      if (!silent) setLoading(true);
+      return Promise.all([findRequestLogs(filters), findRequestLogSummary()])
+        .then(([logs, overview]) => {
+          setResult(logs);
+          setSummary(overview.summary);
+          setModules(overview.modules);
+        })
+        .catch((error) => {
+          if (!silent) message.error(getApiErrorMessage(error, "Não foi possível carregar os logs."));
+        })
+        .finally(() => setLoading(false));
+    },
+    [filters, message],
+  );
+
+  const reload = useCallback(() => fetchLogs(false), [fetchLogs]);
 
   useEffect(() => {
     void reload();
   }, [reload]);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      if (document.visibilityState === "visible") void fetchLogs(true);
+    }, REFRESH_MS);
+    return () => clearInterval(timer);
+  }, [fetchLogs]);
 
   const { page: _page, ...rest } = filters;
 

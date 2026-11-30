@@ -24,7 +24,7 @@ export function Logs() {
       <PageHeader
         icon={ScrollText}
         title="Logs de auditoria"
-        subtitle="Criações, edições, exclusões e tentativas de login registradas pela API."
+        subtitle="Criações, edições, exclusões e tentativas de login. A lista se atualiza sozinha a cada 10 segundos."
         actions={
           <SecondaryButton onClick={() => void reload()}>
             <RefreshCw size={16} />
